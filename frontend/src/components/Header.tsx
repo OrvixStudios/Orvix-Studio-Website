@@ -244,7 +244,7 @@ export default function Header() {
               )}
             </div>
 
-            {/* PORTFOLIO */}
+            {/* OUR WORK */}
             <Link
               href="#portfolio"
               onClick={() => setActiveTab("PORTFOLIO")}
@@ -254,7 +254,7 @@ export default function Header() {
                   : "text-[#475467] hover:text-[#087F62] font-medium"
               }`}
             >
-              <span>PORTFOLIO</span>
+              <span>OUR WORK</span>
               {activeTab === "PORTFOLIO" && (
                 <span className="absolute bottom-0 h-0.75 w-7 rounded-full bg-linear-to-r from-[#06FBC0] to-[#02F962] shadow-[0_0_8px_rgba(6,251,192,0.35)]" />
               )}
@@ -411,7 +411,7 @@ export default function Header() {
                 )}
               </div>
 
-              {/* PORTFOLIO */}
+              {/* OUR WORK */}
               <Link
                 href="#portfolio"
                 onClick={() => {
@@ -424,7 +424,7 @@ export default function Header() {
                     : "text-[#475467] hover:bg-[#F2F4F7] hover:text-[#102B4E]"
                 }`}
               >
-                <span>PORTFOLIO</span>
+                <span>OUR WORK</span>
                 {activeTab === "PORTFOLIO" && (
                   <span className="h-1.5 w-1.5 rounded-full bg-[#08B879] shadow-[0_0_8px_rgba(8,184,121,0.45)]"></span>
                 )}
