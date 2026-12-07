@@ -1,0 +1,21 @@
+# Dependencies
+**/node_modules/
+
+# Next.js output
+**/.next/
+**/out/
+
+# Environment files (keep local secrets out of Git)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build and test artifacts
+**/build/
+**/coverage/
+*.tsbuildinfo
+
+# Local/editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
