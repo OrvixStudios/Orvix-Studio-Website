@@ -14,7 +14,7 @@ const WhatsAppIcon = () => (
 
 export default function TopBar() {
   return (
-    <div className="w-full bg-[#121212] border-b border-[#242424] text-[11px] sm:text-xs text-white/85 py-2 px-7 sm:px-6 lg:px-8 z-50 relative">
+    <div className="site-topbar w-full bg-[#121212] border-b border-[#242424] text-[11px] sm:text-xs text-white/85 py-2 px-7 sm:px-6 lg:px-8 z-50 relative">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-y-1.5 gap-x-4">
         {/* Left Side: Address (Peshawar, Pakistan) & Hours */}
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
