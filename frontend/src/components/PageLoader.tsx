@@ -17,13 +17,13 @@ export default function PageLoader() {
   return (
     <div
       aria-hidden={!loading}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#0F0F0F] transition-opacity duration-600 ease-out ${
+      className={`fixed inset-0 z-100 flex items-center justify-center bg-[#0F0F0F] transition-opacity duration-600 ease-out ${
         loading ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
       }`}
     >
       <div className="relative flex items-center justify-center">
         {/* Ambient Glowing Green Energy Ripple behind Favicon */}
-        <div className="absolute w-24 h-24 rounded-full bg-[#5DD62C]/20 blur-xl animate-pulse pointer-events-none" />
+        <div className="absolute w-24 h-24 rounded-full bg-[#00B8FF]/20 blur-xl animate-pulse pointer-events-none" />
 
         {/* Upright Favicon (No Rotation) with Smooth Breathing Glow Pulse */}
         <Image

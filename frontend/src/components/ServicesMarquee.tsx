@@ -17,7 +17,7 @@ function ServiceItems() {
           <span className="whitespace-nowrap text-sm font-medium tracking-wide text-white/90 sm:text-base">
             {name}
           </span>
-          <span className="text-lg font-semibold text-[#52CBA9]/75 sm:text-xl" aria-hidden="true">
+          <span className="text-lg font-semibold text-[#00B8FF]/75 sm:text-xl" aria-hidden="true">
             ✳
           </span>
         </span>
