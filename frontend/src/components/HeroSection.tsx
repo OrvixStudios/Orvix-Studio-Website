@@ -60,7 +60,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-2xl lg:ml-[-7.5%] lg:w-[115%] lg:max-w-none">
+        <div className="hero-art relative mx-auto w-full max-w-2xl lg:ml-0 lg:w-full lg:max-w-none">
           <Image
             src="/hero.png"
             alt="Orvix Studio digital services displayed around a laptop"

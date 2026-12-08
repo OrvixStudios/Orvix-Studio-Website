@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, ChevronRight, Menu, X, ArrowRight } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, Moon, Sun, X, ArrowRight } from "lucide-react";
 
 interface SubMenuItem {
   name: string;
@@ -68,13 +68,38 @@ const servicesTree: ServiceCategory[] = [
   },
 ];
 
+const THEME_STORAGE_KEY = "orvix-theme";
+let fallbackTheme: "light" | "dark" = "light";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("orvix-theme-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("orvix-theme-change", callback);
+  };
+}
+
+function getThemeSnapshot(): "light" | "dark" {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return fallbackTheme;
+  }
+}
+
 export default function Header() {
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => "light");
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState("HOME");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,6 +109,18 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    fallbackTheme = nextTheme;
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Use the in-memory preference for this page if storage is unavailable.
+    }
+    window.dispatchEvent(new Event("orvix-theme-change"));
+  };
 
   return (
     <header
@@ -285,6 +322,17 @@ export default function Header() {
             >
               Start a Project
             </Link>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={theme === "dark"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D0D5DD] bg-white/80 text-[#344054] shadow-sm transition hover:border-[#00B8FF] hover:text-[#075BFF] focus:outline-none focus:ring-4 focus:ring-[#00B8FF]/20"
+            >
+              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
 
             {/* Mobile Hamburger Button */}
             <button
