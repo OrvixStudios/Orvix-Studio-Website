@@ -24,12 +24,12 @@ export default function FloatingWhatsApp() {
               : "opacity-0 translate-x-2 pointer-events-none"
           }`}
         >
-          <div className="relative px-3.5 py-2 rounded-xl bg-[#161616] border border-[#17644C] text-xs font-medium text-[#F8F8F8] whitespace-nowrap shadow-2xl backdrop-blur-md">
-            <span className="text-[#06FBC0] font-semibold">WhatsApp:</span>{" "}
+          <div className="relative px-3.5 py-2 rounded-xl bg-[#161616] border border-[#00B8FF] text-xs font-medium text-[#F8F8F8] whitespace-nowrap shadow-2xl backdrop-blur-md">
+            <span className="text-[#00B8FF] font-semibold">WhatsApp:</span>{" "}
             {phoneNumber}
 
             {/* Little pointer arrow on the right pointing directly to the circle */}
-            <div className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-[#161616] border-t border-r border-[#17644C] rotate-45"></div>
+            <div className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-[#161616] border-t border-r border-[#00B8FF] rotate-45"></div>
           </div>
         </div>
 
@@ -41,10 +41,10 @@ export default function FloatingWhatsApp() {
           aria-label="Chat on WhatsApp"
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
-          className="pointer-events-auto relative flex items-center justify-center w-14 h-14 rounded-full bg-[#141414]/95 border-2 border-[#17644C] text-[#06FBC0] shadow-[0_0_16px_rgba(6,251,192,0.2)] hover:border-[#06FBC0] hover:bg-[#1A1A1A] hover:scale-110 hover:shadow-[0_0_24px_rgba(6,251,192,0.35)] backdrop-blur-md transition-all duration-300 group"
+          className="pointer-events-auto relative flex items-center justify-center w-14 h-14 rounded-full bg-[#141414]/95 border-2 border-[#00B8FF] text-[#00B8FF] shadow-[0_0_16px_rgba(0,120,255,0.2)] hover:border-[#075BFF] hover:bg-[#1A1A1A] hover:scale-110 hover:shadow-[0_0_24px_rgba(7,91,255,0.35)] backdrop-blur-md transition-all duration-300 group"
         >
           {/* Subtle Pulse */}
-          <span className="absolute -inset-1 rounded-full border border-[#06FBC0]/30 animate-ping pointer-events-none"></span>
+          <span className="absolute -inset-1 rounded-full border border-[#00B8FF]/30 animate-ping pointer-events-none"></span>
 
           {/* Official WhatsApp Vector */}
           <svg

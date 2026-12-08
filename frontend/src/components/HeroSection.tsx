@@ -16,15 +16,15 @@ export default function HeroSection() {
         <div className="flex max-w-3xl flex-col items-start justify-center text-left">
           <div>
           {/* "WELCOME TO" Eyebrow Text (with subtle green gradient line) */}
-          <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-[#07936D] mb-2 sm:mb-3 select-none">
+          <div className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-[#075BFF] mb-2 sm:mb-3 select-none">
             <span>Welcome to</span>
-            <span className="h-[1.5px] w-10 sm:w-14 bg-linear-to-r from-[#06B98E] to-transparent" />
+            <span className="h-[1.5px] w-10 sm:w-14 bg-linear-to-r from-[#00B8FF] to-transparent" />
           </div>
 
           {/* Main Headline: "Orvix Studios" */}
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#102B4E] leading-[1.12] mb-4 sm:mb-5">
             Software House in Peshawar for{" "}
-            <span className="bg-linear-to-r from-[#06FBC0] to-[#02F962] bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#00B8FF] to-[#075BFF] bg-clip-text text-transparent">
               Websites, Apps, AI &amp; Business Growth
             </span>
           </h1>
@@ -42,7 +42,7 @@ export default function HeroSection() {
             {/* Primary Button: Explore Our Services */}
             <Link
               href="#services"
-              className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-linear-to-r from-[#06FBC0] to-[#02F962] text-[#0F0F0F] font-bold text-xs sm:text-sm md:text-base tracking-wide shadow-[0_0_18px_rgba(6,251,192,0.28)] hover:shadow-[0_0_24px_rgba(6,251,192,0.4)] hover:scale-105 active:scale-95 transition-all duration-300"
+              className="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] text-white font-bold text-xs sm:text-sm md:text-base tracking-wide shadow-[0_0_18px_rgba(0,184,255,0.28)] hover:shadow-[0_0_24px_rgba(0,184,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-300"
             >
               <span>Explore Our Services</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-1" />
@@ -50,8 +50,8 @@ export default function HeroSection() {
 
             {/* Secondary Button: Contact Us (Clean Dark Transparent Pill - No Icon) */}
             <Link
-              href="#project-inquiry"
-              className="inline-flex items-center justify-center px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-[#D0D5DD] bg-white/80 text-[#344054] font-semibold text-xs sm:text-sm md:text-base shadow-sm transition-all duration-300 hover:border-[#06B98E] hover:text-[#07936D]"
+              href="/contact-us#project-inquiry"
+              className="inline-flex items-center justify-center px-7 sm:px-8 py-3 sm:py-3.5 rounded-full border border-[#D0D5DD] bg-white/80 text-[#344054] font-semibold text-xs sm:text-sm md:text-base shadow-sm transition-all duration-300 hover:border-[#00B8FF] hover:text-[#075BFF]"
             >
               <span>Contact Us</span>
             </Link>

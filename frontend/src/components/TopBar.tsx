@@ -18,15 +18,15 @@ export default function TopBar() {
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-y-1.5 gap-x-4">
         {/* Left Side: Address (Peshawar, Pakistan) & Hours */}
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-          <div className="flex items-center gap-1.5 text-white/85 hover:text-[#06FBC0] transition-colors">
-            <MapPin className="w-3.5 h-3.5 text-[#06FBC0] shrink-0" />
+          <div className="flex items-center gap-1.5 text-white/85 hover:text-[#00B8FF] transition-colors">
+            <MapPin className="w-3.5 h-3.5 text-[#00B8FF] shrink-0" />
             <span>Peshawar, Pakistan</span>
           </div>
 
-          <span className="hidden sm:inline text-[#337418]">|</span>
+          <span className="hidden sm:inline text-[#075BFF]">|</span>
 
           <div className="flex items-center gap-1.5 text-white/85">
-            <Clock className="w-3.5 h-3.5 text-[#06FBC0] shrink-0" />
+            <Clock className="w-3.5 h-3.5 text-[#00B8FF] shrink-0" />
             <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
           </div>
         </div>
@@ -35,33 +35,33 @@ export default function TopBar() {
         <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-1">
           <a
             href="tel:+923208334558"
-            className="flex items-center gap-1.5 text-white/85 hover:text-[#06FBC0] transition-colors"
+            className="flex items-center gap-1.5 text-white/85 hover:text-[#00B8FF] transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#06FBC0] shrink-0" />
+            <Phone className="w-3.5 h-3.5 text-[#00B8FF] shrink-0" />
             <span>+92 320 8334558</span>
           </a>
 
-          <span className="text-[#337418]">|</span>
+          <span className="text-[#075BFF]">|</span>
 
           <a
             href="https://wa.me/923208334558"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-white/85 hover:text-[#06FBC0] transition-colors"
+            className="flex items-center gap-1.5 text-white/85 hover:text-[#00B8FF] transition-colors"
           >
-            <span className="text-[#06FBC0]">
+            <span className="text-[#00B8FF]">
               <WhatsAppIcon />
             </span>
             <span>+92 320 8334558</span>
           </a>
 
-          <span className="hidden sm:inline text-[#337418]">|</span>
+          <span className="hidden sm:inline text-[#075BFF]">|</span>
 
           <a
             href="mailto:Orvixstack@gmail.com"
-            className="flex items-center gap-1.5 text-white/85 hover:text-[#06FBC0] transition-colors"
+            className="flex items-center gap-1.5 text-white/85 hover:text-[#00B8FF] transition-colors"
           >
-            <Mail className="w-3.5 h-3.5 text-[#06FBC0] shrink-0" />
+            <Mail className="w-3.5 h-3.5 text-[#00B8FF] shrink-0" />
             <span>Orvixstack@gmail.com</span>
           </a>
         </div>

@@ -1,33 +1,47 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
 
+const WELCOME_STORAGE_KEY = "orvix_welcome_dismissed";
+
+function subscribeToWelcome(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("orvix-welcome-change", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("orvix-welcome-change", callback);
+  };
+}
+
+function getWelcomeSnapshot() {
+  try {
+    return window.localStorage.getItem(WELCOME_STORAGE_KEY) !== "true";
+  } catch {
+    return true;
+  }
+}
+
 export default function WelcomeScreen() {
-  const [isOpen, setIsOpen] = useState(true);
+  const storedIsOpen = useSyncExternalStore(subscribeToWelcome, getWelcomeSnapshot, () => false);
+  const [dismissedInMemory, setDismissedInMemory] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
+  const isOpen = storedIsOpen && !dismissedInMemory;
 
-  useEffect(() => {
-    // Check if dismissed in this session
-    try {
-      const dismissed = sessionStorage.getItem("orvix_welcome_dismissed");
-      if (dismissed === "true") {
-        setIsOpen(false);
+  const handleClose = useCallback(() => {
+    if (isExiting) return;
+    setIsExiting(true);
+    window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(WELCOME_STORAGE_KEY, "true");
+      } catch {
+        // Keep the welcome dismissed for this mounted page if storage is unavailable.
       }
-    } catch {
-      // Ignore storage errors if disabled
-    }
-
-    // Listen for custom event to reopen anytime (e.g. from header or footer if desired)
-    const handleReopen = () => {
-      setIsExiting(false);
-      setIsOpen(true);
-    };
-
-    window.addEventListener("open-welcome-screen", handleReopen);
-    return () => window.removeEventListener("open-welcome-screen", handleReopen);
-  }, []);
+      setDismissedInMemory(true);
+      window.dispatchEvent(new Event("orvix-welcome-change"));
+    }, 600);
+  }, [isExiting]);
 
   // Lock background scroll when welcome screen is open
   useEffect(() => {
@@ -50,17 +64,7 @@ export default function WelcomeScreen() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, isExiting]);
-
-  const handleClose = () => {
-    setIsExiting(true);
-    try {
-      sessionStorage.setItem("orvix_welcome_dismissed", "true");
-    } catch {}
-    setTimeout(() => {
-      setIsOpen(false);
-    }, 600);
-  };
+  }, [handleClose, isOpen, isExiting]);
 
   if (!isOpen) return null;
 
@@ -69,7 +73,7 @@ export default function WelcomeScreen() {
       aria-label="Welcome to Orvix Studio"
       role="dialog"
       aria-modal="true"
-      className={`fixed inset-0 z-[99] flex items-center justify-center bg-[#060807] overflow-hidden transition-all duration-600 ease-out ${
+      className={`fixed inset-0 z-99 flex items-center justify-center bg-[#060807] overflow-hidden transition-all duration-600 ease-out ${
         isExiting
           ? "opacity-0 scale-105 blur-sm pointer-events-none"
           : "opacity-100 scale-100 blur-0"
@@ -89,16 +93,16 @@ export default function WelcomeScreen() {
         >
           <defs>
             <linearGradient id="waveGlowGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#5DD62C" stopOpacity="0" />
-              <stop offset="30%" stopColor="#7BFF4E" stopOpacity="0.8" />
-              <stop offset="60%" stopColor="#5DD62C" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#337418" stopOpacity="0" />
+              <stop offset="0%" stopColor="#00B8FF" stopOpacity="0" />
+              <stop offset="30%" stopColor="#72D8FF" stopOpacity="0.8" />
+              <stop offset="60%" stopColor="#00B8FF" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#075BFF" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="waveGlowGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#5DD62C" stopOpacity="0" />
-              <stop offset="40%" stopColor="#8CFF66" stopOpacity="0.9" />
-              <stop offset="70%" stopColor="#5DD62C" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#337418" stopOpacity="0" />
+              <stop offset="0%" stopColor="#00B8FF" stopOpacity="0" />
+              <stop offset="40%" stopColor="#B7E9FF" stopOpacity="0.9" />
+              <stop offset="70%" stopColor="#00B8FF" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#075BFF" stopOpacity="0" />
             </linearGradient>
             <filter id="greenNeonBlur" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="6" result="blur" />
@@ -141,15 +145,15 @@ export default function WelcomeScreen() {
         </svg>
 
         {/* Soft green ambient glow on the white background */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(93,214,44,0.08)_0%,_rgba(255,255,255,0)_65%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,120,255,0.08)_0%,rgba(255,255,255,0)_65%)] pointer-events-none" />
 
         {/* Floating Glowing Neon Particles */}
-        <div className="absolute top-[16%] left-[20%] w-1.5 h-1.5 rounded-full bg-[#5DD62C] blur-[1px] opacity-80 animate-ping" />
-        <div className="absolute top-[30%] right-[24%] w-1 h-1 rounded-full bg-[#7BFF4E] blur-[0.5px] opacity-90 animate-pulse" />
-        <div className="absolute bottom-[26%] left-[28%] w-1.5 h-1.5 rounded-full bg-[#5DD62C] blur-[1px] opacity-70 animate-pulse" />
-        <div className="absolute top-[68%] right-[16%] w-2 h-2 rounded-full bg-[#5DD62C] blur-[2px] opacity-80 animate-ping" />
-        <div className="absolute top-[20%] right-[14%] w-1 h-1 rounded-full bg-[#5DD62C] blur-[1px] opacity-60" />
-        <div className="absolute bottom-[18%] right-[32%] w-1.5 h-1.5 rounded-full bg-[#7BFF4E] blur-[1px] opacity-75 animate-pulse" />
+        <div className="absolute top-[16%] left-[20%] w-1.5 h-1.5 rounded-full bg-[#00B8FF] blur-[1px] opacity-80 animate-ping" />
+        <div className="absolute top-[30%] right-[24%] w-1 h-1 rounded-full bg-[#72D8FF] blur-[0.5px] opacity-90 animate-pulse" />
+        <div className="absolute bottom-[26%] left-[28%] w-1.5 h-1.5 rounded-full bg-[#00B8FF] blur-[1px] opacity-70 animate-pulse" />
+        <div className="absolute top-[68%] right-[16%] w-2 h-2 rounded-full bg-[#00B8FF] blur-[2px] opacity-80 animate-ping" />
+        <div className="absolute top-[20%] right-[14%] w-1 h-1 rounded-full bg-[#00B8FF] blur-[1px] opacity-60" />
+        <div className="absolute bottom-[18%] right-[32%] w-1.5 h-1.5 rounded-full bg-[#72D8FF] blur-[1px] opacity-75 animate-pulse" />
       </div>
 
 
@@ -161,12 +165,12 @@ export default function WelcomeScreen() {
         {/* Orvix Logo (Horizontal Emblem + Text) */}
         <div className="relative w-36 sm:w-44 md:w-52 h-12 sm:h-14 md:h-16 mb-4 sm:mb-6">
           <Image
-            src="/images/logo.png"
+            src="/images/logoo.png"
             alt="Orvix Logo"
             fill
             priority
             sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, 208px"
-            className="object-contain drop-shadow-[0_0_22px_rgba(93,214,44,0.4)]"
+            className="object-contain drop-shadow-[0_0_22px_rgba(0,120,255,0.4)]"
           />
         </div>
 
@@ -175,11 +179,11 @@ export default function WelcomeScreen() {
             ======================================================================= */}
         <div className="relative flex items-center justify-center gap-3 sm:gap-5 w-full max-w-xs sm:max-w-md mb-3 sm:mb-4">
           {/* Left Animated Glowing Line */}
-          <div className="relative h-[1.5px] sm:h-[2px] flex-1 overflow-hidden rounded-full bg-[#182B12] shadow-[0_0_8px_rgba(93,214,44,0.35)]">
+          <div className="relative h-[1.5px] sm:h-0.5 flex-1 overflow-hidden rounded-full bg-[#102338] shadow-[0_0_8px_rgba(0,120,255,0.35)]">
             {/* Glowing Base Green Line */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#5DD62C] to-[#5DD62C]" />
+            <div className="absolute inset-0 bg-linear-to-r from-transparent via-[#00B8FF] to-[#075BFF]" />
             {/* Animated Light Shimmer Beam sweeping inwards */}
-            <div className="absolute inset-0 w-2/3 bg-gradient-to-r from-transparent via-white to-transparent animate-laser-right" />
+            <div className="absolute inset-0 w-2/3 bg-linear-to-r from-transparent via-white to-transparent animate-laser-right" />
           </div>
 
           {/* Center Text */}
@@ -188,18 +192,18 @@ export default function WelcomeScreen() {
           </span>
 
           {/* Right Animated Glowing Line */}
-          <div className="relative h-[1.5px] sm:h-[2px] flex-1 overflow-hidden rounded-full bg-[#182B12] shadow-[0_0_8px_rgba(93,214,44,0.35)]">
+          <div className="relative h-[1.5px] sm:h-0.5 flex-1 overflow-hidden rounded-full bg-[#102338] shadow-[0_0_8px_rgba(0,120,255,0.35)]">
             {/* Glowing Base Green Line */}
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#5DD62C] to-[#5DD62C]" />
+            <div className="absolute inset-0 bg-linear-to-l from-transparent via-[#00B8FF] to-[#075BFF]" />
             {/* Animated Light Shimmer Beam sweeping inwards */}
-            <div className="absolute inset-0 w-2/3 bg-gradient-to-l from-transparent via-white to-transparent animate-laser-left" />
+            <div className="absolute inset-0 w-2/3 bg-linear-to-l from-transparent via-white to-transparent animate-laser-left" />
           </div>
         </div>
 
         {/* Large Main Heading: "Orvix Studio" */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-3 sm:mb-4">
           Orvix{" "}
-          <span className="bg-gradient-to-r from-[#46D6B2] via-[#55CF8E] to-[#73CC55] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(24,190,120,0.12)]">
+          <span className="bg-linear-to-r from-[#00B8FF] via-[#168BFF] to-[#075BFF] bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(0,120,255,0.12)]">
             Studio
           </span>
         </h1>
@@ -214,15 +218,15 @@ export default function WelcomeScreen() {
             ======================================================================= */}
         <div className="relative group inline-flex items-center justify-center">
           {/* Ambient Diffused Glowing Backdrop Aura */}
-          <div className="absolute -inset-2.5 rounded-full bg-[#5DD62C]/10 blur-xl pointer-events-none group-hover:bg-[#5DD62C]/20 transition-all duration-300" />
+          <div className="absolute -inset-2.5 rounded-full bg-[#00B8FF]/10 blur-xl pointer-events-none group-hover:bg-[#00B8FF]/20 transition-all duration-300" />
 
           {/* Pill Button */}
           <button
             onClick={handleClose}
-            className="relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-9 py-3 sm:px-12 sm:py-3.5 rounded-full bg-gradient-to-r from-[#46D6B2] via-[#55CF8E] to-[#73CC55] text-[#071104] font-extrabold text-sm sm:text-base tracking-wide hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.45),0_0_12px_rgba(24,190,120,0.16),0_0_24px_rgba(93,214,44,0.12)]"
+            className="relative overflow-hidden inline-flex items-center justify-center gap-2.5 px-9 py-3 sm:px-12 sm:py-3.5 rounded-full bg-linear-to-r from-[#00B8FF] via-[#168BFF] to-[#075BFF] text-white font-extrabold text-sm sm:text-base tracking-wide hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.45),0_0_12px_rgba(0,120,255,0.2),0_0_24px_rgba(7,91,255,0.16)]"
           >
             {/* Sweeping Light Sheen / Glass Shimmer Reflection */}
-            <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none animate-button-shimmer" />
+            <span className="absolute inset-0 w-full h-full bg-linear-to-r from-transparent via-white/20 to-transparent pointer-events-none animate-button-shimmer" />
 
             {/* Label */}
             <span className="relative z-10 font-black">Explore</span>
@@ -238,8 +242,8 @@ export default function WelcomeScreen() {
           className="mt-6 sm:mt-8 flex flex-col items-center justify-center cursor-pointer group opacity-85 hover:opacity-100 transition-opacity"
           aria-label="Scroll to enter"
         >
-          <div className="w-5 h-8 sm:w-6 sm:h-9 rounded-full border border-[#5DD62C]/60 flex items-center justify-center shadow-[0_0_12px_rgba(93,214,44,0.3)] group-hover:border-[#5DD62C] group-hover:shadow-[0_0_20px_rgba(93,214,44,0.6)] transition-all">
-            <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#5DD62C] animate-bounce" />
+          <div className="w-5 h-8 sm:w-6 sm:h-9 rounded-full border border-[#00B8FF]/60 flex items-center justify-center shadow-[0_0_12px_rgba(0,120,255,0.3)] group-hover:border-[#00B8FF] group-hover:shadow-[0_0_20px_rgba(0,120,255,0.6)] transition-all">
+            <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00B8FF] animate-bounce" />
           </div>
         </div>
       </div>

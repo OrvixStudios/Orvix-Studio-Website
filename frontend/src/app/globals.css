@@ -5,8 +5,8 @@
   --foreground: #F8F8F8;
   --brand-bg: #0F0F0F;
   --brand-surface: #202020;
-  --brand-primary: #5DD62C;
-  --brand-secondary: #337418;
+  --brand-primary: #00B8FF;
+  --brand-secondary: #075BFF;
   --brand-text: #F8F8F8;
 }
 
@@ -53,7 +53,7 @@ body {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #337418;
+  background: #075BFF;
 }
 
 /* Completely remove the bottom-left Next.js dev indicator ("N" icon) */
@@ -80,7 +80,7 @@ div[data-nextjs-router-tab] {
   }
   50% {
     transform: scale(1.04) translate(-8px, -5px);
-    filter: brightness(1.2) contrast(1.15) drop-shadow(0 0 30px rgba(93, 214, 44, 0.3));
+    filter: brightness(1.2) contrast(1.15) drop-shadow(0 0 30px rgba(0, 120, 255, 0.3));
   }
   100% {
     transform: scale(1.01) translate(6px, 3px);
@@ -113,16 +113,16 @@ div[data-nextjs-router-tab] {
   0%, 100% {
     box-shadow:
       inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
-      0 0 20px rgba(93, 214, 44, 0.75),
-      0 0 45px rgba(93, 214, 44, 0.45);
+      0 0 20px rgba(0, 120, 255, 0.75),
+      0 0 45px rgba(0, 120, 255, 0.45);
     transform: scale(1);
   }
   50% {
     box-shadow:
       inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
-      0 0 35px rgba(93, 214, 44, 1),
-      0 0 75px rgba(93, 214, 44, 0.75),
-      0 0 120px rgba(93, 214, 44, 0.45);
+      0 0 35px rgba(0, 120, 255, 1),
+      0 0 75px rgba(0, 120, 255, 0.75),
+      0 0 120px rgba(0, 120, 255, 0.45);
     transform: scale(1.03);
   }
 }
@@ -145,7 +145,7 @@ div[data-nextjs-router-tab] {
   animation: buttonShimmerSweep 3.2s ease-in-out infinite;
 }
 
-/* Light Green Divider Line Shimmer (Left to Right) */
+/* Blue Divider Line Shimmer (Left to Right) */
 @keyframes laserSweepRight {
   0% {
     transform: translateX(-100%);
@@ -167,7 +167,7 @@ div[data-nextjs-router-tab] {
   animation: laserSweepRight 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Light Green Divider Line Shimmer (Right to Left) */
+/* Blue Divider Line Shimmer (Right to Left) */
 @keyframes laserSweepLeft {
   0% {
     transform: translateX(100%);
@@ -213,12 +213,12 @@ div[data-nextjs-router-tab] {
 @keyframes faviconPulseGlow {
   0%, 100% {
     transform: scale(0.94);
-    filter: drop-shadow(0 0 10px rgba(93, 214, 44, 0.35));
+    filter: drop-shadow(0 0 10px rgba(0, 120, 255, 0.35));
     opacity: 0.85;
   }
   50% {
     transform: scale(1.08);
-    filter: drop-shadow(0 0 25px rgba(93, 214, 44, 0.95)) drop-shadow(0 0 50px rgba(93, 214, 44, 0.5));
+    filter: drop-shadow(0 0 25px rgba(0, 120, 255, 0.95)) drop-shadow(0 0 50px rgba(0, 120, 255, 0.5));
     opacity: 1;
   }
 }
