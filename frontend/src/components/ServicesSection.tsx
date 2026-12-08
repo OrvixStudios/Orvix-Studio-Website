@@ -217,7 +217,7 @@ export default function ServicesSection() {
               aria-current={activePage === page ? "true" : undefined}
               className={`h-3 w-3 rounded-full transition-all ${
                 activePage === page
-                  ? "scale-110 bg-[#08D991]"
+                  ? "scale-110 bg-[#075BFF]"
                   : "bg-[#DCE3EA] hover:bg-[#AEBCC9]"
               }`}
             />

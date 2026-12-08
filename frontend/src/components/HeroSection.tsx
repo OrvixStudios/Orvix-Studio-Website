@@ -2,12 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative flex min-h-[calc(100vh-95px)] w-full items-center justify-center overflow-hidden bg-[#F8FCFA] py-10 text-[#102B4E] sm:py-12 lg:py-14">
+    <section id="home-hero" className="home-hero-section relative flex min-h-[calc(100vh-95px)] w-full items-center justify-center overflow-hidden py-10 text-[#102B4E] sm:py-12 lg:py-14">
 
       {/* =========================================================================
           HERO CONTENT CONTAINER (EQUAL MARGINS MATCHING HEADER: max-w-7xl px-4 sm:px-6 lg:px-8)
@@ -60,17 +59,6 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-2xl lg:ml-[-7.5%] lg:w-[115%] lg:max-w-none">
-          <Image
-            src="/hero.png"
-            alt="Orvix Studio digital services displayed around a laptop"
-            width={1536}
-            height={1024}
-            priority
-            sizes="(max-width: 1024px) 100vw, 48vw"
-            className="h-auto w-full object-contain"
-          />
-        </div>
       </div>
     </section>
   );
