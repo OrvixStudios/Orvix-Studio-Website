@@ -37,7 +37,7 @@ export default function ContactUsPage() {
             <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-[#102B4E] sm:text-5xl lg:text-[3rem]">
               Let’s Talk About Your{" "}
               <span className="block bg-linear-to-r from-[#00B8FF] to-[#075BFF] bg-clip-text text-transparent">
-                Next Project
+                Next Projects
               </span>
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-6 text-[#475467] sm:text-base sm:leading-7">
