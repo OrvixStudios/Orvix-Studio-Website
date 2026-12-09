@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, HelpCircle, MessageSquare } from "lucide-react";
+import { GlossyActionButton } from "@/components/GlossyContactButton";
 import { faqs } from "@/data/faqsData";
 
 const CATEGORIES = ["All", "Services", "Pricing & Process", "Company & Coverage"] as const;
@@ -101,14 +102,15 @@ export default function FAQSection() {
                     <span>Ask our team</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <a
+                  <GlossyActionButton
+                    icon="whatsapp"
+                    label="Chat on WhatsApp"
                     href="https://wa.me/923208334558"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-medium text-(--text-muted) transition hover:text-(--text-primary)"
-                  >
-                    Chat on WhatsApp
-                  </a>
+                    variant="inline"
+                    size="xs"
+                    external
+                    className="text-xs font-medium text-(--text-muted) hover:text-(--text-primary)"
+                  />
                 </div>
               </div>
             </div>

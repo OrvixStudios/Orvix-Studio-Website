@@ -1,26 +1,38 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ChevronRight, Clock3 } from "lucide-react";
+import { GlossyActionButton, GlossyContactIcon, type GlossyIconType } from "@/components/GlossyContactButton";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 
-const contactOptions = [
+const contactOptions: {
+  title: string;
+  detail: string;
+  href: string;
+  icon: GlossyIconType;
+}[] = [
   {
     title: "Email",
     detail: "orviixstudio.bussiness@gmail.com",
     href: "mailto:orviixstudio.bussiness@gmail.com",
-    icon: Mail,
+    icon: "email",
   },
   {
     title: "Phone",
     detail: "+92 320 8334558",
     href: "tel:+923208334558",
-    icon: Phone,
+    icon: "phone",
+  },
+  {
+    title: "WhatsApp",
+    detail: "+92 320 8334558",
+    href: "https://wa.me/923208334558",
+    icon: "whatsapp",
   },
   {
     title: "Location",
     detail: "Peshawar, Pakistan",
     href: "https://maps.google.com/?q=Peshawar,Pakistan",
-    icon: MapPin,
+    icon: "location",
   },
 ];
 
@@ -106,28 +118,16 @@ export default function ContactUsPage() {
             </p>
 
             <div className="mt-7 space-y-3">
-              {contactOptions.map(({ title, detail, href, icon: Icon }) => (
-                <a
+              {contactOptions.map(({ title, detail, href, icon }) => (
+                <GlossyActionButton
                   key={title}
+                  icon={icon}
+                  label={title}
+                  detail={detail}
                   href={href}
-                  target={href.startsWith("https:") ? "_blank" : undefined}
-                  rel={href.startsWith("https:") ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-4 rounded-2xl border border-(--border-subtle) bg-(--surface-card) p-4 shadow-(--shadow-card) transition hover:-translate-y-0.5 hover:border-[#0175ED]/55 hover:shadow-(--shadow-card-hover)"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-(--accent-soft-border) bg-(--accent-soft) text-(--brand-accent-text)">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-bold text-white">{title}</span>
-                    <span className="mt-0.5 block truncate text-xs text-(--text-muted) sm:text-sm">
-                      {detail}
-                    </span>
-                  </span>
-                  <ArrowRight
-                    className="ml-auto h-4 w-4 text-(--text-muted) transition group-hover:translate-x-1 group-hover:text-(--brand-accent-text)"
-                    aria-hidden="true"
-                  />
-                </a>
+                  variant="card"
+                  showArrow
+                />
               ))}
             </div>
 
@@ -152,9 +152,7 @@ export default function ContactUsPage() {
       <section className="px-6 py-10 sm:px-8 sm:py-12 lg:px-10">
         <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-(--border-subtle) bg-(--surface-card) shadow-(--shadow-card) md:grid-cols-[310px_1fr]">
           <div className="flex flex-col justify-center p-6 sm:p-8">
-            <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-(--accent-soft-border) bg-(--accent-soft) text-(--brand-accent-text)">
-              <MapPin className="h-5 w-5" aria-hidden="true" />
-            </span>
+            <GlossyContactIcon icon="location" size="md" className="mb-4" />
             <h2 className="text-lg font-bold text-white">Peshawar, Pakistan</h2>
             <p className="mt-2 text-sm leading-6 text-(--text-muted)">
               Our team is based in Peshawar and works with businesses across Pakistan and beyond.
