@@ -1,257 +1,264 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  ArrowRight,
-  ArrowUp,
-} from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
-// Official WhatsApp icon with phone inside speech bubble
-const MiniWhatsApp = () => (
-  <svg viewBox="0 0 32 32" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-    <path d="M16 2C8.268 2 2 8.268 2 16c0 2.723.774 5.268 2.112 7.426L2.052 30.08l6.837-2.016A13.914 13.914 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.568c-2.383 0-4.63-.687-6.54-1.875l-.468-.29-4.327 1.275 1.306-4.2-.305-.487A11.524 11.524 0 014.432 16c0-6.379 5.189-11.568 11.568-11.568S27.568 9.621 27.568 16 22.379 27.568 16 27.568zm6.347-8.665c-.348-.174-2.058-1.016-2.378-1.132-.32-.116-.552-.174-.785.174-.232.348-.9 1.132-1.103 1.364-.203.232-.406.261-.754.087-.348-.174-1.469-.541-2.798-1.727-1.034-.922-1.732-2.062-1.935-2.41-.203-.348-.022-.536.152-.709.157-.156.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.785-1.89-1.075-2.589-.283-.68-.57-.587-.785-.598-.203-.01-.435-.012-.667-.012s-.61.087-.928.435c-.32.348-1.22 1.194-1.22 2.912 0 1.718 1.25 3.379 1.424 3.611.174.232 2.459 3.755 5.957 5.267.832.36 1.482.576 1.988.737.836.265 1.596.228 2.197.138.67-.1 2.058-.841 2.348-1.653.29-.812.29-1.508.203-1.653-.087-.145-.319-.232-.667-.406z"/>
-  </svg>
-);
+// Precomputed ISO/IEC 18004 Version 2-M QR Matrix encoding "https://wa.me/923208334558"
+const WHATSAPP_QR_ROWS = [
+  "1111111010110101001111111",
+  "1000001001101010101000001",
+  "1011101000101000101011101",
+  "1011101011010101001011101",
+  "1011101010010101001011101",
+  "1000001010100110001000001",
+  "1111111010101010101111111",
+  "0000000011100000100000000",
+  "1000101111010010111111001",
+  "1011010111101001000011010",
+  "0110111010010001010111100",
+  "0000100000001001100100110",
+  "1001011111101011101001111",
+  "1110010001001101000010010",
+  "0001001010110101001111100",
+  "0010110110010010011110110",
+  "1111011000110011111111100",
+  "0000000010111100100010000",
+  "1111111010011100101010000",
+  "1000001001011011100011111",
+  "1011101010000010111111100",
+  "1011101000111101011100111",
+  "1011101000111010111001010",
+  "1000001001111001001111110",
+  "1111111011100011011000111",
+];
 
-const MiniFacebook = () => (
-  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-  </svg>
-);
+const QR_MODULES_PATH = WHATSAPP_QR_ROWS.flatMap((row, r) =>
+  Array.from(row).map((cell, c) => (cell === "1" ? `M${c},${r}h1v1h-1z` : ""))
+)
+  .filter(Boolean)
+  .join("");
 
-const MiniInstagram = () => (
-  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-2" xmlns="http://www.w3.org/2000/svg">
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
-  </svg>
-);
+interface FooterLinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
 
-const MiniLinkedIn = () => (
-  <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-  </svg>
-);
+const footerColumns: { heading: string; links: FooterLinkItem[] }[] = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "About Us", href: "/#about" },
+      { label: "Services", href: "/#services" },
+      { label: "Process", href: "/#process" },
+      { label: "Our Work", href: "/#local-proof" },
+    ],
+  },
+  {
+    heading: "Solutions",
+    links: [
+      { label: "Web Development", href: "/#services" },
+      { label: "Custom Software", href: "/#services" },
+      { label: "Mobile Apps", href: "/#services" },
+      { label: "AI Automation", href: "/#services" },
+      { label: "SEO & Marketing", href: "/#services" },
+    ],
+  },
+  {
+    heading: "Connect",
+    links: [
+      { label: "Contact Us", href: "/contact-us" },
+      { label: "Start a Project", href: "/contact-us#project-inquiry" },
+      { label: "WhatsApp", href: "https://wa.me/923208334558", external: true },
+      { label: "Instagram", href: "https://instagram.com/orvix2026", external: true },
+      { label: "Facebook", href: "https://facebook.com/orvixstudios", external: true },
+      { label: "LinkedIn", href: "https://linkedin.com", external: true },
+    ],
+  },
+];
+
+function WhatsAppQRCode() {
+  return (
+    <svg
+      viewBox="-2 -2 29 29"
+      className="h-full w-full"
+      shapeRendering="crispEdges"
+      role="img"
+      aria-label="QR code to chat with Orvix Studio on WhatsApp"
+    >
+      <rect x="-2" y="-2" width="29" height="29" fill="#FFFFFF" />
+      <path d={QR_MODULES_PATH} fill="#070B12" />
+    </svg>
+  );
+}
 
 export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="w-full bg-[#060A13] border-t border-white/10 text-[#F8FAFC] pt-16 pb-8 relative z-30">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-          {/* Column 1: Original Brand Logo & Social Pills */}
-          <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/images/logoo.png"
-                alt="Orvix Studio"
-                width={160}
-                height={44}
-                className="h-10 w-auto object-contain object-left"
-                style={{ maxHeight: "42px", width: "auto" }}
-              />
-            </Link>
+    <footer
+      ref={footerRef}
+      className="relative z-30 w-full overflow-hidden border-t border-white/10 bg-[#05070E] text-[#F8FAFC]"
+    >
+      {/* Atmospheric Radial Glow Backdrop (Single-Hue Orvix Blue #0175ED) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: [
+            "radial-gradient(ellipse 68% 85% at 14% 92%, rgba(1, 117, 237, 0.36) 0%, rgba(11, 56, 138, 0.22) 38%, rgba(5, 7, 14, 0) 74%)",
+            "radial-gradient(circle 420px at 10% 34%, rgba(1, 117, 237, 0.14) 0%, transparent 72%)",
+          ].join(", "),
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent"
+      />
 
-            <p className="text-xs sm:text-sm text-[#F8F8F8]/70 leading-relaxed">
-              A premier digital technology agency dedicated to engineering
-              high-performance web solutions, mobile applications, custom software,
-              and targeted SEO growth for modern enterprises.
-            </p>
-
-            {/* Circular Social Mini-Pills: WhatsApp, Facebook, Instagram, LinkedIn */}
-            <div className="flex items-center gap-2.5 pt-2">
-              <a
-                href="https://wa.me/923208334558"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-8 h-8 rounded-full bg-[#202020] border border-[#2F2F2F] hover:border-[#0175ED] hover:bg-[#0175ED] hover:text-white text-[#F8F8F8] flex items-center justify-center transition-all duration-200"
-              >
-                <MiniWhatsApp />
-              </a>
-
-              <a
-                href="https://facebook.com/orvixstudios"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="w-8 h-8 rounded-full bg-[#202020] border border-[#2F2F2F] hover:border-[#1877F2] hover:bg-[#1877F2] text-[#F8F8F8] flex items-center justify-center transition-all duration-200"
-              >
-                <MiniFacebook />
-              </a>
-
-              <a
-                href="https://instagram.com/orvix2026"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="w-8 h-8 rounded-full bg-[#202020] border border-[#2F2F2F] hover:border-[#e1306c] hover:bg-linear-to-tr hover:from-[#f09433] hover:to-[#bc1888] text-[#F8F8F8] flex items-center justify-center transition-all duration-200"
-              >
-                <MiniInstagram />
-              </a>
-
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="w-8 h-8 rounded-full bg-[#202020] border border-[#2F2F2F] hover:border-[#0A66C2] hover:bg-[#0A66C2] text-[#F8F8F8] flex items-center justify-center transition-all duration-200"
-              >
-                <MiniLinkedIn />
-              </a>
+      <div className="relative mx-auto max-w-7xl px-5 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
+        {/* Top Row: QR Block, 3 Navigation Columns, Top-Right Scroll-to-Top Circle */}
+        <div
+          className={`relative flex flex-col gap-12 transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex-row lg:items-start lg:justify-between lg:gap-10 ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+          }`}
+        >
+          {/* Left: Scannable WhatsApp QR Card */}
+          <a
+            href="https://wa.me/923208334558"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex w-fit items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-3 pr-5 backdrop-blur-sm transition-all duration-200 hover:border-[#0175ED]/55 hover:bg-white/[0.06]"
+          >
+            <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white p-1 shadow-[0_10px_28px_rgba(1,117,237,0.28)] ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-[1.04] sm:h-[72px] sm:w-[72px]">
+              <WhatsAppQRCode />
             </div>
+            <div className="text-xs leading-relaxed text-slate-300/85 sm:text-[13px]">
+              <p className="font-medium text-white/95">Scan this QR code to</p>
+              <p className="text-slate-400 transition-colors group-hover:text-white/90">
+                chat on WhatsApp.
+              </p>
+            </div>
+          </a>
+
+          {/* Middle: 3 Clean Link Columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-14 lg:gap-20">
+            {footerColumns.map((col) => (
+              <div key={col.heading}>
+                <h3 className="mb-3.5 text-xs font-medium tracking-wide text-slate-400">
+                  {col.heading}
+                </h3>
+                <ul className="space-y-2.5 text-sm">
+                  {col.links.map((item) => (
+                    <li key={item.label}>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block text-white/88 transition-colors duration-200 hover:text-[#60A5FA]"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="inline-block text-white/88 transition-colors duration-200 hover:text-[#60A5FA]"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          {/* Column 2: QUICK LINKS */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#F8F8F8]">
-              QUICK LINKS
-            </h4>
-            <div className="h-0.5 w-8 bg-[#0175ED] mt-1.5 mb-4 rounded-full"></div>
+          {/* Top-Right Circular Scroll-to-Top Button */}
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="absolute right-0 top-0 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition-all duration-200 hover:border-[#0175ED]/80 hover:bg-[#0175ED]/20 hover:text-white lg:static"
+          >
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
 
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#F8F8F8]/75">
-              <li>
-                <Link href="/" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/#about" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Our Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/#local-proof" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Portfolio
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact-us" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Contact Us
-                </Link>
-              </li>
-            </ul>
-          </div>
+        {/* Meta & Legal Row (Positioned cleanly above the giant wordmark) */}
+        <div
+          className={`mt-14 flex flex-col justify-between gap-2.5 text-xs text-white/50 transition-all delay-100 duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none sm:mt-20 sm:flex-row sm:items-center sm:pr-16 lg:mt-24 ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
+        >
+          <p>
+            All rights reserved. &copy; {new Date().getFullYear()}{" "}
+            <span className="text-white/75">Orvix Studio</span>
+          </p>
 
-          {/* Column 3: OUR SERVICES */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#F8F8F8]">
-              OUR SERVICES
-            </h4>
-            <div className="h-0.5 w-8 bg-[#0175ED] mt-1.5 mb-4 rounded-full"></div>
-
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#F8F8F8]/75">
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Website Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Custom Software Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> App Development (iOS & Android)
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Local SEO & Technical SEO
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Digital Marketing & Ads
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Video Editing & Content Writing
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: CONTACT & HEADQUARTERS */}
-          <div className="space-y-4">
-            <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider text-[#F8F8F8]">
-                CONTACT & HEADQUARTERS
-              </h4>
-              <div className="h-0.5 w-8 bg-[#0175ED] mt-1.5 mb-4 rounded-full"></div>
-            </div>
-
-            <div className="space-y-3 text-xs sm:text-sm text-[#F8F8F8]/80">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0175ED] shrink-0 mt-0.5" />
-                <span>Peshawar, Pakistan</span>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#0175ED] shrink-0" />
-                <a href="tel:+923208334558" className="hover:text-[#0175ED] transition-colors">
-                  +92 320 8334558
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#0175ED] shrink-0" />
-                <a href="mailto:Orvixstack@gmail.com" className="hover:text-[#0175ED] transition-colors">
-                  Orvixstack@gmail.com
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#0175ED] shrink-0" />
-                <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="pt-2">
-              <Link
-                href="/contact-us#project-inquiry"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#0175ED] text-white shadow-lg hover:brightness-110 transition-all duration-200"
-              >
-                <span>Start a Project</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span>Peshawar, Pakistan</span>
+            <span aria-hidden="true" className="text-white/25">
+              &middot;
+            </span>
+            <a
+              href="mailto:Orvixstack@gmail.com"
+              className="transition-colors hover:text-white/90"
+            >
+              Orvixstack@gmail.com
+            </a>
+            <span aria-hidden="true" className="text-white/25">
+              &middot;
+            </span>
+            <a
+              href="tel:+923208334558"
+              className="transition-colors hover:text-white/90"
+            >
+              +92 320 8334558
+            </a>
           </div>
         </div>
 
-        {/* Bottom Bar: Adjusted with Right Spacing so WhatsApp button never overlaps */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#F8F8F8]/60 sm:pr-24">
-          <div>
-            &copy; 2026 <strong className="text-[#F8F8F8]">Orvix Studio</strong>. All Rights Reserved.
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="hidden md:inline text-[#F8F8F8]/50">Official Digital Platform</span>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-1 text-[#0175ED] hover:underline cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
+        {/* Signature Oversized Clipped Brand Wordmark */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none mt-7 select-none transition-all delay-150 duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none sm:mt-9 ${
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+          }`}
+        >
+          <div className="-mb-[0.18em] flex w-full justify-center text-center font-display text-[clamp(2.65rem,13.6vw,11.6rem)] font-bold leading-[0.86] tracking-[-0.04em] whitespace-nowrap">
+            <span className="bg-linear-to-b from-white via-white/95 to-white/55 bg-clip-text text-transparent">
+              Orvix Studio
+            </span>
           </div>
         </div>
       </div>
