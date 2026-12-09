@@ -10,7 +10,7 @@ import FooterCTASection from "@/components/FooterCTASection";
 
 export default function Home() {
   return (
-    <div className="home-page w-full bg-transparent text-[#F8F8F8]">
+    <div className="home-page w-full bg-(--surface-canvas) text-(--text-primary)">
       <HeroSection />
       <ServicesMarquee />
       <AboutSection />

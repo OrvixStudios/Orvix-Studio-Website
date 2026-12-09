@@ -80,35 +80,35 @@ export default function ProjectInquiryForm({
 		}
 	}
 
-	const inputClassName = `w-full rounded-lg border px-3.5 py-3 text-sm outline-none transition focus:border-[#00B8FF] focus:ring-4 focus:ring-[#00B8FF]/15 ${
+	const inputClassName = `w-full rounded-xl border px-3.5 py-3 text-sm outline-none transition focus:border-[#0175ED] focus:ring-4 focus:ring-[#0175ED]/15 ${
 		isLight
-			? "border-[#D0D5DD] bg-white text-[#101828] placeholder:text-[#98A2B3]"
+			? "border-(--border-subtle) bg-(--surface-subtle) text-(--text-primary) placeholder:text-(--text-muted)"
 			: "border-[#3A3A3A] bg-[#0B0B0B] text-[#F8F8F8] placeholder:text-[#8A8A8A]"
 	}`;
 
 	return (
 		<aside
 			id={id}
-			className={`w-full max-w-xl justify-self-center rounded-2xl border p-5 sm:p-7 lg:flex lg:flex-col lg:justify-self-end ${
+			className={`w-full max-w-xl justify-self-center rounded-3xl border p-5 sm:p-7 lg:flex lg:flex-col lg:justify-self-end ${
 				isLight
-					? "h-auto border-[#E4E7EC] bg-white shadow-[0_20px_60px_rgba(16,24,40,0.10)]"
+					? "h-auto border-(--border-subtle) bg-(--surface-card) shadow-(--shadow-card)"
 					: "h-full border-[#2B2B2B] bg-[#111111]/95 shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
 			}`}
 		>
 			<div className="mb-5">
-				<p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00B8FF]">
+				<p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--brand-accent-text)">
 					{eyebrow}
 				</p>
 				<h2
 					className={`mt-2 text-2xl font-bold tracking-tight sm:text-3xl ${
-						isLight ? "text-[#101828]" : "text-[#F8F8F8]"
+						isLight ? "text-(--text-primary)" : "text-[#F8F8F8]"
 					}`}
 				>
 					{heading}
 				</h2>
 				<p
 					className={`mt-2 text-sm leading-relaxed ${
-						isLight ? "text-[#667085]" : "text-[#B0B0B0]"
+						isLight ? "text-(--text-muted)" : "text-[#B0B0B0]"
 					}`}
 				>
 					{description}
@@ -177,7 +177,7 @@ export default function ProjectInquiryForm({
 							id={`${id}-service`}
 							className={`${
 								inputClassName
-							} ${isLight ? "text-[#667085]" : "text-[#B0B0B0]"}`}
+							} ${isLight ? "text-(--text-secondary)" : "text-[#B0B0B0]"}`}
 							name="service"
 							defaultValue=""
 							required
@@ -243,13 +243,13 @@ export default function ProjectInquiryForm({
 				<button
 					type="submit"
 					disabled={isSubmitting}
-					className="inline-flex w-full items-center justify-center rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(0,120,255,0.2)] transition hover:brightness-95 focus:outline-none focus:ring-4 focus:ring-[#00B8FF]/25 disabled:cursor-not-allowed disabled:opacity-60"
+					className="inline-flex w-full items-center justify-center rounded-full bg-[#0175ED] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(1,117,237,0.24)] transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-[#0175ED]/25 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
 				>
 					{isSubmitting ? "Sending your inquiry…" : submitLabel}
 				</button>
 				<p
 					className={`text-center text-xs ${
-						isLight ? "text-[#667085]" : "text-[#8A8A8A]"
+						isLight ? "text-(--text-muted)" : "text-[#8A8A8A]"
 					}`}
 				>
 					Your details will only be used to respond to your project inquiry.
