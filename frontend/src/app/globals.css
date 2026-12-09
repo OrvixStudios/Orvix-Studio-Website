@@ -82,7 +82,7 @@ body {
   background-color: var(--surface-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -207,6 +207,13 @@ html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#E5EEF7]"],
 html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#E2ECF6]"],
 html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#B8D7FF]"] {
   border-color: var(--border-subtle) !important;
+}
+
+/* Sticky scroll runway height for ServicesSection on desktop */
+@media (min-width: 1024px) {
+  .services-scroll-runway {
+    min-height: var(--services-scroll-runway, 520vh);
+  }
 }
 
 /* Custom scrollbar */
