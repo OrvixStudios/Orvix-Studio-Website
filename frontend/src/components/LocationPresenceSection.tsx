@@ -7,6 +7,7 @@ import {
   Globe2,
   MapPin,
 } from "lucide-react";
+import { GlossyContactIcon } from "@/components/GlossyContactButton";
 import {
   MAP_VIEWBOX,
   NATIONAL_ZONES,
@@ -859,14 +860,11 @@ export default function LocationPresenceSection() {
             {mapMode === "pakistan" ? (
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0175ED]/20 text-[#3898FF]">
-                      {activeNationalZone.isGlobal ? (
-                        <Globe2 className="h-4 w-4" aria-hidden="true" />
-                      ) : (
-                        <MapPin className="h-4 w-4" aria-hidden="true" />
-                      )}
-                    </span>
+                  <div className="flex items-center gap-2.5">
+                    <GlossyContactIcon
+                      icon={activeNationalZone.isGlobal ? "globe" : "location"}
+                      size="sm"
+                    />
                     <div>
                       <h3 className="text-sm font-bold text-white">
                         {activeNationalZone.label}
@@ -929,10 +927,8 @@ export default function LocationPresenceSection() {
             ) : (
               <div className="flex flex-col gap-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0175ED]/20 text-[#3898FF]">
-                      <MapPin className="h-4 w-4" aria-hidden="true" />
-                    </span>
+                  <div className="flex items-center gap-2.5">
+                    <GlossyContactIcon icon="location" size="sm" />
                     <h3 className="text-sm font-bold text-white">
                       {activePeshawarHub.name}, Peshawar
                     </h3>

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import { GlossyActionButton } from "@/components/GlossyContactButton";
 
 // Precomputed ISO/IEC 18004 Version 2-M QR Matrix encoding "https://wa.me/923208334558"
 const WHATSAPP_QR_ROWS = [
@@ -226,26 +227,37 @@ export default function Footer() {
             <span className="text-white/75">Orvix Studio</span>
           </p>
 
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span>Peshawar, Pakistan</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <GlossyActionButton
+              icon="location"
+              label="Peshawar, Pakistan"
+              href="/#local-proof"
+              variant="inline"
+              size="xs"
+              className="transition-colors hover:text-white/90"
+            />
             <span aria-hidden="true" className="text-white/25">
               &middot;
             </span>
-            <a
+            <GlossyActionButton
+              icon="email"
+              label="orviixstudio.bussiness@gmail.com"
               href="mailto:orviixstudio.bussiness@gmail.com"
+              variant="inline"
+              size="xs"
               className="transition-colors hover:text-white/90"
-            >
-              orviixstudio.bussiness@gmail.com
-            </a>
+            />
             <span aria-hidden="true" className="text-white/25">
               &middot;
             </span>
-            <a
+            <GlossyActionButton
+              icon="phone"
+              label="+92 320 8334558"
               href="tel:+923208334558"
+              variant="inline"
+              size="xs"
               className="transition-colors hover:text-white/90"
-            >
-              +92 320 8334558
-            </a>
+            />
           </div>
         </div>
 
