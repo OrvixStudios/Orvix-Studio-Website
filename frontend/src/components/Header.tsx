@@ -106,7 +106,7 @@ export default function Header() {
       setIsScrolled(window.scrollY > 30);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -122,24 +122,28 @@ export default function Header() {
     window.dispatchEvent(new Event("orvix-theme-change"));
   };
 
+  const navLinkClass = (isActive: boolean) =>
+    `relative flex items-center justify-center py-2 px-3.5 text-xs sm:text-[13px] tracking-[0.14em] uppercase transition-colors ${
+      isActive ? "text-white font-semibold" : "text-slate-300 hover:text-white font-medium"
+    }`;
+
   return (
     <header
       data-scrolled={isScrolled ? "true" : "false"}
-      className={`site-header w-full z-40 transition-all duration-300 ease-in-out ${
+      className={`site-header w-full z-40 transition-all duration-300 ease-out ${
         isScrolled
-          ? "fixed top-2 sm:top-3 left-0 right-0 px-3 sm:px-6 lg:px-8"
-          : "relative bg-[#F8FCFA] border-b border-[#E4E7EC]"
+          ? "fixed top-2.5 sm:top-3 left-0 right-0 px-3 sm:px-6 lg:px-8"
+          : "relative bg-[#080E1A] border-b border-white/10"
       }`}
     >
       <div
-        className={`max-w-7xl mx-auto transition-all duration-300 ease-in-out ${
+        className={`max-w-7xl mx-auto transition-all duration-300 ease-out ${
           isScrolled
-            ? "rounded-full bg-[#F8FCFA]/95 backdrop-blur-md border border-[#E4E7EC] shadow-xl shadow-slate-900/10 px-4 sm:px-6 py-2"
-            : "px-7 sm:px-6 lg:px-8 py-3.5"
+            ? "rounded-full bg-[#080E1A]/92 backdrop-blur-xl border border-white/12 shadow-[0_16px_40px_rgba(0,0,0,0.35)] px-4 sm:px-6 py-2.5"
+            : "px-5 sm:px-6 lg:px-8 py-3.5"
         }`}
       >
-        <div className="flex items-center justify-between">
-          {/* Logo with Responsive Max Height */}
+        <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
             onClick={() => setActiveTab("HOME")}
@@ -151,46 +155,36 @@ export default function Header() {
               width={140}
               height={38}
               priority
-              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
               style={{ maxHeight: "36px", width: "auto" }}
             />
           </Link>
 
-          {/* Desktop Navigation with Glowing Underline Active Indicator */}
-          <nav className="hidden lg:flex items-center gap-2 xl:gap-4">
-            {/* HOME */}
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Primary">
             <Link
               href="/"
               onClick={() => setActiveTab("HOME")}
-              className={`relative flex flex-col items-center justify-center py-2.5 px-4 text-xs sm:text-sm tracking-widest uppercase transition-colors ${
-                activeTab === "HOME"
-                  ? "text-[#102B4E] font-bold"
-                  : "text-[#475467] hover:text-[#075BFF] font-medium"
-              }`}
+              className={navLinkClass(activeTab === "HOME")}
             >
-              <span>HOME</span>
+              <span>Home</span>
               {activeTab === "HOME" && (
-                <span className="absolute bottom-0 h-0.75 w-7 rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] shadow-[0_0_8px_rgba(0,120,255,0.4)]" />
+                <span className="absolute bottom-0 h-0.5 w-6 rounded-full bg-[#0175ED]" />
               )}
             </Link>
 
-            {/* ABOUT US */}
             <Link
               href="/#about"
               onClick={() => setActiveTab("ABOUT US")}
-              className={`relative flex flex-col items-center justify-center py-2.5 px-4 text-xs sm:text-sm tracking-widest uppercase transition-colors ${
-                activeTab === "ABOUT US"
-                  ? "text-[#102B4E] font-bold"
-                  : "text-[#475467] hover:text-[#075BFF] font-medium"
-              }`}
+              className={navLinkClass(activeTab === "ABOUT US")}
             >
-              <span>ABOUT US</span>
+              <span>About Us</span>
               {activeTab === "ABOUT US" && (
-                  <span className="absolute bottom-0 h-0.75 w-7 rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] shadow-[0_0_8px_rgba(0,120,255,0.4)]" />
+                <span className="absolute bottom-0 h-0.5 w-6 rounded-full bg-[#0175ED]" />
               )}
             </Link>
 
-            {/* OUR SERVICES */}
+            {/* Services Dropdown */}
             <div
               className="relative flex items-center"
               onMouseEnter={() => setServicesOpen(true)}
@@ -200,37 +194,34 @@ export default function Header() {
               }}
             >
               <button
+                type="button"
                 onClick={() => {
                   setActiveTab("SERVICES");
-                  setServicesOpen(true);
+                  setServicesOpen((open) => !open);
                 }}
-                className={`relative flex items-center gap-1.5 py-2.5 px-4 text-xs sm:text-sm tracking-widest uppercase transition-colors ${
-                  activeTab === "SERVICES" || servicesOpen
-                    ? "text-[#102B4E] font-bold"
-                    : "text-[#475467] hover:text-[#075BFF] font-medium"
-                }`}
+                aria-expanded={servicesOpen}
+                className={`${navLinkClass(activeTab === "SERVICES" || servicesOpen)} gap-1.5 cursor-pointer`}
               >
-                <span>SERVICES</span>
+                <span>Services</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    servicesOpen ? "rotate-180 text-[#075BFF]" : ""
+                    servicesOpen ? "rotate-180 text-[#0175ED]" : ""
                   }`}
                 />
                 {(activeTab === "SERVICES" || servicesOpen) && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.75 w-7 rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] shadow-[0_0_8px_rgba(0,120,255,0.35)]" />
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-6 rounded-full bg-[#0175ED]" />
                 )}
               </button>
 
-              {/* Main Services Dropdown Box */}
               {servicesOpen && (
-                <div className="absolute top-full left-0 pt-2.5 z-50">
-                  <div className="w-64 rounded-2xl bg-white border border-[#E4E7EC] shadow-xl shadow-slate-900/15 py-2.5">
-                    {servicesTree.map((cat, idx) => {
+                <div className="absolute top-full left-0 pt-3 z-50">
+                  <div className="w-64 rounded-2xl bg-(--surface-card) border border-(--border-subtle) shadow-2xl shadow-black/25 py-2">
+                    {servicesTree.map((cat) => {
                       const isHovered = activeSubMenu === cat.name;
 
                       return (
                         <div
-                          key={idx}
+                          key={cat.name}
                           className="relative"
                           onMouseEnter={() => cat.subItems && setActiveSubMenu(cat.name)}
                         >
@@ -238,35 +229,36 @@ export default function Header() {
                             <div
                               className={`flex items-center justify-between px-3.5 py-2 mx-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                                 isHovered
-                                  ? "bg-[#EAF4FF] text-[#075BFF]"
-                                  : "text-[#344054] hover:text-[#075BFF] hover:bg-[#F8FAFC]"
+                                  ? "bg-(--accent-soft) text-(--brand-accent-text)"
+                                  : "text-(--text-secondary) hover:text-(--brand-accent-text) hover:bg-(--surface-subtle)"
                               }`}
                             >
                               <span>{cat.name}</span>
                               <ChevronRight
                                 className={`w-3.5 h-3.5 transition-colors ${
-                                  isHovered ? "text-[#075BFF]" : "text-[#667085]"
+                                  isHovered ? "text-(--brand-accent-text)" : "text-(--text-muted)"
                                 }`}
                               />
                             </div>
                           ) : (
                             <Link
                               href={cat.href || "/#services"}
-                              className="block px-3.5 py-2 mx-1.5 rounded-lg text-xs font-semibold text-[#344054] hover:text-[#075BFF] hover:bg-[#F8FAFC] transition-colors"
+                              onClick={() => setServicesOpen(false)}
+                              className="block px-3.5 py-2 mx-1.5 rounded-lg text-xs font-semibold text-(--text-secondary) hover:text-(--brand-accent-text) hover:bg-(--surface-subtle) transition-colors"
                             >
                               {cat.name}
                             </Link>
                           )}
 
-                          {/* Sub Dropdown Box: Solid, Clean Box, No Green Border */}
                           {cat.subItems && isHovered && (
                             <div className="absolute left-full top-0 pl-2 z-50">
-                              <div className="w-60 rounded-2xl bg-white border border-[#E4E7EC] shadow-xl shadow-slate-900/15 py-2.5">
-                                {cat.subItems.map((sub, sIdx) => (
+                              <div className="w-60 rounded-2xl bg-(--surface-card) border border-(--border-subtle) shadow-2xl shadow-black/25 py-2">
+                                {cat.subItems.map((sub) => (
                                   <Link
-                                    key={sIdx}
+                                    key={sub.name}
                                     href={sub.href}
-                                    className="block px-3.5 py-2 mx-1.5 rounded-lg text-xs font-medium text-[#475467] hover:text-[#075BFF] hover:bg-[#F8FAFC] transition-colors"
+                                    onClick={() => setServicesOpen(false)}
+                                    className="block px-3.5 py-2 mx-1.5 rounded-lg text-xs font-medium text-(--text-secondary) hover:text-(--brand-accent-text) hover:bg-(--surface-subtle) transition-colors"
                                   >
                                     {sub.name}
                                   </Link>
@@ -282,46 +274,36 @@ export default function Header() {
               )}
             </div>
 
-            {/* OUR WORK */}
             <Link
               href="/#local-proof"
               onClick={() => setActiveTab("PORTFOLIO")}
-              className={`relative flex flex-col items-center justify-center py-2.5 px-4 text-xs sm:text-sm tracking-widest uppercase transition-colors ${
-                activeTab === "PORTFOLIO"
-                  ? "text-[#102B4E] font-bold"
-                  : "text-[#475467] hover:text-[#075BFF] font-medium"
-              }`}
+              className={navLinkClass(activeTab === "PORTFOLIO")}
             >
-              <span>OUR WORK</span>
+              <span>Our Work</span>
               {activeTab === "PORTFOLIO" && (
-                <span className="absolute bottom-0 h-0.75 w-7 rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] shadow-[0_0_8px_rgba(0,120,255,0.35)]" />
+                <span className="absolute bottom-0 h-0.5 w-6 rounded-full bg-[#0175ED]" />
               )}
             </Link>
 
-            {/* CONTACT US */}
             <Link
               href="/contact-us"
               onClick={() => setActiveTab("CONTACT US")}
-              className={`relative flex flex-col items-center justify-center py-2.5 px-4 text-xs sm:text-sm tracking-widest uppercase transition-colors ${
-                activeTab === "CONTACT US"
-                  ? "text-[#102B4E] font-bold"
-                  : "text-[#475467] hover:text-[#075BFF] font-medium"
-              }`}
+              className={navLinkClass(activeTab === "CONTACT US")}
             >
-              <span>CONTACT US</span>
+              <span>Contact Us</span>
               {activeTab === "CONTACT US" && (
-                <span className="absolute bottom-0 h-0.75 w-7 rounded-full bg-linear-to-r from-[#00B8FF] to-[#075BFF] shadow-[0_0_8px_rgba(0,120,255,0.35)]" />
+                <span className="absolute bottom-0 h-0.5 w-6 rounded-full bg-[#0175ED]" />
               )}
             </Link>
           </nav>
 
-          {/* Right Section: Button & Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right Section */}
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <Link
               href="/contact-us#project-inquiry"
-              className="hidden sm:inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold bg-linear-to-r from-[#00B8FF] to-[#075BFF] text-white shadow-lg shadow-[#00B8FF]/20 hover:scale-105 transition-all duration-200"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#0175ED] text-white shadow-[0_4px_16px_rgba(1,117,237,0.28)] hover:brightness-110 transition-all duration-200"
             >
-              Start a Project
+              <span>Start a Project</span>
             </Link>
 
             <button
@@ -330,19 +312,19 @@ export default function Header() {
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
               aria-pressed={theme === "dark"}
               title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D0D5DD] bg-white/80 text-[#344054] shadow-sm transition hover:border-[#00B8FF] hover:text-[#075BFF] focus:outline-none focus:ring-4 focus:ring-[#00B8FF]/20"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/8 text-slate-200 transition hover:border-[#0175ED]/70 hover:bg-white/12 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#0175ED]/40 cursor-pointer"
             >
-              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {theme === "dark" ? <Sun className="h-4 w-4 sm:h-4.5 sm:w-4.5" /> : <Moon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />}
             </button>
 
-            {/* Mobile Hamburger Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl text-[#344054] hover:text-[#075BFF] hover:bg-[#F2F4F7] transition-colors focus:outline-none"
+              className="lg:hidden p-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
               aria-label="Toggle Mobile Menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-6 h-6 text-[#075BFF]" />
+                <X className="w-6 h-6 text-[#0175ED]" />
               ) : (
                 <Menu className="w-6 h-6" />
               )}
@@ -351,19 +333,16 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu (Polished & Fully Responsive) */}
+      {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <>
-          {/* Dark Backdrop Overlay */}
           <div
             onClick={() => setMobileMenuOpen(false)}
             className="lg:hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity"
           />
 
-          {/* Drawer Box */}
-          <div className="lg:hidden fixed inset-x-3 sm:inset-x-6 top-16 sm:top-20 z-50 rounded-2xl bg-white border border-[#E4E7EC] p-5 shadow-2xl shadow-slate-900/20 max-h-[82vh] overflow-y-auto">
+          <div className="lg:hidden fixed inset-x-3 sm:inset-x-6 top-16 sm:top-20 z-50 rounded-2xl bg-(--surface-card) border border-(--border-subtle) p-5 shadow-2xl max-h-[82vh] overflow-y-auto">
             <div className="flex flex-col gap-1.5">
-              {/* HOME */}
               <Link
                 href="/"
                 onClick={() => {
@@ -372,17 +351,13 @@ export default function Header() {
                 }}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors ${
                   activeTab === "HOME"
-                    ? "bg-[#EAF4FF] text-[#102B4E] border-l-2 border-[#075BFF]"
-                    : "text-[#475467] hover:bg-[#F2F4F7] hover:text-[#102B4E]"
+                    ? "bg-(--accent-soft) text-(--text-primary) border-l-2 border-[#0175ED]"
+                    : "text-(--text-secondary) hover:bg-(--surface-subtle) hover:text-(--text-primary)"
                 }`}
               >
-                <span>HOME</span>
-                {activeTab === "HOME" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#075BFF] shadow-[0_0_8px_rgba(7,91,255,0.45)]"></span>
-                )}
+                <span>Home</span>
               </Link>
 
-              {/* ABOUT US */}
               <Link
                 href="/#about"
                 onClick={() => {
@@ -391,54 +366,49 @@ export default function Header() {
                 }}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors ${
                   activeTab === "ABOUT US"
-                    ? "bg-[#EAF4FF] text-[#102B4E] border-l-2 border-[#075BFF]"
-                    : "text-[#475467] hover:bg-[#F2F4F7] hover:text-[#102B4E]"
+                    ? "bg-(--accent-soft) text-(--text-primary) border-l-2 border-[#0175ED]"
+                    : "text-(--text-secondary) hover:bg-(--surface-subtle) hover:text-(--text-primary)"
                 }`}
               >
-                <span>ABOUT US</span>
-                {activeTab === "ABOUT US" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#075BFF] shadow-[0_0_8px_rgba(7,91,255,0.45)]"></span>
-                )}
+                <span>About Us</span>
               </Link>
 
-              {/* SERVICES (Expandable Accordion) */}
               <div className="py-1">
                 <button
+                  type="button"
                   onClick={() =>
-                    setMobileExpandedCat(
-                      mobileExpandedCat === "ALL" ? null : "ALL"
-                    )
+                    setMobileExpandedCat(mobileExpandedCat === "ALL" ? null : "ALL")
                   }
                   className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors ${
                     activeTab === "SERVICES" || mobileExpandedCat === "ALL"
-                      ? "bg-[#EAF4FF] text-[#102B4E] border-l-2 border-[#075BFF]"
-                      : "text-[#475467] hover:bg-[#F2F4F7] hover:text-[#102B4E]"
+                      ? "bg-(--accent-soft) text-(--text-primary) border-l-2 border-[#0175ED]"
+                      : "text-(--text-secondary) hover:bg-(--surface-subtle) hover:text-(--text-primary)"
                   }`}
                 >
-                  <span>OUR SERVICES</span>
+                  <span>Our Services</span>
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-200 ${
-                      mobileExpandedCat === "ALL" ? "rotate-180 text-[#075BFF]" : ""
+                      mobileExpandedCat === "ALL" ? "rotate-180 text-[#0175ED]" : ""
                     }`}
                   />
                 </button>
 
                 {mobileExpandedCat === "ALL" && (
-                  <div className="mt-1 pl-3 pr-1 py-1 space-y-1.5 bg-[#F8FAFC] rounded-xl border border-[#E4E7EC]">
-                    {servicesTree.map((cat, idx) => (
-                      <div key={idx} className="border-b border-[#E4E7EC] pb-1.5 last:border-none">
+                  <div className="mt-1 pl-3 pr-1 py-1.5 space-y-1.5 bg-(--surface-subtle) rounded-xl border border-(--border-subtle)">
+                    {servicesTree.map((cat) => (
+                      <div key={cat.name} className="border-b border-(--border-subtle) pb-1.5 last:border-none">
                         {cat.subItems ? (
                           <div>
-                            <div className="px-3 py-1.5 text-xs font-semibold text-[#075BFF]">
+                            <div className="px-3 py-1.5 text-xs font-semibold text-(--brand-accent-text)">
                               {cat.name}
                             </div>
                             <div className="pl-3 space-y-1">
-                              {cat.subItems.map((sub, sIdx) => (
+                              {cat.subItems.map((sub) => (
                                 <Link
-                                  key={sIdx}
+                                  key={sub.name}
                                   href={sub.href}
                                   onClick={() => setMobileMenuOpen(false)}
-                                  className="block px-2.5 py-1 text-xs text-[#475467] hover:text-[#075BFF] transition-colors"
+                                  className="block px-2.5 py-1 text-xs text-(--text-secondary) hover:text-(--brand-accent-text) transition-colors"
                                 >
                                   &bull; {sub.name}
                                 </Link>
@@ -449,7 +419,7 @@ export default function Header() {
                           <Link
                             href={cat.href || "/#services"}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="block px-3 py-1.5 text-xs font-semibold text-[#475467] hover:text-[#075BFF] transition-colors"
+                            className="block px-3 py-1.5 text-xs font-semibold text-(--text-secondary) hover:text-(--brand-accent-text) transition-colors"
                           >
                             {cat.name}
                           </Link>
@@ -460,7 +430,6 @@ export default function Header() {
                 )}
               </div>
 
-              {/* OUR WORK */}
               <Link
                 href="/#local-proof"
                 onClick={() => {
@@ -469,17 +438,13 @@ export default function Header() {
                 }}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors ${
                   activeTab === "PORTFOLIO"
-                    ? "bg-[#EAF4FF] text-[#102B4E] border-l-2 border-[#075BFF]"
-                    : "text-[#475467] hover:bg-[#F2F4F7] hover:text-[#102B4E]"
+                    ? "bg-(--accent-soft) text-(--text-primary) border-l-2 border-[#0175ED]"
+                    : "text-(--text-secondary) hover:bg-(--surface-subtle) hover:text-(--text-primary)"
                 }`}
               >
-                <span>OUR WORK</span>
-                {activeTab === "PORTFOLIO" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#075BFF] shadow-[0_0_8px_rgba(7,91,255,0.45)]"></span>
-                )}
+                <span>Our Work</span>
               </Link>
 
-              {/* CONTACT US */}
               <Link
                 href="/contact-us"
                 onClick={() => {
@@ -488,22 +453,18 @@ export default function Header() {
                 }}
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors ${
                   activeTab === "CONTACT US"
-                    ? "bg-[#EAF4FF] text-[#102B4E] border-l-2 border-[#075BFF]"
-                    : "text-[#475467] hover:bg-[#F2F4F7] hover:text-[#102B4E]"
+                    ? "bg-(--accent-soft) text-(--text-primary) border-l-2 border-[#0175ED]"
+                    : "text-(--text-secondary) hover:bg-(--surface-subtle) hover:text-(--text-primary)"
                 }`}
               >
-                <span>CONTACT US</span>
-                {activeTab === "CONTACT US" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#075BFF] shadow-[0_0_8px_rgba(7,91,255,0.45)]"></span>
-                )}
+                <span>Contact Us</span>
               </Link>
 
-              {/* CTA Button in Drawer */}
-              <div className="pt-3 mt-1 border-t border-[#E4E7EC]">
+              <div className="pt-3 mt-1 border-t border-(--border-subtle)">
                 <Link
                   href="/contact-us#project-inquiry"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold bg-linear-to-r from-[#00B8FF] to-[#075BFF] text-white shadow-lg shadow-[#00B8FF]/20 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-[#0175ED] text-white shadow-lg transition-all"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="w-4 h-4" />

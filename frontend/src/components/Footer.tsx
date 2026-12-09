@@ -45,10 +45,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#101010] border-t border-[#222222] text-[#F8F8F8] pt-16 pb-8 relative z-30">
-      <div className="max-w-7xl mx-auto px-7 sm:px-6 lg:px-8">
+    <footer className="w-full bg-[#060A13] border-t border-white/10 text-[#F8FAFC] pt-16 pb-8 relative z-30">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#242424]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           {/* Column 1: Original Brand Logo & Social Pills */}
           <div className="space-y-4">
             <Link href="/" className="inline-block">
@@ -75,7 +75,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-8 h-8 rounded-full bg-[#202020] border border-[#2F2F2F] hover:border-[#00B8FF] hover:bg-[#00B8FF] hover:text-white text-[#F8F8F8] flex items-center justify-center transition-all duration-200"
+                className="w-8 h-8 rounded-full bg-[#202020] border border-[#2F2F2F] hover:border-[#0175ED] hover:bg-[#0175ED] hover:text-white text-[#F8F8F8] flex items-center justify-center transition-all duration-200"
               >
                 <MiniWhatsApp />
               </a>
@@ -117,32 +117,32 @@ export default function Footer() {
             <h4 className="text-sm font-bold uppercase tracking-wider text-[#F8F8F8]">
               QUICK LINKS
             </h4>
-            <div className="h-0.5 w-8 bg-linear-to-r from-[#00B8FF] to-[#075BFF] mt-1.5 mb-4 rounded-full"></div>
+            <div className="h-0.5 w-8 bg-[#0175ED] mt-1.5 mb-4 rounded-full"></div>
 
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#F8F8F8]/75">
               <li>
-                <Link href="/" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Home
+                <Link href="/" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Home
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> About Us
+                <Link href="/#about" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> About Us
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Our Services
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Our Services
                 </Link>
               </li>
               <li>
-                <Link href="/#local-proof" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Portfolio
+                <Link href="/#local-proof" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Portfolio
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Contact Us
+                <Link href="/contact-us" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Contact Us
                 </Link>
               </li>
             </ul>
@@ -153,37 +153,37 @@ export default function Footer() {
             <h4 className="text-sm font-bold uppercase tracking-wider text-[#F8F8F8]">
               OUR SERVICES
             </h4>
-            <div className="h-0.5 w-8 bg-linear-to-r from-[#00B8FF] to-[#075BFF] mt-1.5 mb-4 rounded-full"></div>
+            <div className="h-0.5 w-8 bg-[#0175ED] mt-1.5 mb-4 rounded-full"></div>
 
             <ul className="space-y-2.5 text-xs sm:text-sm text-[#F8F8F8]/75">
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Website Development
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Website Development
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Custom Software Development
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Custom Software Development
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> App Development (iOS & Android)
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> App Development (iOS & Android)
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Local SEO & Technical SEO
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Local SEO & Technical SEO
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Digital Marketing & Ads
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Digital Marketing & Ads
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00B8FF] flex items-center gap-1.5 transition-colors">
-                  <span className="text-[#00B8FF] font-bold">&rsaquo;</span> Video Editing & Content Writing
+                <Link href="/#services" className="hover:text-[#0175ED] flex items-center gap-1.5 transition-colors">
+                  <span className="text-[#0175ED] font-bold">&rsaquo;</span> Video Editing & Content Writing
                 </Link>
               </li>
             </ul>
@@ -195,31 +195,31 @@ export default function Footer() {
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#F8F8F8]">
                 CONTACT & HEADQUARTERS
               </h4>
-              <div className="h-0.5 w-8 bg-linear-to-r from-[#00B8FF] to-[#075BFF] mt-1.5 mb-4 rounded-full"></div>
+              <div className="h-0.5 w-8 bg-[#0175ED] mt-1.5 mb-4 rounded-full"></div>
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm text-[#F8F8F8]/80">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#00B8FF] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#0175ED] shrink-0 mt-0.5" />
                 <span>Peshawar, Pakistan</span>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#00B8FF] shrink-0" />
-                <a href="tel:+923208334558" className="hover:text-[#00B8FF] transition-colors">
+                <Phone className="w-4 h-4 text-[#0175ED] shrink-0" />
+                <a href="tel:+923208334558" className="hover:text-[#0175ED] transition-colors">
                   +92 320 8334558
                 </a>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#00B8FF] shrink-0" />
-                <a href="mailto:Orvixstack@gmail.com" className="hover:text-[#00B8FF] transition-colors">
+                <Mail className="w-4 h-4 text-[#0175ED] shrink-0" />
+                <a href="mailto:Orvixstack@gmail.com" className="hover:text-[#0175ED] transition-colors">
                   Orvixstack@gmail.com
                 </a>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#00B8FF] shrink-0" />
+                <Clock className="w-4 h-4 text-[#0175ED] shrink-0" />
                 <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function Footer() {
             <div className="pt-2">
               <Link
                 href="/contact-us#project-inquiry"
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold bg-linear-to-r from-[#00B8FF] to-[#075BFF] text-white shadow-lg transition-all duration-200"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#0175ED] text-white shadow-lg hover:brightness-110 transition-all duration-200"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -247,7 +247,7 @@ export default function Footer() {
             <span className="hidden md:inline text-[#F8F8F8]/50">Official Digital Platform</span>
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-1 text-[#00B8FF] hover:underline cursor-pointer"
+              className="flex items-center gap-1 text-[#0175ED] hover:underline cursor-pointer"
             >
               <span>Back to Top</span>
               <ArrowUp className="w-3.5 h-3.5" />

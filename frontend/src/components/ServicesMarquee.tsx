@@ -11,15 +11,16 @@ const serviceNames = [
 
 function ServiceItems() {
   return (
-    <div className="flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12 lg:gap-16 lg:pr-16">
+    <div className="flex shrink-0 items-center gap-7 pr-7 sm:gap-10 sm:pr-10">
       {serviceNames.map((name) => (
-        <span key={name} className="flex shrink-0 items-center gap-8 sm:gap-12 lg:gap-16">
-          <span className="whitespace-nowrap text-sm font-medium tracking-wide text-white/90 sm:text-base">
+        <span key={name} className="flex shrink-0 items-center gap-7 sm:gap-10">
+          <span className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.14em] text-slate-200 sm:text-[13px]">
             {name}
           </span>
-          <span className="text-lg font-semibold text-[#00B8FF]/75 sm:text-xl" aria-hidden="true">
-            ✳
-          </span>
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-[#0175ED]"
+            aria-hidden="true"
+          />
         </span>
       ))}
     </div>
@@ -30,7 +31,7 @@ export default function ServicesMarquee() {
   return (
     <section
       aria-label="Orvix Studio services"
-      className="overflow-hidden border-y border-[#242424] bg-black py-4 sm:py-5"
+      className="services-marquee-wrapper overflow-hidden border-b border-white/10 bg-[#080E1A] py-3.5 sm:py-4"
     >
       <div className="services-marquee-track flex w-max" aria-hidden="true">
         <ServiceItems />
