@@ -1,87 +1,124 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, HelpCircle, MessageSquare } from "lucide-react";
+import { faqs } from "@/data/faqsData";
 
-const faqs = [
-  {
-    question: "What services does Orvix Studio provide?",
-    answer:
-      "We offer web development, custom software development, mobile app development, ERP and CRM systems, AI automation, e-commerce development, SEO, digital marketing, UI/UX design, and graphic design.",
-  },
-  {
-    question: "Is Orvix Studio a registered software house?",
-    answer: "Yes. Orvix Studio is an SECP-registered software house in Pakistan.",
-  },
-  {
-    question: "How much does website development cost in Peshawar?",
-    answer:
-      "The cost depends on the number of pages, required features, design complexity, content, integrations, and whether you need a standard website, e-commerce store, or custom web application. Contact us for a tailored quotation.",
-  },
-  {
-    question: "Do you develop custom software for businesses?",
-    answer:
-      "Yes. We build custom software based on your workflows and business requirements, including CRM, ERP, inventory, POS, reporting, and automation systems.",
-  },
-  {
-    question: "Do you provide SEO and digital marketing after website launch?",
-    answer:
-      "Yes. We provide SEO, content strategy, social media marketing, paid advertising, design, and ongoing website support to help your business grow after launch.",
-  },
-  {
-    question: "Do you work with clients outside Peshawar?",
-    answer:
-      "Yes. While we are based in Peshawar, we work with clients throughout Pakistan and internationally through online meetings and structured project communication.",
-  },
-];
+const CATEGORIES = ["All", "Services", "Pricing & Process", "Company & Coverage"] as const;
+type CategoryFilter = (typeof CATEGORIES)[number];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All");
+  const [openQuestion, setOpenQuestion] = useState<string | null>(faqs[0]?.question ?? null);
+
+  const visibleFaqs = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? faqs
+        : faqs.filter((item) => item.category === selectedCategory),
+    [selectedCategory]
+  );
+
+  const handleCategoryChange = (category: CategoryFilter) => {
+    setSelectedCategory(category);
+    const nextList =
+      category === "All" ? faqs : faqs.filter((item) => item.category === category);
+    if (!nextList.some((item) => item.question === openQuestion)) {
+      setOpenQuestion(nextList[0]?.question ?? null);
+    }
+  };
 
   return (
     <section
       id="faqs"
       aria-labelledby="faqs-heading"
-      className="relative overflow-hidden bg-(--surface-canvas) py-16 text-(--text-primary) sm:py-20 lg:py-24 border-b border-(--border-subtle)"
+      className="relative overflow-hidden bg-(--surface-canvas) py-14 text-(--text-primary) sm:py-16 lg:py-20"
     >
       <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-5 sm:px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14 lg:px-8">
         {/* Left Sticky Column */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-accent-text)">
-            06 / FAQs
+            Common Questions
           </p>
           <h2
             id="faqs-heading"
-            className="mt-3 text-3xl font-bold leading-tight tracking-[-0.025em] text-(--text-primary) sm:text-4xl"
+            className="mt-3 text-2xl font-bold leading-tight tracking-[-0.025em] text-(--text-primary) sm:text-3xl"
           >
-            Frequently Asked Questions
+            Everything You Need to Know Before Starting
           </h2>
           <p className="mt-4 max-w-md text-sm leading-6 text-(--text-muted) sm:text-base sm:leading-7">
-            Find answers to common questions about our services, process, and working with Orvix Studio.
+            Browse answers about our development services, pricing, custom software builds, and
+            working with Orvix Studio locally or remotely.
           </p>
 
+          {/* Category Filter Pills */}
+          <div className="mt-6" role="tablist" aria-label="Filter FAQs by category">
+            <p className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-(--text-muted)">
+              Filter by Topic
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((category) => {
+                const isActive = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleCategoryChange(category)}
+                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                      isActive
+                        ? "border-[#0175ED] bg-[#0175ED] text-white shadow-[0_4px_14px_rgba(1,117,237,0.28)]"
+                        : "border-(--border-subtle) bg-(--surface-subtle) text-(--text-secondary) hover:border-[#0175ED]/45 hover:text-(--text-primary)"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Direct Contact Card */}
           <div className="mt-7 rounded-2xl border border-(--border-subtle) bg-(--surface-subtle) p-5">
-            <p className="text-sm font-semibold text-(--text-primary)">
-              Still have a specific question?
-            </p>
-            <p className="mt-1 text-xs leading-5 text-(--text-muted)">
-              Share your requirements and our team will respond with clear timelines and pricing.
-            </p>
-            <Link
-              href="/contact-us#project-inquiry"
-              className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-(--brand-accent-text) hover:underline"
-            >
-              <span>Ask our team</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            <div className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-(--accent-soft-border) bg-(--accent-soft) text-(--brand-accent-text)">
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-(--text-primary)">
+                  Still have a specific question?
+                </p>
+                <p className="mt-1 text-xs leading-5 text-(--text-muted)">
+                  Share your requirements and our team will respond with clear timelines and pricing.
+                </p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-4">
+                  <Link
+                    href="/contact-us#project-inquiry"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--brand-accent-text) hover:underline"
+                  >
+                    <span>Ask our team</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  <a
+                    href="https://wa.me/923208334558"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-(--text-muted) transition hover:text-(--text-primary)"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Right Column: Clean Click-to-Toggle Accordion (No hover-jump bug) */}
+        {/* Right Column: Clean Click-to-Toggle Accordion */}
         <div className="flex flex-col gap-3">
-          {faqs.map(({ question, answer }, index) => {
-            const isOpen = openIndex === index;
+          {visibleFaqs.map(({ question, answer, category }, index) => {
+            const isOpen = openQuestion === question;
             const answerId = `faq-answer-${index}`;
 
             return (
@@ -98,11 +135,17 @@ export default function FAQSection() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={answerId}
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left text-[15px] font-semibold leading-snug text-(--text-primary) sm:px-6 sm:text-base cursor-pointer"
+                    onClick={() => setOpenQuestion(isOpen ? null : question)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4.5 text-left text-[15px] font-semibold leading-snug text-(--text-primary) sm:px-6 sm:text-base"
                   >
-                    <span className={isOpen ? "text-(--brand-accent-text)" : ""}>
-                      {question}
+                    <span className="flex flex-col gap-1">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-(--text-muted)">
+                        <HelpCircle className="h-3 w-3 text-[#0175ED]" aria-hidden="true" />
+                        {category}
+                      </span>
+                      <span className={isOpen ? "text-(--brand-accent-text)" : ""}>
+                        {question}
+                      </span>
                     </span>
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${

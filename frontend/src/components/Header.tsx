@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useSyncExternalStore } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronRight, Menu, Moon, Sun, X, ArrowRight } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 interface SubMenuItem {
   name: string;
@@ -69,29 +70,8 @@ const servicesTree: ServiceCategory[] = [
   },
 ];
 
-const THEME_STORAGE_KEY = "orvix-theme";
-let fallbackTheme: "light" | "dark" = "light";
-
-function subscribeToTheme(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener("orvix-theme-change", callback);
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener("orvix-theme-change", callback);
-  };
-}
-
-function getThemeSnapshot(): "light" | "dark" {
-  try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
-  } catch {
-    return fallbackTheme;
-  }
-}
-
 export default function Header() {
   const pathname = usePathname();
-  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => "light");
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState("HOME");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -99,11 +79,11 @@ export default function Header() {
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
 
-  const currentTab = pathname?.startsWith("/contact") ? "CONTACT US" : activeTab;
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+  const currentTab = pathname?.startsWith("/contact")
+    ? "CONTACT US"
+    : pathname?.startsWith("/faqs")
+      ? "FAQS"
+      : activeTab;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -113,18 +93,6 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    fallbackTheme = nextTheme;
-    document.documentElement.dataset.theme = nextTheme;
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-    } catch {
-      // Use the in-memory preference for this page if storage is unavailable.
-    }
-    window.dispatchEvent(new Event("orvix-theme-change"));
-  };
 
   const navLinkClass = (isActive: boolean) =>
     `relative flex items-center justify-center py-1.5 px-3 text-xs sm:text-[13px] tracking-[0.04em] transition-colors duration-200 ${
@@ -275,6 +243,14 @@ export default function Header() {
               </Link>
 
               <Link
+                href="/faqs"
+                onClick={() => setActiveTab("FAQS")}
+                className={navLinkClass(currentTab === "FAQS")}
+              >
+                <span>FAQs</span>
+              </Link>
+
+              <Link
                 href="/contact-us"
                 onClick={() => setActiveTab("CONTACT US")}
                 className={navLinkClass(currentTab === "CONTACT US")}
@@ -286,40 +262,15 @@ export default function Header() {
 
           {/* Right Section */}
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              aria-pressed={theme === "dark"}
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex items-center gap-0.5 rounded-full border border-white/20 bg-white/12 p-1 backdrop-blur-md transition hover:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/30 cursor-pointer"
-            >
-              <span
-                className={`inline-flex h-6.5 w-6.5 items-center justify-center rounded-full transition-all duration-200 ${
-                  theme === "light"
-                    ? "bg-white text-[#080E1A] shadow-xs"
-                    : "text-white/75"
-                }`}
+            <div className="hidden sm:inline-flex">
+              <AnimatedButton
+                href="/contact-us#project-inquiry"
+                surface="dark"
+                size="sm"
               >
-                <Sun className="h-3.5 w-3.5" />
-              </span>
-              <span
-                className={`inline-flex h-6.5 w-6.5 items-center justify-center rounded-full transition-all duration-200 ${
-                  theme === "dark"
-                    ? "bg-white text-[#080E1A] shadow-xs"
-                    : "text-white/75"
-                }`}
-              >
-                <Moon className="h-3.5 w-3.5" />
-              </span>
-            </button>
-
-            <Link
-              href="/contact-us#project-inquiry"
-              className="hidden sm:inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold bg-white text-[#080E1A] hover:bg-white/90 shadow-xs transition-colors duration-200"
-            >
-              <span>Start a Project</span>
-            </Link>
+                Start a Project
+              </AnimatedButton>
+            </div>
 
             <button
               type="button"
@@ -450,6 +401,21 @@ export default function Header() {
               </Link>
 
               <Link
+                href="/faqs"
+                onClick={() => {
+                  setActiveTab("FAQS");
+                  setMobileMenuOpen(false);
+                }}
+                className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                  currentTab === "FAQS"
+                    ? "bg-white/12 text-white font-semibold"
+                    : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
+                }`}
+              >
+                <span>FAQs</span>
+              </Link>
+
+              <Link
                 href="/contact-us"
                 onClick={() => {
                   setActiveTab("CONTACT US");
@@ -465,14 +431,15 @@ export default function Header() {
               </Link>
 
               <div className="pt-3 mt-1 border-t border-white/15">
-                <Link
+                <AnimatedButton
                   href="/contact-us#project-inquiry"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#080E1A] hover:bg-white/90 transition-colors"
+                  surface="dark"
+                  size="md"
+                  fullWidth
                 >
-                  <span>Start a Project</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  Start a Project
+                </AnimatedButton>
               </div>
             </div>
           </div>

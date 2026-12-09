@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 const WELCOME_STORAGE_KEY = "orvix_welcome_dismissed";
 
@@ -116,14 +116,14 @@ export default function WelcomeScreen() {
           Engineering web platforms, mobile apps, custom ERP systems, and growth infrastructure for modern businesses.
         </p>
 
-        <button
+        <AnimatedButton
           type="button"
           onClick={handleClose}
-          className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#0175ED] text-white font-semibold text-sm sm:text-base tracking-wide shadow-[0_12px_32px_rgba(1,117,237,0.35)] hover:brightness-110 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+          surface="dark"
+          size="lg"
         >
-          <span>Explore Studio</span>
-          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-        </button>
+          Explore Studio
+        </AnimatedButton>
       </div>
     </div>
   );

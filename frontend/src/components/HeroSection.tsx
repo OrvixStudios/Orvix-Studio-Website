@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   ArrowDown,
-  ArrowRight,
   Code2,
   Cpu,
   Globe2,
@@ -14,6 +12,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 import HeroSculptureCanvas from "@/components/HeroSculptureCanvas";
 
 const HERO_SCENES = [
@@ -157,19 +156,23 @@ export default function HeroSection() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <Link
+                <AnimatedButton
                   href="#services"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:border-[#0175ED] hover:bg-[#0175ED]/15 sm:text-sm"
+                  surface="dark"
+                  variant="secondary"
+                  size="md"
+                  uppercase
                 >
-                  <span>Explore Services</span>
-                </Link>
-                <Link
+                  Explore Services
+                </AnimatedButton>
+                <AnimatedButton
                   href="/contact-us#project-inquiry"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#0175ED] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_24px_rgba(1,117,237,0.35)] transition hover:brightness-110 sm:text-sm"
+                  surface="dark"
+                  size="md"
+                  uppercase
                 >
-                  <span>Start a Project</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                  Start a Project
+                </AnimatedButton>
               </div>
             </div>
           </div>
@@ -193,13 +196,14 @@ export default function HeroSection() {
                 and mobile ecosystems—built around your actual business operations, not generic templates.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
+                <AnimatedButton
                   href="/contact-us#project-inquiry"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#0175ED] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:brightness-110"
+                  surface="dark"
+                  size="md"
+                  uppercase
                 >
-                  <span>Get a Quote</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                  Get a Quote
+                </AnimatedButton>
               </div>
             </div>
 
@@ -264,12 +268,16 @@ export default function HeroSection() {
                   Our Core <br />
                   <span className="text-[#0175ED]">Solutions</span>
                 </h2>
-                <Link
-                  href="#services"
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0175ED] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_24px_rgba(1,117,237,0.35)] transition hover:brightness-110"
-                >
-                  <span>View All 8 Services</span>
-                </Link>
+                <div className="mt-5">
+                  <AnimatedButton
+                    href="#services"
+                    surface="dark"
+                    size="md"
+                    uppercase
+                  >
+                    View All 8 Services
+                  </AnimatedButton>
+                </div>
               </div>
 
               <div className="space-y-4">
@@ -370,13 +378,14 @@ export default function HeroSection() {
                 in Peshawar with modern global standards.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link
+                <AnimatedButton
                   href="/contact-us#project-inquiry"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#0175ED] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_24px_rgba(1,117,237,0.35)] transition hover:brightness-110 sm:text-sm"
+                  surface="dark"
+                  size="lg"
+                  uppercase
                 >
-                  <span>Start a Project</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                  Start a Project
+                </AnimatedButton>
               </div>
             </div>
 

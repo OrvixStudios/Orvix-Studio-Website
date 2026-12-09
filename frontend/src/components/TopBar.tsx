@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 
 const WhatsAppIcon = () => (
   <svg
@@ -16,18 +16,11 @@ export default function TopBar() {
   return (
     <div className="site-topbar w-full bg-[#060A13] border-b border-white/8 text-[11px] sm:text-xs text-slate-300 py-2 px-5 sm:px-6 lg:px-8 z-50 relative">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-y-1.5 gap-x-4">
-        {/* Left Side: Address & Hours */}
+        {/* Left Side: Location */}
         <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1">
           <div className="flex items-center gap-1.5 text-slate-300">
             <MapPin className="w-3.5 h-3.5 text-[#0175ED] shrink-0" aria-hidden="true" />
             <span>Peshawar, Pakistan</span>
-          </div>
-
-          <span className="hidden sm:inline text-white/20" aria-hidden="true">/</span>
-
-          <div className="flex items-center gap-1.5 text-slate-400">
-            <Clock className="w-3.5 h-3.5 text-[#0175ED] shrink-0" aria-hidden="true" />
-            <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
           </div>
         </div>
 
@@ -58,11 +51,11 @@ export default function TopBar() {
           <span className="hidden sm:inline text-white/20" aria-hidden="true">/</span>
 
           <a
-            href="mailto:Orvixstack@gmail.com"
+            href="mailto:orviixstudio.bussiness@gmail.com"
             className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
           >
             <Mail className="w-3.5 h-3.5 text-[#0175ED] shrink-0" aria-hidden="true" />
-            <span>Orvixstack@gmail.com</span>
+            <span>orviixstudio.bussiness@gmail.com</span>
           </a>
         </div>
       </div>

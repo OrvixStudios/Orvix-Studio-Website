@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 const services = [
 	"Website Development",
@@ -80,10 +81,10 @@ export default function ProjectInquiryForm({
 		}
 	}
 
-	const inputClassName = `w-full rounded-xl border px-3.5 py-3 text-sm outline-none transition focus:border-[#0175ED] focus:ring-4 focus:ring-[#0175ED]/15 ${
+	const inputClassName = `w-full rounded-xl border px-3.5 py-3 text-sm outline-none transition focus:border-[#0175ED] focus:ring-4 focus:ring-[#0175ED]/20 ${
 		isLight
 			? "border-(--border-subtle) bg-(--surface-subtle) text-(--text-primary) placeholder:text-(--text-muted)"
-			: "border-[#3A3A3A] bg-[#0B0B0B] text-[#F8F8F8] placeholder:text-[#8A8A8A]"
+			: "border-white/12 bg-white/[0.04] text-white placeholder:text-slate-400 [color-scheme:dark]"
 	}`;
 
 	return (
@@ -92,33 +93,34 @@ export default function ProjectInquiryForm({
 			className={`w-full max-w-xl justify-self-center rounded-3xl border p-5 sm:p-7 lg:flex lg:flex-col lg:justify-self-end ${
 				isLight
 					? "h-auto border-(--border-subtle) bg-(--surface-card) shadow-(--shadow-card)"
-					: "h-full border-[#2B2B2B] bg-[#111111]/95 shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
+					: "h-auto border-white/12 bg-(--surface-contrast) text-(--text-on-contrast) shadow-[0_20px_50px_rgba(8,14,26,0.45)]"
 			}`}
 		>
 			<div className="mb-5">
-				<p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--brand-accent-text)">
+				<p
+					className={`font-mono text-xs font-semibold uppercase tracking-[0.18em] ${
+						isLight ? "text-(--brand-accent-text)" : "text-[#3898FF]"
+					}`}
+				>
 					{eyebrow}
 				</p>
 				<h2
 					className={`mt-2 text-2xl font-bold tracking-tight sm:text-3xl ${
-						isLight ? "text-(--text-primary)" : "text-[#F8F8F8]"
+						isLight ? "text-(--text-primary)" : "text-white"
 					}`}
 				>
 					{heading}
 				</h2>
 				<p
 					className={`mt-2 text-sm leading-relaxed ${
-						isLight ? "text-(--text-muted)" : "text-[#B0B0B0]"
+						isLight ? "text-(--text-muted)" : "text-slate-300"
 					}`}
 				>
 					{description}
 				</p>
 			</div>
 
-			<form
-				onSubmit={handleSubmit}
-				className={isLight ? "space-y-4" : "flex flex-1 flex-col space-y-4"}
-			>
+			<form onSubmit={handleSubmit} className="space-y-4">
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<div>
 						<label htmlFor={`${id}-name`} className="sr-only">
@@ -177,7 +179,7 @@ export default function ProjectInquiryForm({
 							id={`${id}-service`}
 							className={`${
 								inputClassName
-							} ${isLight ? "text-(--text-secondary)" : "text-[#B0B0B0]"}`}
+							} ${isLight ? "text-(--text-secondary)" : "text-slate-300 [&>option]:bg-[#080E1A] [&>option]:text-white"}`}
 							name="service"
 							defaultValue=""
 							required
@@ -200,11 +202,7 @@ export default function ProjectInquiryForm({
 				<div className="flex flex-1 flex-col">
 					<textarea
 						id={`${id}-details`}
-						className={`${
-							inputClassName
-						} mt-0 min-h-28 resize-y ${
-							isLight ? "" : "flex-1"
-						}`}
+						className={`${inputClassName} mt-0 min-h-28 resize-y`}
 						name="details"
 						placeholder="Describe your project *"
 						maxLength={3000}
@@ -240,16 +238,18 @@ export default function ProjectInquiryForm({
 					</p>
 				)}
 
-				<button
+				<AnimatedButton
 					type="submit"
 					disabled={isSubmitting}
-					className="inline-flex w-full items-center justify-center rounded-full bg-[#0175ED] px-5 py-3 text-sm font-bold text-white shadow-[0_8px_24px_rgba(1,117,237,0.24)] transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-[#0175ED]/25 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+					surface={isLight ? "light" : "dark"}
+					size="lg"
+					fullWidth
 				>
 					{isSubmitting ? "Sending your inquiry…" : submitLabel}
-				</button>
+				</AnimatedButton>
 				<p
 					className={`text-center text-xs ${
-						isLight ? "text-(--text-muted)" : "text-[#8A8A8A]"
+						isLight ? "text-(--text-muted)" : "text-slate-400"
 					}`}
 				>
 					Your details will only be used to respond to your project inquiry.
