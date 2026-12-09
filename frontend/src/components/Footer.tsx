@@ -54,6 +54,7 @@ const footerColumns: { heading: string; links: FooterLinkItem[] }[] = [
       { label: "Services", href: "/#services" },
       { label: "Process", href: "/#process" },
       { label: "Our Work", href: "/#local-proof" },
+      { label: "FAQs", href: "/faqs" },
     ],
   },
   {
@@ -231,10 +232,10 @@ export default function Footer() {
               &middot;
             </span>
             <a
-              href="mailto:Orvixstack@gmail.com"
+              href="mailto:orviixstudio.bussiness@gmail.com"
               className="transition-colors hover:text-white/90"
             >
-              Orvixstack@gmail.com
+              orviixstudio.bussiness@gmail.com
             </a>
             <span aria-hidden="true" className="text-white/25">
               &middot;

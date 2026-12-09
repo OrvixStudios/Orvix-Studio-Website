@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 
 const steps = [
   {
@@ -32,7 +31,63 @@ const steps = [
     description:
       "After launch, we help with updates, maintenance, marketing, and future improvements.",
   },
-];
+] as const;
+
+const SECOND_DIGIT_PATHS: Record<string, string> = {
+  "01": "M 41 13 L 49 5.5 V 38.5 M 40 38.5 H 58",
+  "02": "M 37.5 13 C 37.5 8 42 5.5 48 5.5 C 54 5.5 58.5 9 58.5 14.5 C 58.5 19.8 54 23.2 47.5 28 L 37.5 38.5 H 59.5",
+  "03": "M 38 10.5 C 40 7 43.8 5.5 48.5 5.5 C 54.2 5.5 58.2 8.8 58.2 13.5 C 58.2 17.8 54.8 20.8 49.5 21.5 M 44.5 21.5 H 49.5 C 55.2 22 59.2 25.4 59.2 30.5 C 59.2 35.6 54.5 38.5 48.2 38.5 C 43 38.5 39 36.6 37 33.2",
+  "04": "M 53.5 38.5 V 5.5 L 36.5 28 H 59.5",
+  "05": "M 57.5 5.5 H 39.5 L 38 20.5 C 40.5 18.5 44 17.5 48 17.5 C 54.5 17.5 59 21.8 59 28 C 59 34.4 54 38.5 47.2 38.5 C 42.2 38.5 38.5 36.6 36.5 33.2",
+};
+
+function CustomStepNumberIcon({ number }: { number: string }) {
+  const gradId = `orvix-step-grad-${number}`;
+  const digitPath = SECOND_DIGIT_PATHS[number] ?? SECOND_DIGIT_PATHS["01"];
+
+  return (
+    <svg
+      viewBox="0 0 66 44"
+      className="h-9 w-auto transition-transform duration-200 group-hover:translate-x-0.5"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={gradId} x1="4" y1="4" x2="60" y2="40" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="50%" stopColor="#0175ED" />
+          <stop offset="100%" stopColor="#3898FF" />
+        </linearGradient>
+      </defs>
+
+      {/* Architectural '0' with diagonal tech slash */}
+      <path
+        d="M 16 5.5 H 18 C 24 5.5 28 10 28 16.5 V 27.5 C 28 34 24 38.5 18 38.5 H 16 C 10 38.5 6 34 6 27.5 V 16.5 C 6 10 10 5.5 16 5.5 Z"
+        stroke={`url(#${gradId})`}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 12.5 27.5 L 21.5 16.5"
+        stroke="#60A5FA"
+        strokeOpacity="0.65"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+
+      {/* Custom Second Digit (1 - 5) */}
+      <path
+        d={digitPath}
+        stroke={`url(#${gradId})`}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function ProcessSection() {
   return (
@@ -58,7 +113,7 @@ export default function ProcessSection() {
         <div className="relative mt-12 sm:mt-14">
           {/* Desktop Horizontal Connector Track */}
           <div
-            className="pointer-events-none absolute left-[10%] right-[10%] top-6 hidden h-px bg-(--border-strong) lg:block"
+            className="pointer-events-none absolute left-[10%] right-[10%] top-10 hidden h-px bg-[#0175ED]/25 lg:block"
             aria-hidden="true"
           />
 
@@ -66,21 +121,17 @@ export default function ProcessSection() {
             {steps.map(({ number, title, description }) => (
               <li
                 key={number}
-                className="group relative flex flex-col rounded-2xl border border-(--border-subtle) bg-(--surface-card) p-6 shadow-(--shadow-card) transition-all duration-200 hover:-translate-y-1 hover:border-[#0175ED]/55 hover:shadow-(--shadow-card-hover)"
+                className="group relative flex flex-col rounded-2xl border border-white/12 bg-(--surface-contrast) p-6 text-(--text-on-contrast) shadow-[0_14px_34px_-10px_rgba(8,14,26,0.42)] transition-all duration-200 hover:-translate-y-1 hover:border-[#0175ED]/65 hover:shadow-[0_20px_44px_-10px_rgba(1,117,237,0.3)]"
               >
-                <div className="relative z-10 flex items-center justify-between lg:flex-col lg:items-start lg:gap-4">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-(--accent-soft-border) bg-(--surface-card) font-mono text-sm font-bold text-[#0175ED] shadow-xs transition-colors group-hover:bg-[#0175ED] group-hover:text-white group-hover:border-transparent">
-                    {number}
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-(--text-muted) lg:hidden">
-                    Step {number}
-                  </span>
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="sr-only">Step {number}: </span>
+                  <CustomStepNumberIcon number={number} />
                 </div>
 
-                <h3 className="mt-5 text-lg font-bold leading-snug text-(--text-primary)">
+                <h3 className="mt-5 text-lg font-bold leading-snug text-white">
                   {title}
                 </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-6 text-(--text-muted)">
+                <p className="mt-2.5 flex-1 text-sm leading-6 text-slate-300">
                   {description}
                 </p>
               </li>
@@ -89,13 +140,13 @@ export default function ProcessSection() {
         </div>
 
         <div className="mt-10 flex justify-center sm:mt-12">
-          <Link
+          <AnimatedButton
             href="/contact-us#project-inquiry"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#0175ED] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(1,117,237,0.24)] transition hover:brightness-110 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#0175ED]/25"
+            surface="light"
+            size="lg"
           >
-            <span>Start Your Project</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+            Start Your Project
+          </AnimatedButton>
         </div>
       </div>
     </section>

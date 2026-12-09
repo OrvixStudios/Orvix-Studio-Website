@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, Code2, Cpu, Layers, Search, Smartphone, TrendingUp } from "lucide-react";
+import { Code2, Cpu, Layers, Search, Smartphone, TrendingUp } from "lucide-react";
+import AnimatedButton from "@/components/AnimatedButton";
 import AnimatedCounter from "@/components/AnimatedCounter";
 
 const highlights = [
@@ -45,13 +45,14 @@ export default function AboutSection() {
             technology to serve clients across Pakistan and worldwide.
           </p>
 
-          <Link
+          <AnimatedButton
             href="/contact-us#project-inquiry"
-            className="group mt-7 inline-flex items-center gap-2 rounded-full bg-[#0175ED] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(1,117,237,0.24)] transition hover:brightness-110 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-[#0175ED]/25"
+            surface="light"
+            size="md"
+            className="mt-7"
           >
-            <span>Get a Custom Project Quote</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+            Get a Custom Project Quote
+          </AnimatedButton>
         </div>
 
         {/* Right Column: Bespoke Architectural Digital Ecosystem Bento (Replaces overview.png AI clipart) */}

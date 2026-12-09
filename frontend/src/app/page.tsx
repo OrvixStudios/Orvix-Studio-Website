@@ -3,9 +3,7 @@ import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProcessSection from "@/components/ProcessSection";
 import ServicesMarquee from "@/components/ServicesMarquee";
-import FAQSection from "@/components/FAQSection";
-import AreasWeServeSection from "@/components/AreasWeServeSection";
-import LocalProofSection from "@/components/LocalProofSection";
+import LocationPresenceSection from "@/components/LocationPresenceSection";
 import FooterCTASection from "@/components/FooterCTASection";
 
 export default function Home() {
@@ -16,9 +14,7 @@ export default function Home() {
       <AboutSection />
       <ServicesSection />
       <ProcessSection />
-      <LocalProofSection />
-      <AreasWeServeSection />
-      <FAQSection />
+      <LocationPresenceSection />
       <FooterCTASection />
     </div>
   );

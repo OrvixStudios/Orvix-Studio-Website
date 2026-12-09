@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Software House in Peshawar | Web, App, AI & SEO Services | Orvix Studio",
+  title: "Orvix Studio | Software House in Peshawar",
   description:
     "Orvix Studio is an SECP-registered software house in Peshawar offering web development, mobile apps, custom software, ERP, AI automation, SEO, and digital marketing services across Pakistan.",
   icons: {

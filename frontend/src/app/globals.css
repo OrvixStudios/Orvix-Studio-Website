@@ -37,14 +37,15 @@
   --shadow-card-hover: 0 4px 10px rgba(15, 23, 42, 0.06), 0 20px 40px -8px rgba(1, 117, 237, 0.14);
 }
 
-html[data-theme="dark"] {
+/* Reusable Dark Theme Scope (applied explicitly per page/section) */
+.theme-dark {
   color-scheme: dark;
   --background: #070B12;
   --foreground: #F1F5F9;
 
   /* Exact Same Single Logo Brand Color (#0175ED) */
   --brand-color: #0175ED;
-  --brand-accent-text: #0175ED;
+  --brand-accent-text: #3898FF;
 
   /* Semantic Surface Tokens (Dark) */
   --surface-canvas: #070B12;
@@ -182,6 +183,12 @@ pre,
   animation: brandPulse 1.6s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-brand-pulse {
+    animation: none;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -193,53 +200,76 @@ pre,
   }
 }
 
-/* =========================================================
-   COMPATIBILITY DARK-MODE RESKIN FOR UNMODIFIED SUBPAGES (/contact-us)
-   ========================================================= */
-html[data-theme="dark"] .contact-page-compat [class*="bg-white"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="bg-white"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="bg-[#F0FAFF]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="bg-[#F4FAFF]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="bg-[#F8FAFC]"] {
-  background-color: var(--surface-card) !important;
+/* Interactive Location Map Animations */
+@keyframes mapOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-html[data-theme="dark"] main > div:not(.home-page) > section:first-child {
-  background-color: var(--surface-subtle) !important;
+@keyframes mapRadarPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
 }
 
-html[data-theme="dark"] main > div:not(.home-page) [class*="from-[#F0FAFF]"] {
-  background-image: linear-gradient(90deg, var(--surface-subtle) 0%, rgba(12, 18, 30, 0.78) 48%, transparent 100%) !important;
+@keyframes mapDashFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#102B4E]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#101828]"] {
-  color: var(--text-primary) !important;
+@keyframes mapClipReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#344054]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#475467]"] {
-  color: var(--text-secondary) !important;
+.animate-map-orbit {
+  animation: mapOrbitSpin 16s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#667085]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#315F83]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#98A2B3]"] {
-  color: var(--text-muted) !important;
+.animate-map-radar {
+  animation: mapRadarPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#075BFF]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#0647C7]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#0874E8]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="text-[#00A7F5]"] {
-  color: var(--brand-color) !important;
+.animate-map-dash {
+  animation: mapDashFlow 1.6s linear infinite;
 }
 
-html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#D0D5DD]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#E5EEF7]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#E2ECF6]"],
-html[data-theme="dark"] main > div:not(.home-page) [class*="border-[#B8D7FF]"] {
-  border-color: var(--border-subtle) !important;
+.animate-map-reveal {
+  animation: mapClipReveal 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-map-orbit,
+  .animate-map-radar,
+  .animate-map-dash,
+  .animate-map-reveal {
+    animation: none;
+  }
 }
 
 /* Sticky scroll runway height for ServicesSection on desktop */
