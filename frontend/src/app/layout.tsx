@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PageLoader from "@/components/PageLoader";
-import WelcomeScreen from "@/components/WelcomeScreen";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -49,9 +48,6 @@ export default function RootLayout({
       >
         {/* Brand Emblem Preloader */}
         <PageLoader />
-
-        {/* First-Time Welcome Intro Screen */}
-        <WelcomeScreen />
 
         {/* Top Notification Bar */}
         <TopBar />
