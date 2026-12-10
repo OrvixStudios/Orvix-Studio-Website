@@ -68,7 +68,7 @@ export default function WelcomeScreen() {
 
   return (
     <div
-      aria-label="Welcome to Orvix Studio"
+      aria-labelledby="welcome-title"
       role="dialog"
       aria-modal="true"
       className={`fixed inset-0 z-99 flex items-center justify-center bg-[#060A13] overflow-hidden transition-all duration-400 ease-out ${
@@ -96,7 +96,7 @@ export default function WelcomeScreen() {
         <div className="relative w-40 sm:w-48 h-12 sm:h-14 mb-6">
           <Image
             src="/images/logoo.png"
-            alt="Orvix Studio"
+            alt="Orvix Studio logo"
             fill
             priority
             sizes="(max-width: 640px) 160px, 192px"
@@ -108,9 +108,12 @@ export default function WelcomeScreen() {
           SECP-Registered Software House · Peshawar
         </p>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-4">
+        <p
+          id="welcome-title"
+          className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-4"
+        >
           Orvix Studio
-        </h1>
+        </p>
 
         <p className="max-w-md text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
           Engineering web platforms, mobile apps, custom ERP systems, and growth infrastructure for modern businesses.

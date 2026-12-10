@@ -4,24 +4,41 @@ import { ChevronRight } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import FAQSection from "@/components/FAQSection";
 import { faqs } from "@/data/faqsData";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "FAQs | Software Development, Pricing & Support | Orvix Studio",
   description:
     "Answers to frequently asked questions about Orvix Studio's web development, custom software, mobile apps, SECP registration, pricing in Peshawar, and remote services.",
+  alternates: {
+    canonical: "/faqs",
+  },
 };
 
 const faqJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/faqs#faqpage`,
+      url: `${SITE_URL}/faqs`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
-  })),
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "FAQs", item: `${SITE_URL}/faqs` },
+      ],
+    },
+  ],
 };
 
 export default function FAQsPage() {

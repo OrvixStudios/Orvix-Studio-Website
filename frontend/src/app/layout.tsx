@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/siteConfig";
 import TopBar from "@/components/TopBar";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -27,14 +28,83 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Orvix Studio | Software House in Peshawar",
   description:
     "Orvix Studio is an SECP-registered software house in Peshawar offering web development, mobile apps, custom software, ERP, AI automation, SEO, and digital marketing services across Pakistan.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Orvix Studio",
+    title: "Orvix Studio | Software House in Peshawar",
+    description:
+      "SECP-registered software house in Peshawar building websites, mobile apps, custom ERP & CRM systems, AI automation, and SEO growth solutions.",
+    images: [{ url: "/images/icon.png", width: 512, height: 512, alt: "Orvix Studio logo emblem" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Orvix Studio | Software House in Peshawar",
+    description:
+      "Web development, mobile apps, custom software, ERP, AI automation & SEO services in Peshawar and worldwide.",
+    images: ["/images/icon.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: "/images/icon.png",
     shortcut: "/images/icon.png",
     apple: "/images/icon.png",
   },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Orvix Studio",
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logoo.png`,
+      image: `${SITE_URL}/images/icon.png`,
+      email: "orviixstudio.bussiness@gmail.com",
+      telephone: "+92-320-8334558",
+      description:
+        "SECP-registered software house in Peshawar delivering web development, mobile applications, custom ERP/CRM software, AI automation, and digital marketing.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Peshawar",
+        addressRegion: "Khyber Pakhtunkhwa",
+        addressCountry: "PK",
+      },
+      areaServed: [
+        "Peshawar",
+        "Islamabad",
+        "Rawalpindi",
+        "Lahore",
+        "Faisalabad",
+        "Karachi",
+        "Pakistan",
+        "Worldwide",
+      ],
+      sameAs: [
+        "https://instagram.com/orvix2026",
+        "https://facebook.com/orvixstudios",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Orvix Studio",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -47,6 +117,10 @@ export default function RootLayout({
       <body
         className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-(--surface-canvas) text-(--text-primary) min-h-screen flex flex-col relative`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         {/* Brand Emblem Preloader */}
         <PageLoader />
 

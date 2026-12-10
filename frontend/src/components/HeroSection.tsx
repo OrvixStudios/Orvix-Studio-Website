@@ -123,7 +123,10 @@ export default function HeroSection() {
             <div className="relative flex flex-col items-center justify-center py-8 sm:py-14 lg:py-18">
               <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_minmax(260px,340px)_1fr]">
                 <h1 className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-white sm:text-6xl md:text-7xl lg:text-right lg:text-[5.25rem] leading-none">
-                  ORVIX
+                  <span aria-hidden="true">ORVIX</span>
+                  <span className="sr-only">
+                    Orvix Studio — Software House in Peshawar for Websites, Apps, AI &amp; Business Growth
+                  </span>
                 </h1>
                 <div className="h-44 sm:h-52 lg:h-56" aria-hidden="true" />
                 <p
@@ -133,9 +136,6 @@ export default function HeroSection() {
                   STUDIO
                 </p>
               </div>
-              <span className="sr-only">
-                Orvix Studio — Software House in Peshawar for Websites, Apps, AI &amp; Business Growth
-              </span>
             </div>
 
             {/* Bottom Flanking Intro & CTAs */}
