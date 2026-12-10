@@ -22,51 +22,51 @@ const servicesTree: ServiceCategory[] = [
   {
     name: "SEO",
     subItems: [
-      { name: "Local SEO", href: "/#services" },
-      { name: "International SEO", href: "/#services" },
-      { name: "Technical SEO", href: "/#services" },
-      { name: "On-Page & Off-Page SEO", href: "/#services" },
+      { name: "Local SEO", href: "/services#seo-growth" },
+      { name: "International SEO", href: "/services#seo-growth" },
+      { name: "Technical SEO", href: "/services#seo-growth" },
+      { name: "On-Page & Off-Page SEO", href: "/services#seo-growth" },
     ],
   },
   {
     name: "Web Services",
     subItems: [
-      { name: "Website Development", href: "/#services" },
-      { name: "E-Commerce Development", href: "/#services" },
-      { name: "Custom Web Applications", href: "/#services" },
+      { name: "Website Development", href: "/services#web-platforms" },
+      { name: "E-Commerce Development", href: "/services#ecommerce" },
+      { name: "Custom Web Applications", href: "/services#web-platforms" },
     ],
   },
   {
     name: "App Development",
     subItems: [
-      { name: "iOS App Development", href: "/#services" },
-      { name: "Android App Development", href: "/#services" },
-      { name: "Cross-Platform Apps", href: "/#services" },
+      { name: "iOS App Development", href: "/services#mobile-apps" },
+      { name: "Android App Development", href: "/services#mobile-apps" },
+      { name: "Cross-Platform Apps", href: "/services#mobile-apps" },
     ],
   },
   {
     name: "Custom Software Development",
     subItems: [
-      { name: "Custom Software Development", href: "/#services" },
-      { name: "SaaS Platforms", href: "/#services" },
-      { name: "Backend & Cloud Solutions", href: "/#services" },
+      { name: "Custom Software Development", href: "/services#business-automation" },
+      { name: "SaaS Platforms", href: "/services#erp-crm-platforms" },
+      { name: "Backend & Cloud Solutions", href: "/services#ai-workflows" },
     ],
   },
   {
     name: "Digital Marketing",
     subItems: [
-      { name: "Google Ads", href: "/#services" },
-      { name: "Meta Ads (Facebook & Instagram)", href: "/#services" },
-      { name: "Social Media Marketing", href: "/#services" },
+      { name: "Google Ads", href: "/services#seo-growth" },
+      { name: "Meta Ads (Facebook & Instagram)", href: "/services#seo-growth" },
+      { name: "Social Media Marketing", href: "/services#seo-growth" },
     ],
   },
   {
     name: "Content Writing",
-    href: "/#services",
+    href: "/services#seo-growth",
   },
   {
     name: "Video Editing",
-    href: "/#services",
+    href: "/services#uiux-branding",
   },
 ];
 
@@ -81,9 +81,13 @@ export default function Header() {
 
   const currentTab = pathname?.startsWith("/contact")
     ? "CONTACT US"
-    : pathname?.startsWith("/faqs")
-      ? "FAQS"
-      : activeTab;
+    : pathname?.startsWith("/careers")
+      ? "CAREERS"
+      : pathname?.startsWith("/services")
+        ? "SERVICES"
+        : pathname?.startsWith("/about")
+          ? "ABOUT US"
+          : activeTab;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -140,7 +144,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/#about"
+                href="/about-us"
                 onClick={() => setActiveTab("ABOUT US")}
                 className={navLinkClass(currentTab === "ABOUT US")}
               >
@@ -156,11 +160,11 @@ export default function Header() {
                   setActiveSubMenu(null);
                 }}
               >
-                <button
-                  type="button"
+                <Link
+                  href="/services"
                   onClick={() => {
                     setActiveTab("SERVICES");
-                    setServicesOpen((open) => !open);
+                    setServicesOpen(false);
                   }}
                   aria-expanded={servicesOpen}
                   className={`${navLinkClass(currentTab === "SERVICES" || servicesOpen)} gap-1 cursor-pointer`}
@@ -171,7 +175,7 @@ export default function Header() {
                       servicesOpen ? "rotate-180" : ""
                     }`}
                   />
-                </button>
+                </Link>
 
                 {servicesOpen && (
                   <div className="absolute top-full left-0 pt-3.5 z-50">
@@ -243,11 +247,11 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/faqs"
-                onClick={() => setActiveTab("FAQS")}
-                className={navLinkClass(currentTab === "FAQS")}
+                href="/careers"
+                onClick={() => setActiveTab("CAREERS")}
+                className={navLinkClass(currentTab === "CAREERS")}
               >
-                <span>FAQs</span>
+                <span>Careers</span>
               </Link>
 
               <Link
@@ -314,7 +318,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/#about"
+                href="/about-us"
                 onClick={() => {
                   setActiveTab("ABOUT US");
                   setMobileMenuOpen(false);
@@ -401,18 +405,18 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/faqs"
+                href="/careers"
                 onClick={() => {
-                  setActiveTab("FAQS");
+                  setActiveTab("CAREERS");
                   setMobileMenuOpen(false);
                 }}
                 className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
-                  currentTab === "FAQS"
+                  currentTab === "CAREERS"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
                 }`}
               >
-                <span>FAQs</span>
+                <span>Careers</span>
               </Link>
 
               <Link

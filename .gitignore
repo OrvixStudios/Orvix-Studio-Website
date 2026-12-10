@@ -1,21 +1,48 @@
 # Dependencies
 **/node_modules/
+**/.pnp
+**/.pnp.*
 
-# Next.js output
+# Next.js output & caches
 **/.next/
 **/out/
+**/.turbo/
+**/.cache/
+**/next-env.d.ts
 
 # Environment files (keep local secrets out of Git)
 **/.env
 **/.env.*
 !**/.env.example
 
-# Build and test artifacts
+# Build, test, and TypeScript artifacts
 **/build/
+**/dist/
 **/coverage/
 *.tsbuildinfo
 
-# Local/editor/OS files
+# Logs & debug files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.pem
+
+# Deployment
+**/.vercel/
+
+# Local / editor / OS files
 .DS_Store
 Thumbs.db
 .vscode/
+.idea/
+
+# Local docs & scratch assets not needed on GitHub
+*.docx
+*.pdf
+frontend/hero-video.mp4
+frontend/public/images/*-crop.png
+frontend/public/images/*-zoomed.png
+frontend/public/images/explore-button-ref.png
+frontend/public/images/welcome-original.jpg
