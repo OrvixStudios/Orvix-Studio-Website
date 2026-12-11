@@ -17,6 +17,7 @@ import {
 } from "@/components/GlossyContactButton";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import AboutFAQ from "@/components/page/about-us/AboutFAQ";
+import StepNumber from "@/components/StepNumber";
 
 const ourValues = [
   {
@@ -404,9 +405,7 @@ export default function AboutUsPage() {
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1.5 bg-[#0175ED]/60 transition-colors group-hover:bg-[#0175ED]"
                 />
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0175ED]/15 font-mono text-lg font-bold text-[#3898FF]">
-                  {number}
-                </span>
+                <StepNumber number={number} className="mx-auto h-10 w-auto" />
                 <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
                 <p className="mt-2.5 flex-1 text-sm leading-6 text-(--text-secondary)">
                   {description}
