@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/siteConfig";
 import TopBar from "@/components/TopBar";
@@ -34,6 +38,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -41,14 +48,21 @@ export const metadata: Metadata = {
     title: "Orvix Studio | Software House in Peshawar",
     description:
       "SECP-registered software house in Peshawar building websites, mobile apps, custom ERP & CRM systems, AI automation, and SEO growth solutions.",
-    images: [{ url: "/images/icon.png", width: 512, height: 512, alt: "Orvix Studio logo emblem" }],
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Orvix Studio software and digital growth studio",
+      },
+    ],
   },
   twitter: {
     card: "summary",
     title: "Orvix Studio | Software House in Peshawar",
     description:
       "Web development, mobile apps, custom software, ERP, AI automation & SEO services in Peshawar and worldwide.",
-    images: ["/images/icon.png"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -118,7 +132,9 @@ export default function RootLayout({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
         />
         {/* Brand Emblem Preloader */}
         <PageLoader />
