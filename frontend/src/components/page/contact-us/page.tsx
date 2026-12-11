@@ -106,18 +106,18 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      {/* Contact Details + Dark Inquiry Form */}
-      <section id="contact-details" className="scroll-mt-24 px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      {/* Light Contact Details + Dark Inquiry Form */}
+      <section id="contact-details" className="scroll-mt-24 bg-white px-6 py-14 text-[#0B1426] sm:px-8 sm:py-16 lg:px-10 lg:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[0.86fr_1.14fr] lg:gap-16">
           <div className="pt-1">
-            <div className="mb-3 inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-accent-text)">
+            <div className="mb-3 inline-flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0175ED]">
               <span className="h-px w-8 bg-[#0175ED]" />
               Contact Orvix Studio
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Get in <span className="text-[#3898FF]">Touch</span>
+            <h2 className="text-3xl font-bold tracking-tight text-[#0B1426] sm:text-4xl">
+              Get in <span className="text-[#0175ED]">Touch</span>
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-6 text-(--text-secondary) sm:text-base">
+            <p className="mt-3 max-w-md text-sm font-medium leading-6 text-slate-700 sm:text-base">
               Whether you need a{" "}
               <InternalLink href={serviceHref(serviceAnchors.web)}>website</InternalLink>,{" "}
               <InternalLink href={serviceHref(serviceAnchors.mobile)}>mobile app</InternalLink>, or{" "}
@@ -127,7 +127,7 @@ export default function ContactUsPage() {
               solution, we’d love to hear from you.
             </p>
 
-            <div className="mt-7 space-y-3">
+            <div className="theme-dark mt-7 space-y-3 rounded-3xl">
               {contactOptions.map(({ title, detail, href, icon }) => (
                 <GlossyActionButton
                   key={title}
@@ -141,7 +141,7 @@ export default function ContactUsPage() {
               ))}
             </div>
 
-            <div className="mt-5 flex items-center gap-2 border-t border-(--border-subtle) pt-4 text-xs font-semibold text-(--text-secondary)">
+            <div className="mt-5 flex items-center gap-2 border-t border-slate-200 pt-4 text-xs font-semibold text-slate-700">
               <Clock3 className="h-4 w-4 text-[#3898FF]" aria-hidden="true" />
               Serving businesses across Pakistan and worldwide
             </div>
@@ -159,7 +159,7 @@ export default function ContactUsPage() {
       </section>
 
       {/* Location Map Band */}
-      <section className="px-6 py-10 sm:px-8 sm:py-12 lg:px-10">
+      <section className="bg-white px-6 py-10 sm:px-8 sm:py-12 lg:px-10">
         <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-(--border-subtle) bg-(--surface-card) shadow-(--shadow-card) md:grid-cols-[310px_1fr]">
           <div className="flex flex-col items-center justify-center p-6 text-center sm:p-8">
             <GlossyContactIcon icon="location" size="md" className="mb-4" />
