@@ -488,7 +488,14 @@ export default function HeroSculptureCanvas({
     };
   }, [isReady]);
 
-  if (!isReady) return null;
+  if (!isReady) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[url('/images/icon.png')] bg-center bg-[length:9rem_9rem] bg-no-repeat opacity-80 sm:bg-[length:11rem_11rem]"
+      />
+    );
+  }
 
   return (
     <canvas

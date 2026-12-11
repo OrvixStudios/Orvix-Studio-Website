@@ -301,7 +301,7 @@ export default function Header() {
             className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity"
           />
 
-          <div className="glass-navbar-popover lg:hidden fixed inset-x-3 sm:inset-x-6 top-20 sm:top-24 z-50 rounded-3xl p-4 sm:p-5 max-h-[80vh] overflow-y-auto">
+          <div className="glass-navbar-popover lg:hidden fixed inset-x-3 sm:inset-x-6 top-[6.5rem] sm:top-24 z-50 rounded-3xl p-4 sm:p-5 max-h-[calc(100vh-7.5rem)] overflow-y-auto">
             <div className="flex flex-col gap-1">
               <Link
                 href="/"
