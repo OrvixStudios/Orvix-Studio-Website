@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
+import InternalLink from "@/components/InternalLink";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 import FAQSection from "@/components/FAQSection";
-import { faqs } from "@/data/faqsData";
+import { faqPlainText, faqs } from "@/data/faqsData";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -27,7 +29,7 @@ const faqJsonLd = {
         name: item.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: item.answer,
+          text: faqPlainText(item),
         },
       })),
     },
@@ -88,8 +90,16 @@ export default function FAQsPage() {
             Frequently Asked <span className="text-[#0175ED]">Questions</span>
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-(--text-secondary) sm:text-base">
-            Clear answers about Orvix Studio’s services, SECP registration, project pricing in
-            Peshawar, custom software engineering, and ongoing digital marketing support.
+            Clear answers about Orvix Studio’s{" "}
+            <InternalLink href={pages.services}>services</InternalLink>, SECP registration, project
+            pricing in Peshawar,{" "}
+            <InternalLink href={serviceHref(serviceAnchors.software)}>
+              custom software engineering
+            </InternalLink>
+            , and ongoing{" "}
+            <InternalLink href={serviceHref(serviceAnchors.seo)}>digital marketing</InternalLink>{" "}
+            support. Ready to talk?{" "}
+            <InternalLink href={pages.contact}>Contact the team</InternalLink>.
           </p>
         </div>
       </section>
@@ -115,14 +125,14 @@ export default function FAQsPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <AnimatedButton
-              href="/contact-us#project-inquiry"
+              href={pages.inquiry}
               surface="dark"
               size="md"
             >
               Request a Consultation
             </AnimatedButton>
             <AnimatedButton
-              href="/#services"
+              href={pages.services}
               surface="dark"
               variant="secondary"
               size="md"
