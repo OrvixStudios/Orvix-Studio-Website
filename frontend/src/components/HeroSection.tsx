@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   ArrowDown,
   Code2,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import HeroSculptureCanvas from "@/components/HeroSculptureCanvas";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 const HERO_SCENES = [
   { id: "overview", label: "01 Overview" },
@@ -157,7 +159,7 @@ export default function HeroSection() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <AnimatedButton
-                  href="#services"
+                  href={pages.services}
                   surface="dark"
                   variant="secondary"
                   size="md"
@@ -166,7 +168,7 @@ export default function HeroSection() {
                   Explore Services
                 </AnimatedButton>
                 <AnimatedButton
-                  href="/contact-us#project-inquiry"
+                  href={pages.inquiry}
                   surface="dark"
                   size="md"
                   uppercase
@@ -209,21 +211,42 @@ export default function HeroSection() {
 
             <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6 lg:grid-cols-4">
               {[
-                { icon: Code2, title: "Web Platforms", desc: "Fast, SEO-ready websites & portals" },
-                { icon: Layers, title: "ERP & CRM", desc: "Inventory, sales & operations systems" },
-                { icon: Smartphone, title: "Mobile Apps", desc: "Android & iOS customer experiences" },
-                { icon: Cpu, title: "AI & SEO", desc: "Automation & search growth engines" },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div
+                {
+                  icon: Code2,
+                  title: "Web Platforms",
+                  desc: "Fast, SEO-ready websites & portals",
+                  href: serviceHref(serviceAnchors.web),
+                },
+                {
+                  icon: Layers,
+                  title: "ERP & CRM",
+                  desc: "Inventory, sales & operations systems",
+                  href: serviceHref(serviceAnchors.erp),
+                },
+                {
+                  icon: Smartphone,
+                  title: "Mobile Apps",
+                  desc: "Android & iOS customer experiences",
+                  href: serviceHref(serviceAnchors.mobile),
+                },
+                {
+                  icon: Cpu,
+                  title: "AI & SEO",
+                  desc: "Automation & search growth engines",
+                  href: serviceHref(serviceAnchors.seo),
+                },
+              ].map(({ icon: Icon, title, desc, href }) => (
+                <Link
                   key={title}
-                  className="rounded-xl border border-white/10 bg-black/45 p-4 backdrop-blur-md"
+                  href={href}
+                  className="rounded-xl border border-white/10 bg-black/45 p-4 backdrop-blur-md transition hover:border-[#0175ED]/70"
                 >
                   <Icon className="h-4.5 w-4.5 text-[#0175ED]" aria-hidden="true" />
                   <p className="mt-2.5 text-xs font-bold uppercase tracking-wider text-white">
                     {title}
                   </p>
                   <p className="mt-1 text-xs text-slate-400">{desc}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -236,7 +259,10 @@ export default function HeroSection() {
           <div className="relative flex w-full flex-col items-center justify-center py-6 animate-[fadeIn_0.45s_ease-out]">
             <div className="grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[1fr_auto_1fr]">
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                <Link
+                  href={serviceHref(serviceAnchors.web)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     01 / Web &amp; Commerce
                   </p>
@@ -246,8 +272,11 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Responsive, conversion-focused web platforms with payment gateways and order tracking.
                   </p>
-                </div>
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                </Link>
+                <Link
+                  href={serviceHref(serviceAnchors.erp)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     02 / Business Systems
                   </p>
@@ -257,7 +286,7 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Tailored systems for reporting, inventory, HR, finance, and daily team workflows.
                   </p>
-                </div>
+                </Link>
               </div>
 
               <div className="px-4 py-6 text-center">
@@ -270,7 +299,7 @@ export default function HeroSection() {
                 </h2>
                 <div className="mt-5">
                   <AnimatedButton
-                    href="#services"
+                    href={pages.services}
                     surface="dark"
                     size="md"
                     uppercase
@@ -281,7 +310,10 @@ export default function HeroSection() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                <Link
+                  href={serviceHref(serviceAnchors.mobile)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     03 / Mobile Products
                   </p>
@@ -291,8 +323,11 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Intuitive mobile apps keeping your customers, teams, and services connected anywhere.
                   </p>
-                </div>
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                </Link>
+                <Link
+                  href={serviceHref(serviceAnchors.ai)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     04 / Automation &amp; Growth
                   </p>
@@ -302,7 +337,7 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Smart workflow automation paired with technical SEO, Google &amp; Meta ads, and branding.
                   </p>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -379,7 +414,7 @@ export default function HeroSection() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <AnimatedButton
-                  href="/contact-us#project-inquiry"
+                  href={pages.inquiry}
                   surface="dark"
                   size="lg"
                   uppercase

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, HelpCircle, MessageSquare } from "lucide-react";
 import { GlossyActionButton } from "@/components/GlossyContactButton";
+import InternalLink from "@/components/InternalLink";
 import { faqs } from "@/data/faqsData";
 
 const CATEGORIES = ["All", "Services", "Pricing & Process", "Company & Coverage"] as const;
@@ -176,7 +177,15 @@ export default function FAQSection() {
                 >
                   <div className="overflow-hidden">
                     <p className="px-5 pb-5 pt-0 text-sm leading-6 text-(--text-secondary) sm:px-6 sm:text-[15px] sm:leading-7">
-                      {answer}
+                      {answer.map((segment, segmentIndex) =>
+                        typeof segment === "string" ? (
+                          <span key={segmentIndex}>{segment}</span>
+                        ) : (
+                          <InternalLink key={segmentIndex} href={segment.href}>
+                            {segment.text}
+                          </InternalLink>
+                        )
+                      )}
                     </p>
                   </div>
                 </div>

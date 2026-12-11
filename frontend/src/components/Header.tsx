@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 interface SubMenuItem {
   name: string;
@@ -22,51 +23,51 @@ const servicesTree: ServiceCategory[] = [
   {
     name: "SEO",
     subItems: [
-      { name: "Local SEO", href: "/#services" },
-      { name: "International SEO", href: "/#services" },
-      { name: "Technical SEO", href: "/#services" },
-      { name: "On-Page & Off-Page SEO", href: "/#services" },
+      { name: "Local SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "International SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "Technical SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "On-Page & Off-Page SEO", href: serviceHref(serviceAnchors.seo) },
     ],
   },
   {
     name: "Web Services",
     subItems: [
-      { name: "Website Development", href: "/#services" },
-      { name: "E-Commerce Development", href: "/#services" },
-      { name: "Custom Web Applications", href: "/#services" },
+      { name: "Website Development", href: serviceHref(serviceAnchors.web) },
+      { name: "E-Commerce Development", href: serviceHref(serviceAnchors.ecommerce) },
+      { name: "Custom Web Applications", href: serviceHref(serviceAnchors.web) },
     ],
   },
   {
     name: "App Development",
     subItems: [
-      { name: "iOS App Development", href: "/#services" },
-      { name: "Android App Development", href: "/#services" },
-      { name: "Cross-Platform Apps", href: "/#services" },
+      { name: "iOS App Development", href: serviceHref(serviceAnchors.mobile) },
+      { name: "Android App Development", href: serviceHref(serviceAnchors.mobile) },
+      { name: "Cross-Platform Apps", href: serviceHref(serviceAnchors.mobile) },
     ],
   },
   {
     name: "Custom Software Development",
     subItems: [
-      { name: "Custom Software Development", href: "/#services" },
-      { name: "SaaS Platforms", href: "/#services" },
-      { name: "Backend & Cloud Solutions", href: "/#services" },
+      { name: "Custom Software Development", href: serviceHref(serviceAnchors.software) },
+      { name: "SaaS Platforms", href: serviceHref(serviceAnchors.software) },
+      { name: "Backend & Cloud Solutions", href: serviceHref(serviceAnchors.software) },
     ],
   },
   {
     name: "Digital Marketing",
     subItems: [
-      { name: "Google Ads", href: "/#services" },
-      { name: "Meta Ads (Facebook & Instagram)", href: "/#services" },
-      { name: "Social Media Marketing", href: "/#services" },
+      { name: "Google Ads", href: serviceHref(serviceAnchors.seo) },
+      { name: "Meta Ads (Facebook & Instagram)", href: serviceHref(serviceAnchors.seo) },
+      { name: "Social Media Marketing", href: serviceHref(serviceAnchors.seo) },
     ],
   },
   {
     name: "Content Writing",
-    href: "/#services",
+    href: serviceHref(serviceAnchors.seo),
   },
   {
     name: "Video Editing",
-    href: "/#services",
+    href: serviceHref(serviceAnchors.design),
   },
 ];
 
@@ -202,7 +203,7 @@ export default function Header() {
                               </div>
                             ) : (
                               <Link
-                                href={cat.href || "/#services"}
+                                href={cat.href || pages.services}
                                 onClick={() => setServicesOpen(false)}
                                 className="block px-3.5 py-2 mx-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-colors"
                               >
@@ -372,7 +373,7 @@ export default function Header() {
                           </div>
                         ) : (
                           <Link
-                            href={cat.href || "/#services"}
+                            href={cat.href || pages.services}
                             onClick={() => setMobileMenuOpen(false)}
                             className="block px-3 py-1.5 text-xs font-semibold text-slate-200 hover:text-white transition-colors"
                           >

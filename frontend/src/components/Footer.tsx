@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { GlossyActionButton } from "@/components/GlossyContactButton";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 // Precomputed ISO/IEC 18004 Version 2-M QR Matrix encoding "https://wa.me/923208334558"
 const WHATSAPP_QR_ROWS = [
@@ -50,29 +51,32 @@ const footerColumns: { heading: string; links: FooterLinkItem[] }[] = [
   {
     heading: "Explore",
     links: [
-      { label: "Home", href: "/" },
-      { label: "About Us", href: "/#about" },
-      { label: "Services", href: "/#services" },
-      { label: "Process", href: "/#process" },
-      { label: "Our Work", href: "/#local-proof" },
-      { label: "FAQs", href: "/faqs" },
+      { label: "Home", href: pages.home },
+      { label: "About Us", href: pages.about },
+      { label: "Services", href: pages.services },
+      { label: "Process", href: pages.process },
+      { label: "Our Work", href: pages.work },
+      { label: "FAQs", href: pages.faqs },
     ],
   },
   {
     heading: "Solutions",
     links: [
-      { label: "Web Development", href: "/#services" },
-      { label: "Custom Software", href: "/#services" },
-      { label: "Mobile Apps", href: "/#services" },
-      { label: "AI Automation", href: "/#services" },
-      { label: "SEO & Marketing", href: "/#services" },
+      { label: "Web Development", href: serviceHref(serviceAnchors.web) },
+      { label: "Custom Software", href: serviceHref(serviceAnchors.software) },
+      { label: "Mobile Apps", href: serviceHref(serviceAnchors.mobile) },
+      { label: "ERP & CRM", href: serviceHref(serviceAnchors.erp) },
+      { label: "AI Automation", href: serviceHref(serviceAnchors.ai) },
+      { label: "E-Commerce", href: serviceHref(serviceAnchors.ecommerce) },
+      { label: "SEO & Marketing", href: serviceHref(serviceAnchors.seo) },
+      { label: "UI/UX Design", href: serviceHref(serviceAnchors.design) },
     ],
   },
   {
     heading: "Connect",
     links: [
-      { label: "Contact Us", href: "/contact-us" },
-      { label: "Start a Project", href: "/contact-us#project-inquiry" },
+      { label: "Contact Us", href: pages.contact },
+      { label: "Start a Project", href: pages.inquiry },
       { label: "WhatsApp", href: "https://wa.me/923208334558", external: true },
       { label: "Instagram", href: "https://instagram.com/orvix2026", external: true },
       { label: "Facebook", href: "https://facebook.com/orvixstudios", external: true },
@@ -232,7 +236,7 @@ export default function Footer() {
             <GlossyActionButton
               icon="location"
               label="Peshawar, Pakistan"
-              href="/#local-proof"
+              href={pages.work}
               variant="inline"
               size="xs"
               className="transition-colors hover:text-white/90"

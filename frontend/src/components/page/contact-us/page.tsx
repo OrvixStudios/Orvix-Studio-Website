@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Clock3 } from "lucide-react";
 import { GlossyActionButton, GlossyContactIcon, type GlossyIconType } from "@/components/GlossyContactButton";
+import InternalLink from "@/components/InternalLink";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 const contactOptions: {
   title: string;
@@ -68,7 +70,10 @@ export default function ContactUsPage() {
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-6 text-(--text-secondary) sm:text-base sm:leading-7">
               Have an idea, a business challenge, or a project in mind? Tell us what you’re looking
-              to build. Our team is ready to help.
+              to build. You can also review our{" "}
+              <InternalLink href={pages.services}>services</InternalLink>,{" "}
+              <InternalLink href={pages.about}>about the studio</InternalLink>, or{" "}
+              <InternalLink href={pages.faqs}>FAQs</InternalLink> before you write.
             </p>
             <nav aria-label="Breadcrumb" className="mt-5">
               <ol className="flex items-center gap-2 text-sm text-(--text-muted)">
@@ -113,8 +118,13 @@ export default function ContactUsPage() {
               Get in <span className="text-[#3898FF]">Touch</span>
             </h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-(--text-secondary) sm:text-base">
-              Whether you need a website, mobile app, or custom software solution, we’d love to
-              hear from you.
+              Whether you need a{" "}
+              <InternalLink href={serviceHref(serviceAnchors.web)}>website</InternalLink>,{" "}
+              <InternalLink href={serviceHref(serviceAnchors.mobile)}>mobile app</InternalLink>, or{" "}
+              <InternalLink href={serviceHref(serviceAnchors.software)}>
+                custom software
+              </InternalLink>{" "}
+              solution, we’d love to hear from you.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -155,7 +165,8 @@ export default function ContactUsPage() {
             <GlossyContactIcon icon="location" size="md" className="mb-4" />
             <h2 className="text-lg font-bold text-white">Peshawar, Pakistan</h2>
             <p className="mt-2 text-sm leading-6 text-(--text-muted)">
-              Our team is based in Peshawar and works with businesses across Pakistan and beyond.
+              Our team is based in Peshawar and works with businesses{" "}
+              <InternalLink href={pages.work}>across Pakistan and beyond</InternalLink>.
             </p>
             <a
               href="https://maps.google.com/?q=Peshawar,Pakistan"
