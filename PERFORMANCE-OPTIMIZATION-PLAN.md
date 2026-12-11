@@ -109,20 +109,22 @@ Acceptance criteria:
 - No long task is created by service animation on a mid-range mobile device.
 - Service anchor links still land on the intended content.
 
-### 6. Pause the location animation outside the viewport
+### 6. Pause the location animation outside the viewport — completed
 
 File: `frontend/src/components/LocationPresenceSection.tsx`
 
 The map cycles through zones on an interval while the section may be below the viewport.
 
-Work items:
+Completed work:
 
-- Add an `IntersectionObserver` for the section.
-- Run the interval only while the section is visible and the document is active.
-- Stop automatic cycling for reduced-motion users.
-- Reduce SVG redraw work by isolating the changing marker and label layers.
-- Avoid rebuilding large SVG definition trees when only the active zone changes.
-- Consider a static map on small screens with explicit controls for switching zones.
+- Added an `IntersectionObserver` for the section.
+- The interval runs only while the section is visible and the document is active.
+- Reduced-motion users receive a stable map.
+
+Remaining validation:
+
+- Review SVG redraw cost in a performance trace.
+- Consider isolating the changing marker layer and using a static map on small screens.
 
 Acceptance criteria:
 
