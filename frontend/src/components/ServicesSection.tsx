@@ -227,7 +227,15 @@ export default function ServicesSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
+  const publishedProgressRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
+
+  const publishProgress = useCallback((progress: number, force = false) => {
+    if (force || Math.abs(progress - publishedProgressRef.current) >= 0.03) {
+      publishedProgressRef.current = progress;
+      setSmoothProgress(progress);
+    }
+  }, []);
 
   const computeScrollProgress = useCallback(() => {
     const el = sectionRef.current;
@@ -252,14 +260,14 @@ export default function ServicesSection() {
 
       if (Math.abs(diff) < 0.0005 || reducedMotion) {
         currentProgressRef.current = target;
-        setSmoothProgress(target);
+        publishProgress(target, true);
         rafIdRef.current = null;
         return;
       }
 
       const next = current + diff * 0.16;
       currentProgressRef.current = next;
-      setSmoothProgress(next);
+      publishProgress(next);
       rafIdRef.current = window.requestAnimationFrame(stepAnimation);
     };
 
@@ -269,7 +277,7 @@ export default function ServicesSection() {
 
       if (reducedMotion) {
         currentProgressRef.current = targetProgressRef.current;
-        setSmoothProgress(targetProgressRef.current);
+        publishProgress(targetProgressRef.current, true);
         return;
       }
 
@@ -290,7 +298,7 @@ export default function ServicesSection() {
         rafIdRef.current = null;
       }
     };
-  }, [computeScrollProgress]);
+  }, [computeScrollProgress, publishProgress]);
 
   const scrollToService = useCallback((index: number) => {
     const clampedIndex = clamp(index, 0, MAX_INDEX);
@@ -302,14 +310,14 @@ export default function ServicesSection() {
     if (scrollable <= 1 || MAX_INDEX === 0) {
       targetProgressRef.current = clampedIndex;
       currentProgressRef.current = clampedIndex;
-      setSmoothProgress(clampedIndex);
+      publishProgress(clampedIndex, true);
       return;
     }
 
     const sectionTop = window.scrollY + rect.top;
     const targetY = sectionTop + (clampedIndex / MAX_INDEX) * scrollable;
     window.scrollTo({ top: targetY, behavior: "smooth" });
-  }, []);
+  }, [publishProgress]);
 
   useEffect(() => {
     const focusServiceFromHash = () => {

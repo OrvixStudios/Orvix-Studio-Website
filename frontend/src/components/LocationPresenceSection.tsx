@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Compass,
@@ -118,22 +118,58 @@ function ActiveReticleBadge({
 }
 
 export default function LocationPresenceSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [mapMode, setMapMode] = useState<MapMode>("pakistan");
   const [nationalIndex, setNationalIndex] = useState(0);
   const [peshawarIndex, setPeshawarIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused) return;
-    const timer = window.setInterval(() => {
-      if (mapMode === "pakistan") {
-        setNationalIndex((prev) => (prev + 1) % NATIONAL_ZONES.length);
-      } else {
-        setPeshawarIndex((prev) => (prev + 1) % PESHAWAR_HUBS.length);
-      }
-    }, CYCLE_INTERVAL_MS);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isPaused || reducedMotion) return;
 
-    return () => window.clearInterval(timer);
+    let isVisible = false;
+    let timer: number | null = null;
+
+    const stopCycle = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const startCycle = () => {
+      if (timer !== null || !isVisible || document.hidden) return;
+      timer = window.setInterval(() => {
+        if (mapMode === "pakistan") {
+          setNationalIndex((prev) => (prev + 1) % NATIONAL_ZONES.length);
+        } else {
+          setPeshawarIndex((prev) => (prev + 1) % PESHAWAR_HUBS.length);
+        }
+      }, CYCLE_INTERVAL_MS);
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry?.isIntersecting ?? false;
+        if (isVisible) startCycle();
+        else stopCycle();
+      },
+      { threshold: 0.05 }
+    );
+    if (sectionRef.current) visibilityObserver.observe(sectionRef.current);
+
+    const handleVisibility = () => {
+      if (document.hidden) stopCycle();
+      else startCycle();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      stopCycle();
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, [isPaused, mapMode]);
 
   const activeNationalZone = NATIONAL_ZONES[nationalIndex];
@@ -175,6 +211,7 @@ export default function LocationPresenceSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="local-proof"
       aria-labelledby="local-proof-heading"
       className="relative overflow-hidden bg-(--surface-contrast) py-16 text-(--text-on-contrast) sm:py-20 lg:py-24 border-b border-white/10"

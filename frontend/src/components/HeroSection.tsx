@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowDown,
   Code2,
@@ -14,8 +15,12 @@ import {
   Zap,
 } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
-import HeroSculptureCanvas from "@/components/HeroSculptureCanvas";
 import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
+
+const HeroSculptureCanvas = dynamic(
+  () => import("@/components/HeroSculptureCanvas"),
+  { ssr: false, loading: () => null }
+);
 
 const HERO_SCENES = [
   { id: "overview", label: "01 Overview" },
