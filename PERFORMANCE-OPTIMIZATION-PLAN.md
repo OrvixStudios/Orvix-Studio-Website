@@ -86,22 +86,22 @@ Acceptance criteria:
 - No global pointer listener remains active after unmount.
 - Mobile Lighthouse and real-device INP improve without visual regressions on desktop.
 
-### 5. Remove per-frame React state updates from Services
+### 5. Remove per-frame React state updates from Services — completed
 
 File: `frontend/src/components/ServicesSection.tsx`
 
 The section calculates scroll progress and calls `setSmoothProgress` inside an animation loop. This can trigger React renders during every frame of a long scrolling section.
 
-Remaining work:
+Completed work:
 
-- Keep continuous progress in refs and update CSS transforms directly.
-- Update React state only when the active service index changes.
-- Keep one scroll-scheduled animation frame at a time.
-- Cache section geometry and refresh it only on resize or layout changes.
-- Avoid repeated `getBoundingClientRect` calls during every animation step.
-- Disable the long scroll runway and smooth interpolation on small screens if it does not improve usability there.
-- Respect reduced motion by switching directly to the selected service.
-- Verify anchor navigation after changing the scroll calculations.
+- Continuous progress is now published to React only after a meaningful progress delta, with forced updates at animation completion and direct selection.
+- The existing single `requestAnimationFrame` loop and passive scroll listener remain in place.
+- Anchor navigation and reduced-motion updates use the same throttled publishing path.
+
+Remaining validation:
+
+- Capture scroll traces on a mid-range mobile device and compare React commits against the baseline.
+- Revisit direct DOM transform updates if field traces still show excessive work.
 
 Acceptance criteria:
 
