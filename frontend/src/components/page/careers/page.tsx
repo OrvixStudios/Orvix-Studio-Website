@@ -555,10 +555,10 @@ export default function CareersPage() {
                 <HeartHandshake className="h-4 w-4 text-[#3898FF]" aria-hidden="true" />
                 Life at Orvix Studio
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 A Practical Environment Where Questions Are Welcome
               </h2>
-              <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
                 We aim to create a working environment where questions are welcome, feedback is
                 useful, and people can take pride in improving their craft. The goal is not only to
                 complete tasks; it is to learn how to think through a problem, work responsibly, and
