@@ -356,7 +356,7 @@ export default function CareersPage() {
             </div>
 
             <div className="space-y-3.5">
-              <h3 className="text-xl font-bold text-white">Internship Tracks</h3>
+              <h3 className="text-xl font-bold text-slate-900">Internship Tracks</h3>
               <div className="grid grid-cols-1 gap-3.5">
                 {internshipTracks.map(({ track, focus, icon: Icon }) => (
                   <div

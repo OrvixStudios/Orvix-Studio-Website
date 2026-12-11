@@ -109,8 +109,8 @@ export default function TopBar() {
 
           <GlossyActionButton
             icon="email"
-            label="orviixstudio.bussiness@gmail.com"
-            href="mailto:orviixstudio.bussiness@gmail.com"
+            label="orvixstudio.bussiness@gmail.com"
+            href="mailto:orvixstudio.bussiness@gmail.com"
             variant="inline"
             size="xs"
             className="text-slate-300 hover:text-white"
