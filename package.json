@@ -1,0 +1,7 @@
+{
+  "name": "orvix-studio-website",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/root-build.mjs"
+  }
+}

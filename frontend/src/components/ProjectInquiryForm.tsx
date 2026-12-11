@@ -43,8 +43,9 @@ export default function ProjectInquiryForm({
 
 		const form = event.currentTarget;
 		const formData = new FormData(form);
-		const backendUrl = (
-			process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000"
+		const backendUrl = (process.env.NEXT_PUBLIC_BACKEND_URL || "").replace(
+			/^http:\/\/(?!localhost(?::\d+)?$)/i,
+			"https://"
 		).replace(/\/$/, "");
 
 		try {
