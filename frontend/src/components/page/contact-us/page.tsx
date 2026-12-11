@@ -161,7 +161,7 @@ export default function ContactUsPage() {
       {/* Location Map Band */}
       <section className="px-6 py-10 sm:px-8 sm:py-12 lg:px-10">
         <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-(--border-subtle) bg-(--surface-card) shadow-(--shadow-card) md:grid-cols-[310px_1fr]">
-          <div className="flex flex-col justify-center p-6 sm:p-8">
+          <div className="flex flex-col items-center justify-center p-6 text-center sm:p-8">
             <GlossyContactIcon icon="location" size="md" className="mb-4" />
             <h2 className="text-lg font-bold text-white">Peshawar, Pakistan</h2>
             <p className="mt-2 text-sm leading-6 text-(--text-muted)">
@@ -172,20 +172,70 @@ export default function ContactUsPage() {
               href="https://maps.google.com/?q=Peshawar,Pakistan"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-bold text-(--brand-accent-text) hover:text-white transition-colors"
+              className="mt-4 inline-flex w-fit items-center gap-2 text-sm font-bold text-(--brand-accent-text) transition-colors hover:text-white"
             >
               View location
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-          <div className="relative min-h-57.5 overflow-hidden bg-(--surface-subtle) sm:min-h-70">
-            <iframe
-              title="Map showing Peshawar, Pakistan"
-              src="https://maps.google.com/maps?q=Peshawar%2C%20Pakistan&z=12&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0"
-            />
+          <div className="relative min-h-90 overflow-hidden bg-[#05080E] sm:min-h-100">
+            <div
+              aria-label="Stylized map of Peshawar, Pakistan, at approximately 34.01444 degrees north and 71.56750 degrees east"
+              role="img"
+              className="absolute inset-0 overflow-hidden bg-[#0B101A]"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 360 360"
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full"
+              >
+                <defs>
+                  <pattern id="peshawar-street-grid" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+                    <rect width="44" height="44" fill="#111927" />
+                    <path d="M0 3H44 M3 0V44" stroke="#03060B" strokeWidth="8" />
+                    <path d="M0 22H44 M22 0V44" stroke="#1B2636" strokeWidth="1" opacity=".8" />
+                  </pattern>
+                  <radialGradient id="peshawar-map-shade" cx="52%" cy="44%" r="76%">
+                    <stop offset="0" stopColor="#12213A" stopOpacity=".12" />
+                    <stop offset="1" stopColor="#03060C" stopOpacity=".82" />
+                  </radialGradient>
+                  <filter id="peshawar-route-glow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <clipPath id="peshawar-map-clip">
+                    <rect width="360" height="360" rx="32" />
+                  </clipPath>
+                </defs>
+                <g clipPath="url(#peshawar-map-clip)">
+                  <rect width="360" height="360" fill="url(#peshawar-street-grid)" />
+                  <path d="M-28 284 64 236l70 8 60-52 57-14 140-86" fill="none" stroke="#27364B" strokeWidth="13" />
+                  <path d="M-28 284 64 236l70 8 60-52 57-14 140-86" fill="none" stroke="#080D15" strokeWidth="8" />
+                  <path d="M40 378 90 286l61-44 18-74-9-109M184 378l-14-81 36-76 75-48 23-84M327 365l-40-94 22-80 74-52" fill="none" stroke="#27364B" strokeWidth="9" />
+                  <path d="M-18 320 73 275l67 9 65-50 48-40" fill="none" stroke="#197DE4" strokeWidth="2" opacity=".16" />
+                  <path d="M22 307 84 273l55 7 64-49 50-37" pathLength={1} fill="none" stroke="#55B3FF" strokeWidth="2.5" filter="url(#peshawar-route-glow)" className="map-route-trace" />
+                  <path d="M22 307 84 273l55 7 64-49 50-37" pathLength={1} fill="none" stroke="#D5EDFF" strokeWidth="4" strokeDasharray=".12 .88" strokeDashoffset="1" filter="url(#peshawar-route-glow)" className="map-route-runner" />
+                  <path d="M139 280 177 252l12-38M204 231l28-22 29-6M266 214l35-9 30-21" fill="none" stroke="#9AD7FF" strokeWidth="2" strokeDasharray="5 9" filter="url(#peshawar-route-glow)" className="animate-map-dash" />
+                  <rect width="360" height="360" fill="url(#peshawar-map-shade)" />
+                  <circle cx="253" cy="194" r="16" fill="none" stroke="#3898FF" strokeWidth="1.5" className="animate-map-radar" />
+                  <circle cx="253" cy="194" r="16" fill="none" stroke="#7CC8FF" strokeWidth="1.5" className="animate-map-radar" style={{ animationDelay: "1.2s" }} />
+                  <circle cx="253" cy="194" r="22" fill="#1684F8" opacity=".2" />
+                  <circle cx="253" cy="194" r="13" fill="#1684F8" opacity=".3" />
+                  <circle cx="253" cy="194" r="7.5" fill="#238EFF" stroke="#D5EDFF" strokeWidth="2.5" className="map-marker-core" />
+                  <path d="M0 267H360" stroke="white" strokeOpacity=".07" />
+                  <rect x="0" y="267" width="360" height="93" fill="url(#peshawar-map-shade)" />
+                </g>
+              </svg>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_62%_50%,transparent_16%,rgba(3,6,12,0.16)_100%)]" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 border-t border-white/5 bg-linear-to-t from-[#05080E]/95 via-[#05080E]/75 to-transparent px-7 pb-6 pt-16 sm:px-10 sm:pb-8">
+                <p className="text-sm font-semibold tracking-[0.16em] text-white sm:text-base">PESHAWAR</p>
+                <p className="mt-1 font-mono text-xs text-slate-300 sm:text-sm">34.0144° N, 71.5675° E</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
