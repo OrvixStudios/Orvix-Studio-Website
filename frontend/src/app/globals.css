@@ -243,6 +243,58 @@ pre,
   }
 }
 
+@keyframes mapRouteTrace {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.12;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.map-route-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: mapRouteTrace 2.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+@keyframes mapRouteRunner {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  12%, 84% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.map-route-runner {
+  animation: mapRouteRunner 2.6s linear 2.4s infinite;
+}
+
+@keyframes mapMarkerGlow {
+  0%, 100% {
+    transform: scale(0.9);
+    filter: drop-shadow(0 0 3px rgba(56, 152, 255, 0.75));
+  }
+  50% {
+    transform: scale(1.22);
+    filter: drop-shadow(0 0 10px rgba(56, 152, 255, 1));
+  }
+}
+
+.map-marker-core {
+  animation: mapMarkerGlow 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 .animate-map-orbit {
   animation: mapOrbitSpin 16s linear infinite;
   transform-box: fill-box;
@@ -267,8 +319,19 @@ pre,
   .animate-map-orbit,
   .animate-map-radar,
   .animate-map-dash,
-  .animate-map-reveal {
+  .animate-map-reveal,
+  .map-route-trace,
+  .map-route-runner,
+  .map-marker-core {
     animation: none;
+  }
+
+  .map-route-trace {
+    stroke-dashoffset: 0;
+  }
+
+  .map-route-runner {
+    opacity: 0;
   }
 }
 
