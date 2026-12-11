@@ -18,7 +18,7 @@ export function GET() {
 Orvix Studio builds websites, mobile apps, custom software, ERP and CRM systems, AI automation, UI/UX experiences, e-commerce stores, SEO, and digital marketing campaigns.
 
 ## Contact
-Email: orviixstudio.bussiness@gmail.com
+Email: orvixstudio.bussiness@gmail.com
 WhatsApp: https://wa.me/923208334558
 Location: Peshawar, Khyber Pakhtunkhwa, Pakistan
 `;

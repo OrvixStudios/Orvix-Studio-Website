@@ -45,8 +45,8 @@ export default function FooterCTASection() {
             <GlossyActionButton
               icon="email"
               label="Email"
-              detail="orviixstudio.bussiness@gmail.com"
-              href="mailto:orviixstudio.bussiness@gmail.com"
+              detail="orvixstudio.bussiness@gmail.com"
+              href="mailto:orvixstudio.bussiness@gmail.com"
               variant="card"
             />
 

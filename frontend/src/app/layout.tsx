@@ -86,7 +86,7 @@ const organizationSchema = {
       url: SITE_URL,
       logo: `${SITE_URL}/images/logoo.png`,
       image: `${SITE_URL}/images/icon.png`,
-      email: "orviixstudio.bussiness@gmail.com",
+      email: "orvixstudio.bussiness@gmail.com",
       telephone: "+92-320-8334558",
       description:
         "SECP-registered software house in Peshawar delivering web development, mobile applications, custom ERP/CRM software, AI automation, and digital marketing.",
