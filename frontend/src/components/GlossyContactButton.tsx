@@ -1,4 +1,6 @@
-import React, { useId } from "react";
+"use client";
+
+import React, { useId, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -197,6 +199,7 @@ export function GlossyActionButton({
   external,
   className = "",
 }: GlossyActionButtonProps) {
+  const [copied, setCopied] = useState(false);
   const resolvedSize: GlossyIconSize = size ?? (variant === "inline" ? "xs" : "md");
   const isExternal =
     external ?? (href ? href.startsWith("https:") || href.startsWith("http:") : false);
@@ -246,7 +249,38 @@ export function GlossyActionButton({
   const classes = `${variant === "inline" ? inlineClasses : cardClasses} ${className}`.trim();
 
   if (href) {
-    if (isExternal || href.startsWith("mailto:") || href.startsWith("tel:")) {
+    if (href.startsWith("mailto:")) {
+      const emailAddress = href.replace(/^mailto:/i, "").split("?")[0];
+      const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}`;
+
+      return (
+        <a
+          href={gmailComposeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Email ${emailAddress}`}
+          onClick={() => {
+            try {
+              navigator.clipboard?.writeText(emailAddress);
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 1800);
+            } catch {
+              // Ignore clipboard errors in restricted contexts
+            }
+          }}
+          className={classes}
+        >
+          {content}
+          {copied && (
+            <span className="ml-1 rounded-full bg-[#0175ED]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#60A5FA]">
+              Copied
+            </span>
+          )}
+        </a>
+      );
+    }
+
+    if (isExternal || href.startsWith("tel:")) {
       return (
         <a
           href={href}

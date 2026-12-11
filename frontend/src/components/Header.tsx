@@ -27,6 +27,10 @@ const servicesTree: ServiceCategory[] = [
       { name: "International SEO", href: serviceHref(serviceAnchors.seo) },
       { name: "Technical SEO", href: serviceHref(serviceAnchors.seo) },
       { name: "On-Page & Off-Page SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "Local SEO", href: "/services#seo-growth" },
+      { name: "International SEO", href: "/services#seo-growth" },
+      { name: "Technical SEO", href: "/services#seo-growth" },
+      { name: "On-Page & Off-Page SEO", href: "/services#seo-growth" },
     ],
   },
   {
@@ -35,6 +39,9 @@ const servicesTree: ServiceCategory[] = [
       { name: "Website Development", href: serviceHref(serviceAnchors.web) },
       { name: "E-Commerce Development", href: serviceHref(serviceAnchors.ecommerce) },
       { name: "Custom Web Applications", href: serviceHref(serviceAnchors.web) },
+      { name: "Website Development", href: "/services#web-platforms" },
+      { name: "E-Commerce Development", href: "/services#ecommerce" },
+      { name: "Custom Web Applications", href: "/services#web-platforms" },
     ],
   },
   {
@@ -43,6 +50,9 @@ const servicesTree: ServiceCategory[] = [
       { name: "iOS App Development", href: serviceHref(serviceAnchors.mobile) },
       { name: "Android App Development", href: serviceHref(serviceAnchors.mobile) },
       { name: "Cross-Platform Apps", href: serviceHref(serviceAnchors.mobile) },
+      { name: "iOS App Development", href: "/services#mobile-apps" },
+      { name: "Android App Development", href: "/services#mobile-apps" },
+      { name: "Cross-Platform Apps", href: "/services#mobile-apps" },
     ],
   },
   {
@@ -51,6 +61,9 @@ const servicesTree: ServiceCategory[] = [
       { name: "Custom Software Development", href: serviceHref(serviceAnchors.software) },
       { name: "SaaS Platforms", href: serviceHref(serviceAnchors.software) },
       { name: "Backend & Cloud Solutions", href: serviceHref(serviceAnchors.software) },
+      { name: "Custom Software Development", href: "/services#business-automation" },
+      { name: "SaaS Platforms", href: "/services#erp-crm-platforms" },
+      { name: "Backend & Cloud Solutions", href: "/services#ai-workflows" },
     ],
   },
   {
@@ -59,6 +72,9 @@ const servicesTree: ServiceCategory[] = [
       { name: "Google Ads", href: serviceHref(serviceAnchors.seo) },
       { name: "Meta Ads (Facebook & Instagram)", href: serviceHref(serviceAnchors.seo) },
       { name: "Social Media Marketing", href: serviceHref(serviceAnchors.seo) },
+      { name: "Google Ads", href: "/services#seo-growth" },
+      { name: "Meta Ads (Facebook & Instagram)", href: "/services#seo-growth" },
+      { name: "Social Media Marketing", href: "/services#seo-growth" },
     ],
   },
   {
@@ -68,6 +84,11 @@ const servicesTree: ServiceCategory[] = [
   {
     name: "Video Editing",
     href: serviceHref(serviceAnchors.design),
+    href: "/services#seo-growth",
+  },
+  {
+    name: "Video Editing",
+    href: "/services#uiux-branding",
   },
 ];
 
@@ -82,9 +103,13 @@ export default function Header() {
 
   const currentTab = pathname?.startsWith("/contact")
     ? "CONTACT US"
-    : pathname?.startsWith("/faqs")
-      ? "FAQS"
-      : activeTab;
+    : pathname?.startsWith("/careers")
+      ? "CAREERS"
+      : pathname?.startsWith("/services")
+        ? "SERVICES"
+        : pathname?.startsWith("/about")
+          ? "ABOUT US"
+          : activeTab;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -141,7 +166,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/#about"
+                href="/about-us"
                 onClick={() => setActiveTab("ABOUT US")}
                 className={navLinkClass(currentTab === "ABOUT US")}
               >
@@ -157,11 +182,11 @@ export default function Header() {
                   setActiveSubMenu(null);
                 }}
               >
-                <button
-                  type="button"
+                <Link
+                  href="/services"
                   onClick={() => {
                     setActiveTab("SERVICES");
-                    setServicesOpen((open) => !open);
+                    setServicesOpen(false);
                   }}
                   aria-expanded={servicesOpen}
                   className={`${navLinkClass(currentTab === "SERVICES" || servicesOpen)} gap-1 cursor-pointer`}
@@ -172,7 +197,7 @@ export default function Header() {
                       servicesOpen ? "rotate-180" : ""
                     }`}
                   />
-                </button>
+                </Link>
 
                 {servicesOpen && (
                   <div className="absolute top-full left-0 pt-3.5 z-50">
@@ -244,11 +269,11 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/faqs"
-                onClick={() => setActiveTab("FAQS")}
-                className={navLinkClass(currentTab === "FAQS")}
+                href="/careers"
+                onClick={() => setActiveTab("CAREERS")}
+                className={navLinkClass(currentTab === "CAREERS")}
               >
-                <span>FAQs</span>
+                <span>Careers</span>
               </Link>
 
               <Link
@@ -315,7 +340,7 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/#about"
+                href="/about-us"
                 onClick={() => {
                   setActiveTab("ABOUT US");
                   setMobileMenuOpen(false);
@@ -402,18 +427,18 @@ export default function Header() {
               </Link>
 
               <Link
-                href="/faqs"
+                href="/careers"
                 onClick={() => {
-                  setActiveTab("FAQS");
+                  setActiveTab("CAREERS");
                   setMobileMenuOpen(false);
                 }}
                 className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
-                  currentTab === "FAQS"
+                  currentTab === "CAREERS"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
                 }`}
               >
-                <span>FAQs</span>
+                <span>Careers</span>
               </Link>
 
               <Link

@@ -225,21 +225,33 @@ const FRAGMENT_SHADER = `
     float minT = 0.0;
     float minMat = 0.0;
 
-    for (int i = 0; i < 96; i++) {
-      vec3 p = ro + rd * t;
-      vec2 res = mapEmblem(p);
-      if (res.x < minD) {
-        minD = res.x;
-        minT = t;
-        minMat = res.y;
+    // Fast analytical ray-sphere bounding check to skip empty background pixels
+    float boundR = 1.05 * max(uScale, 0.25);
+    float b = dot(ro, rd);
+    float c = dot(ro, ro) - boundR * boundR;
+    float disc = b * b - c;
+
+    if (disc > 0.0) {
+      float sqrtDisc = sqrt(disc);
+      t = max(0.0, -b - sqrtDisc);
+      float tMax = -b + sqrtDisc;
+
+      for (int i = 0; i < 48; i++) {
+        vec3 p = ro + rd * t;
+        vec2 res = mapEmblem(p);
+        if (res.x < minD) {
+          minD = res.x;
+          minT = t;
+          minMat = res.y;
+        }
+        if (res.x < 0.001) {
+          hit = 1.0;
+          matId = res.y;
+          break;
+        }
+        if (t > tMax) break;
+        t += res.x;
       }
-      if (res.x < 0.0005) {
-        hit = 1.0;
-        matId = res.y;
-        break;
-      }
-      if (t > 5.0) break;
-      t += res.x;
     }
 
     vec3 col = bgGlow;
@@ -284,8 +296,9 @@ export default function HeroSculptureCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    let rect = canvas.getBoundingClientRect();
+
     const handlePointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       mouseRef.current.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       mouseRef.current.ty = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -354,9 +367,10 @@ export default function HeroSculptureCanvas({
     const uMouse = gl.getUniformLocation(program, "uMouse");
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+      const width = Math.max(1, Math.floor(rect.width * dpr));
+      const height = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -365,14 +379,19 @@ export default function HeroSculptureCanvas({
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frameId = 0;
+    let isVisible = true;
     const start = performance.now();
 
     const render = (now: number) => {
-      resize();
+      if (!isVisible || document.hidden) {
+        frameId = 0;
+        return;
+      }
 
       const elapsed = prefersReducedMotion ? 0 : (now - start) * 0.001;
       const cur = currentRef.current;
@@ -400,11 +419,33 @@ export default function HeroSculptureCanvas({
       frameId = window.requestAnimationFrame(render);
     };
 
-    frameId = window.requestAnimationFrame(render);
+    const startLoop = () => {
+      if (!frameId && isVisible && !document.hidden) {
+        frameId = window.requestAnimationFrame(render);
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(canvas);
+
+    const handleVisibility = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    startLoop();
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      window.removeEventListener("resize", resize);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("pointermove", handlePointerMove);
       gl.deleteProgram(program);
       gl.deleteShader(vs);
