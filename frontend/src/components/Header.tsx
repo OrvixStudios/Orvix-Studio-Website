@@ -113,14 +113,20 @@ export default function Header() {
           : "relative bg-linear-to-b from-[#040B18] to-[#04070D] py-2.5 sm:py-3 px-3 sm:px-6 lg:px-8"
       }`}
     >
-      <div className="glass-navbar max-w-7xl mx-auto rounded-full px-4 sm:px-6 py-2 sm:py-2.5 transition-all duration-300 ease-out">
-        <div className="flex items-center justify-between gap-4">
+      <div className="glass-navbar relative isolate mx-auto max-w-7xl rounded-full px-4 py-2 sm:px-6 sm:py-2.5 transition-all duration-300 ease-out">
+        <span className="navbar-orbit-track" aria-hidden="true">
+          <span className="navbar-orbit-accent" />
+          <span className="navbar-orbit-accent" />
+          <span className="navbar-orbit-accent" />
+        </span>
+        <div className="relative z-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 xl:gap-5">
             <Link
               href="/"
               onClick={() => setActiveTab("HOME")}
               className="flex items-center gap-2 group shrink-0"
             >
+              <span className="flex items-center">
               <Image
                 src="/images/logoo.png"
                 alt="Orvix Studio logo"
@@ -130,6 +136,7 @@ export default function Header() {
                 className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                 style={{ maxHeight: "34px", width: "auto" }}
               />
+              </span>
             </Link>
 
             <span className="hidden lg:block h-5 w-px bg-white/18" aria-hidden="true" />
