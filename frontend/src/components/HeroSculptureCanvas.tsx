@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface HeroSculptureCanvasProps {
   /** Normalized offset for the emblem center: x in [-0.5, 0.5], y in [-0.5, 0.5] */
@@ -284,6 +284,7 @@ export default function HeroSculptureCanvas({
   opacity = 1,
 }: HeroSculptureCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isReady, setIsReady] = useState(false);
   const targetRef = useRef({ offsetX, offsetY, scale, opacity });
   const currentRef = useRef({ offsetX, offsetY, scale, opacity });
   const mouseRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
@@ -293,6 +294,39 @@ export default function HeroSculptureCanvas({
   }, [offsetX, offsetY, scale, opacity]);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    }).connection;
+    const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
+    const isLowPowerDevice =
+      (navigator.hardwareConcurrency || 8) <= 4 ||
+      ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
+
+    if (mediaQuery.matches || connection?.saveData || isSmallScreen || isLowPowerDevice) {
+      return;
+    }
+
+    let idleId: number | undefined;
+    const enableCanvas = () => setIsReady(true);
+    const supportsIdleCallback = typeof window.requestIdleCallback === "function";
+    if (supportsIdleCallback) {
+      idleId = window.requestIdleCallback(enableCanvas, { timeout: 1200 });
+    } else {
+      idleId = window.setTimeout(enableCanvas, 700);
+    }
+
+    return () => {
+      if (supportsIdleCallback && idleId !== undefined) {
+        window.cancelIdleCallback(idleId);
+      } else if (idleId !== undefined) {
+        window.clearTimeout(idleId);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isReady) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -304,7 +338,7 @@ export default function HeroSculptureCanvas({
       mouseRef.current.ty = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    canvas.addEventListener("pointermove", handlePointerMove, { passive: true });
 
     const gl = canvas.getContext("webgl", {
       alpha: true,
@@ -312,7 +346,7 @@ export default function HeroSculptureCanvas({
       powerPreference: "high-performance",
     });
     if (!gl) {
-      return () => window.removeEventListener("pointermove", handlePointerMove);
+      return () => canvas.removeEventListener("pointermove", handlePointerMove);
     }
 
     const compileShader = (type: number, src: string) => {
@@ -330,19 +364,19 @@ export default function HeroSculptureCanvas({
     const vs = compileShader(gl.VERTEX_SHADER, VERTEX_SHADER);
     const fs = compileShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
     if (!vs || !fs) {
-      return () => window.removeEventListener("pointermove", handlePointerMove);
+      return () => canvas.removeEventListener("pointermove", handlePointerMove);
     }
 
     const program = gl.createProgram();
     if (!program) {
-      return () => window.removeEventListener("pointermove", handlePointerMove);
+      return () => canvas.removeEventListener("pointermove", handlePointerMove);
     }
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      return () => window.removeEventListener("pointermove", handlePointerMove);
+      return () => canvas.removeEventListener("pointermove", handlePointerMove);
     }
 
     gl.useProgram(program);
@@ -446,13 +480,15 @@ export default function HeroSculptureCanvas({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibility);
-      window.removeEventListener("pointermove", handlePointerMove);
+      canvas.removeEventListener("pointermove", handlePointerMove);
       gl.deleteProgram(program);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
       gl.deleteBuffer(buffer);
     };
-  }, []);
+  }, [isReady]);
+
+  if (!isReady) return null;
 
   return (
     <canvas
