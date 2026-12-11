@@ -258,8 +258,8 @@ export default function Footer() {
             </span>
             <GlossyActionButton
               icon="email"
-              label="orviixstudio.bussiness@gmail.com"
-              href="mailto:orviixstudio.bussiness@gmail.com"
+              label="orvixstudio.bussiness@gmail.com"
+              href="mailto:orvixstudio.bussiness@gmail.com"
               variant="inline"
               size="xs"
               className="transition-colors hover:text-white/90"
