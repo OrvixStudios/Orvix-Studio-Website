@@ -122,7 +122,7 @@ export default function Header() {
             >
               <Image
                 src="/images/logoo.png"
-                alt="Orvix Studio"
+                alt="Orvix Studio logo"
                 width={140}
                 height={38}
                 priority

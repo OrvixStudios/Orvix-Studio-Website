@@ -148,6 +148,7 @@ export default function Footer() {
       />
 
       <div className="relative mx-auto max-w-7xl px-5 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
+        <h2 className="sr-only">Footer Navigation</h2>
         {/* Top Row: QR Block, 3 Navigation Columns, Top-Right Scroll-to-Top Circle */}
         <div
           className={`relative flex flex-col gap-12 transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none lg:flex-row lg:items-start lg:justify-between lg:gap-10 ${
