@@ -14,6 +14,8 @@ Generated 2026-12-11 after auditing the SEO, URL, HTTPS, asset, and metadata cha
 - `/llms.txt` is implemented as a route and includes the public site sections and contact details.
 - Raster assets in `frontend/public` were compressed and remain present at their existing paths.
 - External URLs found in application code use HTTPS. SVG namespace declarations using `http://www.w3.org/2000/svg` are standards identifiers and are not navigational links.
+- `WebVitalsReporter` is mounted in the root layout, so every current app route reports LCP, CLS, INP, FCP, and TTFB in production.
+- `/api/web-vitals` validates metric payloads and returns `204` for accepted reports.
 
 ## Findings requiring follow-up
 
@@ -29,7 +31,7 @@ Generated 2026-12-11 after auditing the SEO, URL, HTTPS, asset, and metadata cha
 
 `frontend/.env.example` contains `NEXT_PUBLIC_BACKEND_URL=http://localhost:5000`. This is appropriate for local backend development. Production should set `NEXT_PUBLIC_BACKEND_URL` to an HTTPS backend URL. The inquiry form upgrades non-local HTTP values to HTTPS at runtime.
 
-### Generated workspace files are untracked
+### Metric storage is currently server logging
 
-The working tree contains `.cursor/`, `build-debug.log`, root `package.json`, and `scripts/` as untracked files. Confirm these are intended project files before committing, or remove them from the change set.
+Web Vitals are accepted and logged by the API route. They are not persisted to a database or analytics provider, so trend reporting requires connecting that route to the preferred observability system.
 

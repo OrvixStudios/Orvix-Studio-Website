@@ -22,6 +22,8 @@ export default function TopBar() {
     ).matches;
 
     if (prefersReducedMotion) {
+      // Reduced-motion users should see the complete tagline immediately.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCharIndex(MOBILE_TAGLINE_LINES[0].length);
       return;
     }
