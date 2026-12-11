@@ -17,7 +17,6 @@ import {
 import AnimatedButton from "@/components/AnimatedButton";
 import {
   GlossyActionButton,
-  GlossyContactIcon,
   type GlossyIconType,
 } from "@/components/GlossyContactButton";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";

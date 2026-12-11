@@ -11,6 +11,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import PageLoader from "@/components/PageLoader";
+import WebVitalsReporter from "@/components/WebVitalsReporter";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -130,6 +131,7 @@ export default function RootLayout({
       <body
         className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-(--surface-canvas) text-(--text-primary) min-h-screen flex flex-col relative`}
       >
+        <WebVitalsReporter />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
