@@ -50,17 +50,17 @@ export default function TopBar() {
   return (
     <div className="site-topbar w-full bg-[#060A13] border-b border-white/8 text-[11px] sm:text-xs text-slate-300 py-2 px-4 sm:px-6 lg:px-8 z-50 relative">
       {/* Mobile Single-Line Letter-by-Letter Typewriter Animation (5 Rotating Service Lines) */}
-      <div className="flex md:hidden items-center justify-center min-h-[18px]">
+      <div className="flex min-w-0 md:hidden items-center justify-center min-h-[18px]">
         <Link
           href="/services"
           aria-label={MOBILE_TAGLINE_LINES[lineIndex]}
-          className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-[11px] font-medium tracking-wide text-slate-200 hover:text-white transition-colors"
+          className="inline-flex min-w-0 max-w-full items-center justify-center gap-1.5 text-[11px] font-medium tracking-wide text-slate-200 hover:text-white transition-colors"
         >
           <span
             className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#3898FF] shadow-[0_0_8px_#0175ED]"
             aria-hidden="true"
           />
-          <span>{currentText}</span>
+          <span className="min-w-0 truncate">{currentText}</span>
           <span
             className="inline-block w-[1.5px] h-3 bg-[#3898FF] animate-pulse"
             aria-hidden="true"

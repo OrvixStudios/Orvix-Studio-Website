@@ -302,7 +302,7 @@ export default function LocationPresenceSection() {
                 role="tab"
                 aria-selected={mapMode === "pakistan"}
                 onClick={() => setMapMode("pakistan")}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                className={`cursor-pointer rounded-full px-2.5 py-1.5 text-[10px] font-semibold transition-all duration-200 sm:px-3.5 sm:text-xs ${
                   mapMode === "pakistan"
                     ? "bg-[#0175ED] text-white shadow-[0_4px_14px_rgba(1,117,237,0.4)]"
                     : "text-slate-400 hover:text-white"
@@ -315,7 +315,7 @@ export default function LocationPresenceSection() {
                 role="tab"
                 aria-selected={mapMode === "peshawar"}
                 onClick={() => setMapMode("peshawar")}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                className={`cursor-pointer rounded-full px-2.5 py-1.5 text-[10px] font-semibold transition-all duration-200 sm:px-3.5 sm:text-xs ${
                   mapMode === "peshawar"
                     ? "bg-[#0175ED] text-white shadow-[0_4px_14px_rgba(1,117,237,0.4)]"
                     : "text-slate-400 hover:text-white"
@@ -326,7 +326,7 @@ export default function LocationPresenceSection() {
             </div>
 
             {/* Live GPS DMS Readout */}
-            <div className="flex min-w-[152px] items-center justify-end gap-2.5 text-right">
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-2.5 text-right sm:min-w-[152px] sm:flex-none">
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3898FF] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0175ED]" />
