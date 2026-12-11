@@ -60,7 +60,7 @@ export default function HeroSection() {
       aria-label="Orvix Studio Showcase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative flex min-h-[calc(100vh-108px)] w-full flex-col justify-between overflow-hidden bg-[#04070D] text-white border-b border-white/10"
+      className="relative flex min-h-[calc(100svh-108px)] w-full flex-col justify-between overflow-hidden bg-[#04070D] text-white border-b border-white/10"
     >
       {/* Ambient #0175ED radial illumination */}
       <div
@@ -121,13 +121,13 @@ export default function HeroSection() {
       </div>
 
       {/* Main Dynamic Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-10 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-6 sm:px-6 sm:py-10 lg:px-8">
         {/* ============================================================
             SCENE 01: ORVIX [3D Sculpture] STUDIO
            ============================================================ */}
         {sceneIndex === 0 && (
-          <div className="flex w-full flex-col justify-between gap-10 lg:gap-16 animate-[fadeIn_0.45s_ease-out]">
-            <div className="relative flex flex-col items-center justify-center py-8 sm:py-14 lg:py-18">
+          <div className="flex w-full flex-col justify-between gap-6 sm:gap-10 lg:gap-16 animate-[fadeIn_0.45s_ease-out]">
+            <div className="relative flex flex-col items-center justify-center py-3 sm:py-14 lg:py-18">
               <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_minmax(260px,340px)_1fr]">
                 <h1 className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-white sm:text-6xl md:text-7xl lg:text-right lg:text-[5.25rem] leading-none">
                   <span aria-hidden="true">ORVIX</span>
@@ -135,7 +135,7 @@ export default function HeroSection() {
                     Orvix Studio — Software House in Peshawar for Websites, Apps, AI &amp; Business Growth
                   </span>
                 </h1>
-                <div className="h-44 sm:h-52 lg:h-56" aria-hidden="true" />
+                <div className="h-20 sm:h-52 lg:h-56" aria-hidden="true" />
                 <p
                   aria-hidden="true"
                   className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-[#0175ED] sm:text-6xl md:text-7xl lg:text-left lg:text-[5.25rem] leading-none"
