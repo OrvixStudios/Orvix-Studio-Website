@@ -52,7 +52,7 @@ export default function FAQsPage() {
       />
 
       {/* Page Hero Band */}
-      <section className="relative overflow-hidden border-b border-(--border-subtle) bg-(--surface-subtle) py-14 sm:py-16 lg:py-20">
+      <section className="relative overflow-hidden border-b border-(--border-subtle) bg-(--surface-subtle) py-10 sm:py-16 lg:py-20">
         <div
           aria-hidden="true"
           className="bg-architectural-grid pointer-events-none absolute inset-0 opacity-70"
@@ -83,13 +83,13 @@ export default function FAQsPage() {
             </ol>
           </nav>
 
-          <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-accent-text)">
+          <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-(--brand-accent-text) sm:mt-5 sm:text-xs sm:tracking-[0.2em]">
             Support &amp; Information
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-[1.1] tracking-[-0.025em] text-(--text-primary) sm:text-5xl">
             Frequently Asked <span className="text-[#0175ED]">Questions</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-(--text-secondary) sm:text-base">
+          <p className="mt-3.5 max-w-2xl text-sm leading-6 text-(--text-secondary) sm:mt-4 sm:text-base sm:leading-7">
             Clear answers about Orvix Studio’s{" "}
             <InternalLink href={pages.services}>services</InternalLink>, SECP registration, project
             pricing in Peshawar,{" "}

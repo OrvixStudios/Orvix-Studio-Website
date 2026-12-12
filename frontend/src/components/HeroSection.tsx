@@ -35,15 +35,27 @@ const SCENE_DURATION_MS = 5200;
 export default function HeroSection() {
   const [sceneIndex, setSceneIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  // Start with the lightweight mobile treatment so small devices never fetch
+  // the WebGL renderer during hydration before the media query is known.
+  const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
-    if (isPaused) return;
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    // Let phone users read and interact with each slide without it changing underneath them.
+    if (isPaused || isMobile) return;
     const timer = window.setInterval(() => {
       setSceneIndex((prev) => (prev + 1) % HERO_SCENES.length);
     }, SCENE_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, isMobile]);
 
   // Sculpture position & scale choreographed to match the video transitions
   const sculptureConfig = [
@@ -100,12 +112,19 @@ export default function HeroSection() {
       </svg>
 
       {/* Real-time 3D WebGL Sculptural Ribbon Knot in #0175ED */}
-      <HeroSculptureCanvas
-        offsetX={sculptureConfig.offsetX}
-        offsetY={sculptureConfig.offsetY}
-        scale={sculptureConfig.scale}
-        opacity={sculptureConfig.opacity}
-      />
+      {isMobile ? (
+        <div
+          aria-hidden="true"
+          className="mobile-hero-art pointer-events-none absolute inset-0 bg-[url('/images/icon.png')] bg-center bg-[length:9rem_9rem] bg-no-repeat opacity-80 sm:bg-[length:11rem_11rem]"
+        />
+      ) : (
+        <HeroSculptureCanvas
+          offsetX={sculptureConfig.offsetX}
+          offsetY={sculptureConfig.offsetY}
+          scale={sculptureConfig.scale}
+          opacity={sculptureConfig.opacity}
+        />
+      )}
 
       {/* Top Subtle Status Strip inside Hero */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-6 sm:px-6 lg:px-8">
@@ -121,24 +140,24 @@ export default function HeroSection() {
       </div>
 
       {/* Main Dynamic Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-5 py-3 sm:items-center sm:px-6 sm:py-10 lg:px-8">
         {/* ============================================================
             SCENE 01: ORVIX [3D Sculpture] STUDIO
            ============================================================ */}
         {sceneIndex === 0 && (
-          <div className="flex w-full flex-col justify-between gap-6 sm:gap-10 lg:gap-16 animate-[fadeIn_0.45s_ease-out]">
-            <div className="relative flex flex-col items-center justify-center py-3 sm:py-14 lg:py-18">
-              <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_minmax(260px,340px)_1fr]">
-                <h1 className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-white sm:text-6xl md:text-7xl lg:text-right lg:text-[5.25rem] leading-none">
+          <div className="flex w-full flex-col justify-start gap-4 sm:justify-between sm:gap-10 lg:gap-16 animate-[fadeIn_0.45s_ease-out]">
+            <div className="relative flex flex-col items-center justify-center py-1 sm:py-14 lg:py-18">
+              <div className="grid w-full grid-cols-1 items-center gap-1 sm:gap-4 lg:grid-cols-[1fr_minmax(260px,340px)_1fr]">
+                <h1 className="font-display text-center text-[clamp(2.5rem,13vw,3rem)] font-bold uppercase tracking-[0.14em] text-white sm:text-6xl md:text-7xl lg:text-right lg:text-[5.25rem] leading-none">
                   <span aria-hidden="true">ORVIX</span>
                   <span className="sr-only">
                     Orvix Studio — Software House in Peshawar for Websites, Apps, AI &amp; Business Growth
                   </span>
                 </h1>
-                <div className="h-20 sm:h-52 lg:h-56" aria-hidden="true" />
+                <div className="h-3 sm:h-52 lg:h-56" aria-hidden="true" />
                 <p
                   aria-hidden="true"
-                  className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-[#0175ED] sm:text-6xl md:text-7xl lg:text-left lg:text-[5.25rem] leading-none"
+                  className="font-display text-center text-[clamp(2.5rem,13vw,3rem)] font-bold uppercase tracking-[0.14em] text-[#0175ED] sm:text-6xl md:text-7xl lg:text-left lg:text-[5.25rem] leading-none"
                 >
                   STUDIO
                 </p>
@@ -146,8 +165,8 @@ export default function HeroSection() {
             </div>
 
             {/* Bottom Flanking Intro & CTAs */}
-            <div className="grid grid-cols-1 items-end gap-6 border-t border-white/10 pt-6 md:grid-cols-[1.2fr_auto]">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <div className="grid grid-cols-1 items-end gap-3 border-t border-white/10 pt-3 sm:gap-6 sm:pt-6 md:grid-cols-[1.2fr_auto]">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
                 <a
                   href="#about"
                   className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-slate-300 transition hover:border-[#0175ED] hover:text-[#0175ED]"
@@ -155,14 +174,14 @@ export default function HeroSection() {
                 >
                   <ArrowDown className="h-4 w-4" />
                 </a>
-                <p className="max-w-lg text-xs leading-6 text-slate-300 sm:text-sm">
+                <p className="max-w-lg text-xs leading-5 text-slate-300 sm:text-sm sm:leading-6">
                   Helping startups, growing businesses, and enterprises in Peshawar and worldwide
                   turn ideas into high-performing websites, mobile apps, ERP systems, AI automation,
                   and SEO growth.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <AnimatedButton
                   href={pages.services}
                   surface="dark"
@@ -189,7 +208,7 @@ export default function HeroSection() {
             SCENE 02: DIGITAL INFRASTRUCTURE BUILT FOR REAL BUSINESS
            ============================================================ */}
         {sceneIndex === 1 && (
-          <div className="flex w-full flex-col justify-between gap-12 animate-[fadeIn_0.45s_ease-out]">
+          <div className="flex w-full flex-col justify-start gap-5 sm:justify-between sm:gap-12 animate-[fadeIn_0.45s_ease-out]">
             <div className="max-w-xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0175ED]">
                 02 / Engineering Infrastructure
@@ -214,7 +233,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 border-t border-white/10 pt-4 sm:gap-4 sm:pt-6 lg:grid-cols-4">
               {[
                 {
                   icon: Code2,
@@ -244,7 +263,7 @@ export default function HeroSection() {
                 <Link
                   key={title}
                   href={href}
-                  className="rounded-xl border border-white/10 bg-black/45 p-4 backdrop-blur-md transition hover:border-[#0175ED]/70"
+                  className="min-w-0 rounded-xl border border-white/10 bg-black/45 p-2.5 transition hover:border-[#0175ED]/70 sm:p-4 sm:backdrop-blur-md"
                 >
                   <Icon className="h-4.5 w-4.5 text-[#0175ED]" aria-hidden="true" />
                   <p className="mt-2.5 text-xs font-bold uppercase tracking-wider text-white">
@@ -261,12 +280,12 @@ export default function HeroSection() {
             SCENE 03: OUR CORE SOLUTIONS (4 GLASS CARDS)
            ============================================================ */}
         {sceneIndex === 2 && (
-          <div className="relative flex w-full flex-col items-center justify-center py-6 animate-[fadeIn_0.45s_ease-out]">
-            <div className="grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[1fr_auto_1fr]">
-              <div className="space-y-4">
+          <div className="relative flex w-full flex-col items-center justify-center py-2 sm:py-6 animate-[fadeIn_0.45s_ease-out]">
+            <div className="grid w-full grid-cols-1 items-center gap-3 sm:gap-5 lg:grid-cols-[1fr_auto_1fr]">
+              <div className="order-2 space-y-3 lg:order-1 sm:space-y-4">
                 <Link
                   href={serviceHref(serviceAnchors.web)}
-                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-3 transition hover:border-[#0175ED] sm:p-5 sm:backdrop-blur-md"
                 >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     01 / Web &amp; Commerce
@@ -280,7 +299,7 @@ export default function HeroSection() {
                 </Link>
                 <Link
                   href={serviceHref(serviceAnchors.erp)}
-                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-3 transition hover:border-[#0175ED] sm:p-5 sm:backdrop-blur-md"
                 >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     02 / Business Systems
@@ -294,7 +313,7 @@ export default function HeroSection() {
                 </Link>
               </div>
 
-              <div className="px-4 py-6 text-center">
+              <div className="order-1 px-2 py-3 text-center sm:px-4 sm:py-6 lg:order-2">
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
                   Orvix Ecosystem
                 </p>
@@ -314,10 +333,10 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <div className="space-y-4">
+              <div className="order-3 space-y-3 lg:order-3 sm:space-y-4">
                 <Link
                   href={serviceHref(serviceAnchors.mobile)}
-                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-3 transition hover:border-[#0175ED] sm:p-5 sm:backdrop-blur-md"
                 >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     03 / Mobile Products
@@ -331,7 +350,7 @@ export default function HeroSection() {
                 </Link>
                 <Link
                   href={serviceHref(serviceAnchors.ai)}
-                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-3 transition hover:border-[#0175ED] sm:p-5 sm:backdrop-blur-md"
                 >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     04 / Automation &amp; Growth
@@ -388,7 +407,7 @@ export default function HeroSection() {
                 ].map(({ icon: Icon, title, desc }) => (
                   <div
                     key={title}
-                    className="rounded-xl border border-white/10 bg-black/50 p-4 backdrop-blur-md"
+                    className="rounded-xl border border-white/10 bg-black/50 p-3 sm:p-4 sm:backdrop-blur-md"
                   >
                     <Icon className="h-4.5 w-4.5 text-[#0175ED]" aria-hidden="true" />
                     <h3 className="mt-2.5 text-sm font-bold text-white">{title}</h3>
@@ -404,7 +423,7 @@ export default function HeroSection() {
             SCENE 05: BRING MODERN TECH INTO YOUR WORKFLOWS
            ============================================================ */}
         {sceneIndex === 4 && (
-          <div className="flex w-full flex-col justify-between gap-12 animate-[fadeIn_0.45s_ease-out]">
+          <div className="flex w-full flex-col justify-start gap-5 sm:justify-between sm:gap-12 animate-[fadeIn_0.45s_ease-out]">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#0175ED]">
                 05 / Ready To Launch
@@ -417,7 +436,7 @@ export default function HeroSection() {
                 Partner with an engineering and digital growth team that combines local accessibility
                 in Peshawar with modern global standards.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-3 sm:mt-7">
                 <AnimatedButton
                   href={pages.inquiry}
                   surface="dark"
@@ -429,7 +448,7 @@ export default function HeroSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-xs font-mono uppercase tracking-[0.14em] text-slate-300">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-[10px] font-mono uppercase tracking-[0.1em] text-slate-300 sm:gap-x-8 sm:gap-y-3 sm:pt-6 sm:text-xs sm:tracking-[0.14em]">
               <span>100+ Happy Clients</span>
               <span>150+ Projects Delivered</span>
               <span className="inline-flex items-center gap-1.5 text-[#0175ED]">
@@ -467,7 +486,7 @@ export default function HeroSection() {
           </div>
 
           <span className="font-mono text-[11px] text-slate-400">
-            {isPaused ? "Paused on hover" : "Auto-playing showcase"}
+            {isMobile ? "Tap a scene to explore" : isPaused ? "Paused on hover" : "Auto-playing showcase"}
           </span>
         </div>
       </div>

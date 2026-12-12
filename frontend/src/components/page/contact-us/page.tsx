@@ -56,26 +56,26 @@ export default function ContactUsPage() {
           }}
         />
 
-        <div className="relative mx-auto grid min-h-92.5 max-w-7xl grid-cols-1 items-center gap-8 px-6 py-12 sm:px-8 lg:min-h-110 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-10 lg:py-14">
+        <div className="relative mx-auto grid min-h-0 max-w-7xl grid-cols-1 items-center gap-6 px-5 py-8 sm:min-h-92.5 sm:gap-8 sm:px-8 sm:py-12 lg:min-h-110 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 lg:px-10 lg:py-14">
           <div className="relative z-10 max-w-xl">
-            <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-(--brand-accent-text)">
+            <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-(--brand-accent-text) sm:mb-4 sm:text-xs sm:tracking-[0.22em]">
               <span className="h-px w-8 bg-[#0175ED]" />
               Let’s Connect
             </div>
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3rem]">
+            <h1 className="text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3rem]">
               Let’s Talk About Your{" "}
               <span className="block bg-linear-to-r from-[#3898FF] to-[#0175ED] bg-clip-text text-transparent">
                 Next Project
               </span>
             </h1>
-            <p className="mt-5 max-w-lg text-sm leading-6 text-(--text-secondary) sm:text-base sm:leading-7">
+            <p className="mt-4 max-w-lg text-sm leading-6 text-(--text-secondary) sm:mt-5 sm:text-base sm:leading-7">
               Have an idea, a business challenge, or a project in mind? Tell us what you’re looking
               to build. You can also review our{" "}
               <InternalLink href={pages.services}>services</InternalLink>,{" "}
               <InternalLink href={pages.about}>about the studio</InternalLink>, or{" "}
               <InternalLink href={pages.faqs}>FAQs</InternalLink> before you write.
             </p>
-            <nav aria-label="Breadcrumb" className="mt-5">
+            <nav aria-label="Breadcrumb" className="mt-4 sm:mt-5">
               <ol className="flex items-center gap-2 text-sm text-(--text-muted)">
                 <li>
                   <Link href="/" className="transition hover:text-(--brand-accent-text)">
@@ -92,7 +92,7 @@ export default function ContactUsPage() {
             </nav>
           </div>
 
-          <div className="relative h-64 overflow-hidden rounded-3xl border border-white/12 bg-(--surface-card) shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:h-80 lg:h-88">
+          <div className="relative h-52 overflow-hidden rounded-2xl border border-white/12 bg-(--surface-card) shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:h-80 sm:rounded-3xl lg:h-88">
             <Image
               src="/contact-hero.png"
               alt="Orvix Studio project workspace with web, mobile, and growth tools"

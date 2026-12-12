@@ -155,9 +155,9 @@ export default function AboutUsPage() {
           }}
         />
 
-        <div className="relative mx-auto grid min-h-92.5 max-w-7xl grid-cols-1 items-center gap-8 px-6 py-12 sm:px-8 lg:min-h-110 lg:grid-cols-[0.98fr_1.02fr] lg:gap-10 lg:px-10 lg:py-16">
+        <div className="relative mx-auto grid min-h-0 max-w-7xl grid-cols-1 items-center gap-6 px-5 py-8 sm:min-h-92.5 sm:gap-8 sm:px-8 sm:py-12 lg:min-h-110 lg:grid-cols-[0.98fr_1.02fr] lg:gap-10 lg:px-10 lg:py-16">
           <div className="relative z-10 max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-(--brand-accent-text)">
+            <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-(--brand-accent-text) sm:mb-4 sm:text-xs sm:tracking-[0.22em]">
               <span className="h-px w-8 bg-[#0175ED]" />
               About Orvix Studio
             </div>
@@ -169,20 +169,20 @@ export default function AboutUsPage() {
               </span>
             </h1>
 
-            <p className="mt-5 text-sm leading-6 text-(--text-secondary) sm:text-base sm:leading-7">
+            <p className="mt-4 text-sm leading-6 text-(--text-secondary) sm:mt-5 sm:text-base sm:leading-7">
               Orvix Studio is an SECP-registered technology team based in Peshawar, Pakistan. We
               partner with ambitious businesses, founders, and organizations that want to make
               their digital presence clearer, their everyday work smoother, and their next move
               more confident.
             </p>
-            <p className="mt-3 text-sm leading-6 text-(--text-muted) sm:text-base sm:leading-7">
+            <p className="mt-2.5 text-sm leading-6 text-(--text-muted) sm:mt-3 sm:text-base sm:leading-7">
               We believe good technology should feel useful—not complicated. That is why we listen
               before we recommend, ask the right questions before we build, and stay focused on
               what creates practical value for the people using it.
             </p>
 
             {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="mt-5">
+            <nav aria-label="Breadcrumb" className="mt-4 sm:mt-5">
               <ol className="flex items-center gap-2 text-sm text-(--text-muted)">
                 <li>
                   <Link href="/" className="transition hover:text-(--brand-accent-text)">
@@ -199,7 +199,7 @@ export default function AboutUsPage() {
             </nav>
 
             {/* Hero CTAs */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
               <AnimatedButton href="#trust-proof" surface="dark" size="md">
                 Meet the Orvix Studio Team
               </AnimatedButton>
@@ -220,7 +220,7 @@ export default function AboutUsPage() {
             </div>
           </div>
 
-          <div className="relative h-64 overflow-hidden rounded-3xl border border-white/12 bg-(--surface-card) shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:h-80 lg:h-104">
+          <div className="relative h-52 overflow-hidden rounded-2xl border border-white/12 bg-(--surface-card) shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:h-80 sm:rounded-3xl lg:h-104">
             <Image
               src="/images/about/about-hero.jpg"
               alt="Orvix Studio team collaborating during a product planning workshop"
