@@ -500,7 +500,7 @@ export default function HeroSculptureCanvas({
     return (
       <div
         aria-hidden="true"
-        className="mobile-hero-art pointer-events-none absolute inset-0 bg-[url('/images/icon.png')] bg-center bg-[length:9rem_9rem] bg-no-repeat opacity-80 sm:bg-[length:11rem_11rem]"
+        className="mobile-hero-art pointer-events-none absolute inset-0 bg-[url('/images/mobile-hero-mark.webp')] bg-center bg-[length:9rem_auto] bg-no-repeat opacity-80 sm:bg-[length:11rem_auto]"
       />
     );
   }
