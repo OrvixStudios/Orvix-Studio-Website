@@ -132,9 +132,9 @@
 @media (max-width: 767px) {
   /* Keep the decorative mark out of mobile copy/cards and avoid costly full-screen glass layers. */
   .mobile-hero-art {
-    opacity: 0.22 !important;
-    background-position: center 78% !important;
-    background-size: 6.5rem 6.5rem !important;
+    opacity: 0.34 !important;
+    background-position: center 30% !important;
+    background-size: auto 6.5rem !important;
   }
 
   .glass-navbar,
