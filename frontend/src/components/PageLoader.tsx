@@ -8,11 +8,11 @@ export default function PageLoader() {
   useEffect(() => {
     const fadeTimer = window.setTimeout(() => {
       setPhase("fading");
-    }, 260);
+    }, 100);
 
     const doneTimer = window.setTimeout(() => {
       setPhase("done");
-    }, 560);
+    }, 280);
 
     return () => {
       window.clearTimeout(fadeTimer);

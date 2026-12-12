@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -72,6 +72,7 @@ const servicesTree: ServiceCategory[] = [
 ];
 
 export default function Header() {
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeTab, setActiveTab] = useState("HOME");
@@ -79,6 +80,18 @@ export default function Header() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
+  const [mobileMenuTop, setMobileMenuTop] = useState(112);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const updatePosition = () => {
+      const headerBottom = headerRef.current?.getBoundingClientRect().bottom;
+      if (headerBottom !== undefined) setMobileMenuTop(Math.round(headerBottom + 8));
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    return () => window.removeEventListener("resize", updatePosition);
+  }, [mobileMenuOpen, isScrolled]);
 
   const currentTab = pathname?.startsWith("/contact")
     ? "CONTACT US"
@@ -99,6 +112,14 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setMobileExpandedCat(null);
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
   const navLinkClass = (isActive: boolean) =>
     `relative flex items-center justify-center py-1.5 px-3 text-xs sm:text-[13px] tracking-[0.04em] transition-colors duration-200 ${
       isActive ? "text-white font-semibold" : "text-white/78 hover:text-white font-medium"
@@ -106,6 +127,7 @@ export default function Header() {
 
   return (
     <header
+      ref={headerRef}
       data-scrolled={isScrolled ? "true" : "false"}
       className={`site-header w-full z-40 transition-all duration-300 ease-out ${
         isScrolled
@@ -286,9 +308,11 @@ export default function Header() {
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              onClick={() => setMobileMenuOpen((open) => !open)}
               className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/15 transition-colors focus:outline-none cursor-pointer"
-              aria-label="Toggle Mobile Menu"
+              aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -305,10 +329,10 @@ export default function Header() {
         <>
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity"
+            className="lg:hidden fixed inset-0 bg-black/70 z-30 transition-opacity"
           />
 
-          <div className="glass-navbar-popover lg:hidden fixed inset-x-3 sm:inset-x-6 top-[6.5rem] sm:top-24 z-50 rounded-3xl p-4 sm:p-5 max-h-[calc(100vh-7.5rem)] overflow-y-auto">
+          <div id="mobile-navigation" style={{ top: mobileMenuTop, maxHeight: `calc(100dvh - ${mobileMenuTop + 24}px)` }} className="mobile-navigation-drawer lg:hidden fixed inset-x-3 z-50 overflow-y-auto overscroll-contain rounded-2xl border border-[#3898FF]/35 bg-[#071323]/[0.98] p-3 shadow-[0_18px_60px_rgba(0,0,0,0.72)] sm:inset-x-6 sm:top-24 sm:max-h-[calc(100dvh-7.5rem)] sm:rounded-3xl sm:p-5">
             <div className="flex flex-col gap-1">
               <Link
                 href="/"
@@ -316,7 +340,7 @@ export default function Header() {
                   setActiveTab("HOME");
                   setMobileMenuOpen(false);
                 }}
-                className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                className={`flex min-h-12 items-center justify-between px-4 py-3 rounded-xl text-sm tracking-wide transition-colors ${
                   currentTab === "HOME"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
@@ -331,7 +355,7 @@ export default function Header() {
                   setActiveTab("ABOUT US");
                   setMobileMenuOpen(false);
                 }}
-                className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                className={`flex min-h-12 items-center justify-between px-4 py-3 rounded-xl text-sm tracking-wide transition-colors ${
                   currentTab === "ABOUT US"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
@@ -346,7 +370,7 @@ export default function Header() {
                   onClick={() =>
                     setMobileExpandedCat(mobileExpandedCat === "ALL" ? null : "ALL")
                   }
-                  className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                  className={`w-full flex min-h-12 items-center justify-between px-4 py-3 rounded-xl text-sm tracking-wide transition-colors ${
                     currentTab === "SERVICES" || mobileExpandedCat === "ALL"
                       ? "bg-white/12 text-white font-semibold"
                       : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
@@ -403,7 +427,7 @@ export default function Header() {
                   setActiveTab("PORTFOLIO");
                   setMobileMenuOpen(false);
                 }}
-                className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                className={`flex min-h-12 items-center justify-between px-4 py-3 rounded-xl text-sm tracking-wide transition-colors ${
                   currentTab === "PORTFOLIO"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
@@ -418,7 +442,7 @@ export default function Header() {
                   setActiveTab("CAREERS");
                   setMobileMenuOpen(false);
                 }}
-                className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                className={`flex min-h-12 items-center justify-between px-4 py-3 rounded-xl text-sm tracking-wide transition-colors ${
                   currentTab === "CAREERS"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"
@@ -433,7 +457,7 @@ export default function Header() {
                   setActiveTab("CONTACT US");
                   setMobileMenuOpen(false);
                 }}
-                className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide transition-colors ${
+                className={`flex min-h-12 items-center justify-between px-4 py-3 rounded-xl text-sm tracking-wide transition-colors ${
                   currentTab === "CONTACT US"
                     ? "bg-white/12 text-white font-semibold"
                     : "text-white/80 hover:bg-white/8 hover:text-white font-medium"

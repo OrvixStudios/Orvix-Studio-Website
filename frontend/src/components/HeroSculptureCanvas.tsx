@@ -420,12 +420,20 @@ export default function HeroSculptureCanvas({
     let frameId = 0;
     let isVisible = true;
     const start = performance.now();
+    let lastFrameTime = 0;
 
     const render = (now: number) => {
       if (!isVisible || document.hidden) {
         frameId = 0;
         return;
       }
+
+      // Keep the decorative shader smooth while reducing GPU work from 60 to 30 FPS.
+      if (now - lastFrameTime < 1000 / 30) {
+        frameId = window.requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = now;
 
       const elapsed = prefersReducedMotion ? 0 : (now - start) * 0.001;
       const cur = currentRef.current;
@@ -492,7 +500,7 @@ export default function HeroSculptureCanvas({
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[url('/images/icon.png')] bg-center bg-[length:9rem_9rem] bg-no-repeat opacity-80 sm:bg-[length:11rem_11rem]"
+        className="mobile-hero-art pointer-events-none absolute inset-0 bg-[url('/images/icon.png')] bg-center bg-[length:9rem_9rem] bg-no-repeat opacity-80 sm:bg-[length:11rem_11rem]"
       />
     );
   }
@@ -501,7 +509,7 @@ export default function HeroSculptureCanvas({
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full"
+      className="mobile-hero-art pointer-events-none absolute inset-0 h-full w-full"
     />
   );
 }
