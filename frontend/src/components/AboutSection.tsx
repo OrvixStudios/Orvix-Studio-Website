@@ -1,6 +1,8 @@
 import { Code2, Cpu, Layers, Search, Smartphone, TrendingUp } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import InternalLink from "@/components/InternalLink";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 const highlights = [
   { value: "100+", target: 100, detail: "Happy Clients" },
@@ -28,21 +30,36 @@ export default function AboutSection() {
 
           <p className="mt-5 text-sm leading-7 text-(--text-secondary) sm:text-base">
             Orvix Studio provides end-to-end software development and digital marketing services
-            for businesses in Peshawar, KPK, and across Pakistan. We build responsive websites,
-            scalable web applications, mobile apps, e-commerce stores, ERP and CRM systems, and
-            AI-powered automation solutions that reduce manual work and improve business efficiency.
+            for businesses in Peshawar, KPK, and across Pakistan. We build responsive{" "}
+            <InternalLink href={serviceHref(serviceAnchors.web)}>websites</InternalLink>, scalable
+            web applications,{" "}
+            <InternalLink href={serviceHref(serviceAnchors.mobile)}>mobile apps</InternalLink>,{" "}
+            <InternalLink href={serviceHref(serviceAnchors.ecommerce)}>e-commerce stores</InternalLink>
+            , <InternalLink href={serviceHref(serviceAnchors.erp)}>ERP and CRM systems</InternalLink>
+            , and{" "}
+            <InternalLink href={serviceHref(serviceAnchors.ai)}>
+              AI-powered automation
+            </InternalLink>{" "}
+            solutions that reduce manual work and improve business efficiency.
           </p>
 
           <p className="mt-4 text-sm leading-7 text-(--text-muted) sm:text-base">
-            Our work begins with understanding your business, users, market, and goals. Then we
-            plan, design, develop, test, and support a solution that fits your needs—not a generic
-            template. Alongside software development, our SEO, branding, graphic design, and digital
-            marketing services help businesses improve visibility, attract qualified leads, and grow online.
+            Our work begins with understanding your business, users, market, and goals. Then we{" "}
+            <InternalLink href={pages.process}>plan, design, develop, test, and support</InternalLink>{" "}
+            a solution that fits your needs—not a generic template. Alongside software development,
+            our <InternalLink href={serviceHref(serviceAnchors.seo)}>SEO and digital marketing</InternalLink>{" "}
+            and{" "}
+            <InternalLink href={serviceHref(serviceAnchors.design)}>
+              branding and graphic design
+            </InternalLink>{" "}
+            services help businesses improve visibility, attract qualified leads, and grow online.
           </p>
 
           <p className="mt-4 text-sm leading-7 text-(--text-muted) sm:text-base">
             As a Peshawar-based software company, we combine local understanding with modern
-            technology to serve clients across Pakistan and worldwide.
+            technology to serve clients{" "}
+            <InternalLink href={pages.work}>across Pakistan and worldwide</InternalLink>. Common
+            questions are answered on our <InternalLink href={pages.faqs}>FAQ page</InternalLink>.
           </p>
 
           <AnimatedButton

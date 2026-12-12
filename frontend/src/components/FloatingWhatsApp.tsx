@@ -14,12 +14,12 @@ export default function FloatingWhatsApp() {
   return (
     <aside
       aria-label="WhatsApp Quick Contact"
-      className="fixed bottom-6 right-6 z-50 pointer-events-none"
+      className="fixed bottom-4 right-4 z-50 pointer-events-none sm:bottom-6 sm:right-6"
     >
       <div className="relative flex items-center justify-end">
         {/* Tooltip: Centered horizontally to the left of the circle button with directional arrow */}
         <div
-          className={`absolute right-full mr-3.5 top-1/2 -translate-y-1/2 flex items-center transition-all duration-200 pointer-events-none ${
+          className={`pointer-events-none absolute right-full mr-3.5 top-1/2 hidden -translate-y-1/2 items-center transition-all duration-200 sm:flex ${
             showTooltip
               ? "opacity-100 translate-x-0"
               : "opacity-0 translate-x-2 pointer-events-none"

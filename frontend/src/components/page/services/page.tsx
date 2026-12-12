@@ -17,11 +17,11 @@ import {
 import AnimatedButton from "@/components/AnimatedButton";
 import {
   GlossyActionButton,
-  GlossyContactIcon,
   type GlossyIconType,
 } from "@/components/GlossyContactButton";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import ServicesFAQ from "@/components/page/services/ServicesFAQ";
+import StepNumber from "@/components/StepNumber";
 
 interface ServiceDetail {
   id: string;
@@ -554,9 +554,7 @@ export default function ServicesPage() {
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1.5 bg-[#0175ED]/60 transition-colors group-hover:bg-[#0175ED]"
                 />
-                <span className="mx-auto flex h-13 w-13 items-center justify-center rounded-2xl bg-[#0175ED]/15 font-mono text-xl font-bold text-[#3898FF]">
-                  {number}
-                </span>
+                <StepNumber number={number} className="mx-auto h-10 w-auto" />
                 <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-6 text-(--text-secondary)">
                   {description}

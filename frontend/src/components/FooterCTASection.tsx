@@ -1,6 +1,8 @@
 import AnimatedButton from "@/components/AnimatedButton";
 import { GlossyActionButton } from "@/components/GlossyContactButton";
+import InternalLink from "@/components/InternalLink";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 export default function FooterCTASection() {
   return (
@@ -26,17 +28,25 @@ export default function FooterCTASection() {
           </h2>
 
           <p className="mt-5 max-w-xl text-sm leading-7 text-(--text-secondary) sm:text-base sm:leading-7">
-            Whether you need a professional website, custom business software, mobile app, AI
-            automation, or digital marketing strategy, Orvix Studio is ready to turn your idea into
-            a practical digital solution.
+            Whether you need a professional{" "}
+            <InternalLink href={serviceHref(serviceAnchors.web)}>website</InternalLink>,{" "}
+            <InternalLink href={serviceHref(serviceAnchors.software)}>
+              custom business software
+            </InternalLink>
+            , <InternalLink href={serviceHref(serviceAnchors.mobile)}>mobile app</InternalLink>,{" "}
+            <InternalLink href={serviceHref(serviceAnchors.ai)}>AI automation</InternalLink>, or{" "}
+            <InternalLink href={serviceHref(serviceAnchors.seo)}>digital marketing</InternalLink>{" "}
+            strategy, Orvix Studio is ready to turn your idea into a practical digital solution.
+            Browse <InternalLink href={pages.faqs}>common questions</InternalLink> or review the{" "}
+            <InternalLink href={pages.services}>full services list</InternalLink>.
           </p>
 
           <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <GlossyActionButton
               icon="email"
               label="Email"
-              detail="orviixstudio.bussiness@gmail.com"
-              href="mailto:orviixstudio.bussiness@gmail.com"
+              detail="orvixstudio.bussiness@gmail.com"
+              href="mailto:orvixstudio.bussiness@gmail.com"
               variant="card"
             />
 

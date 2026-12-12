@@ -46,3 +46,7 @@ frontend/public/images/*-crop.png
 frontend/public/images/*-zoomed.png
 frontend/public/images/explore-button-ref.png
 frontend/public/images/welcome-original.jpg
+
+# Local agent diagnostics
+.cursor/
+build-debug.log

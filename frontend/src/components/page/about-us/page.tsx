@@ -17,6 +17,7 @@ import {
 } from "@/components/GlossyContactButton";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import AboutFAQ from "@/components/page/about-us/AboutFAQ";
+import StepNumber from "@/components/StepNumber";
 
 const ourValues = [
   {
@@ -236,7 +237,7 @@ export default function AboutUsPage() {
       {/* =========================================================================
           WHO WE ARE + OUR STORY + OUR MISSION
           ========================================================================= */}
-      <section className="border-b border-(--border-subtle) px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <section className="about-light-section border-b border-slate-200 bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-12">
           {/* Who We Are */}
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
@@ -245,18 +246,18 @@ export default function AboutUsPage() {
                 <span className="h-px w-8 bg-[#0175ED]" />
                 Who We Are
               </div>
-              <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+              <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl">
                 Built Around Useful Work and{" "}
-                <span className="text-[#3898FF]">Honest Collaboration</span>
+                <span className="text-[#0175ED]">Honest Collaboration</span>
               </h2>
-              <p className="mt-4 text-sm leading-7 text-(--text-secondary) sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
                 Orvix Studio brings together people who care about turning business challenges into
                 better digital experiences. Our work spans technology, design, automation, and
                 growth support, but our approach stays simple: understand the real problem, choose
                 the right path, and deliver work that is clear, dependable, and ready to grow with
                 the client.
               </p>
-              <p className="mt-3 text-sm leading-7 text-(--text-secondary) sm:text-base">
+              <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
                 We work with businesses at different stages. Some are taking their first serious
                 step online. Others have established operations and need a smarter way to serve
                 customers, manage information, or present their brand. In every case, we treat the
@@ -344,7 +345,7 @@ export default function AboutUsPage() {
       {/* =========================================================================
           OUR VALUES
           ========================================================================= */}
-      <section className="px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <section className="about-light-section bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <header className="mx-auto max-w-3xl text-center">
             <div className="mb-3 inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-accent-text)">
@@ -352,9 +353,9 @@ export default function AboutUsPage() {
               Our Values
               <span className="h-px w-8 bg-[#0175ED]" />
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Principles That Guide{" "}
-              <span className="text-[#3898FF]">Every Project</span>
+              <span className="text-[#0175ED]">Every Project</span>
             </h2>
           </header>
 
@@ -404,9 +405,7 @@ export default function AboutUsPage() {
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1.5 bg-[#0175ED]/60 transition-colors group-hover:bg-[#0175ED]"
                 />
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0175ED]/15 font-mono text-lg font-bold text-[#3898FF]">
-                  {number}
-                </span>
+                <StepNumber number={number} className="mx-auto h-10 w-auto" />
                 <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
                 <p className="mt-2.5 flex-1 text-sm leading-6 text-(--text-secondary)">
                   {description}
@@ -434,7 +433,7 @@ export default function AboutUsPage() {
       {/* =========================================================================
           WHY BUSINESSES CHOOSE ORVIX STUDIO & LOCAL ROOTS, WIDER REACH
           ========================================================================= */}
-      <section className="px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <section className="about-light-section bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Why Businesses Choose Orvix Studio */}
           <div className="rounded-3xl border border-(--border-subtle) bg-(--surface-card) p-6 shadow-(--shadow-card) sm:p-8">
@@ -561,7 +560,7 @@ export default function AboutUsPage() {
       <section
         id="about-faqs"
         aria-labelledby="about-faqs-heading"
-        className="border-t border-(--border-subtle) px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
+        className="about-light-section border-t border-slate-200 bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
       >
         <div className="mx-auto max-w-7xl">
           <header className="mx-auto max-w-3xl text-center">
@@ -572,11 +571,11 @@ export default function AboutUsPage() {
             </div>
             <h2
               id="about-faqs-heading"
-              className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+              className="mt-3 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
             >
               Frequently Asked Questions
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-(--text-secondary) sm:text-base sm:leading-7">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
               Quick answers about our Peshawar headquarters, SECP registration, remote
               collaboration, and how we start new projects.
             </p>

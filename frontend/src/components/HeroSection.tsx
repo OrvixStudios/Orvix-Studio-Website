@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowDown,
   Code2,
@@ -13,7 +15,12 @@ import {
   Zap,
 } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
-import HeroSculptureCanvas from "@/components/HeroSculptureCanvas";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
+
+const HeroSculptureCanvas = dynamic(
+  () => import("@/components/HeroSculptureCanvas"),
+  { ssr: false, loading: () => null }
+);
 
 const HERO_SCENES = [
   { id: "overview", label: "01 Overview" },
@@ -53,7 +60,7 @@ export default function HeroSection() {
       aria-label="Orvix Studio Showcase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative flex min-h-[calc(100vh-108px)] w-full flex-col justify-between overflow-hidden bg-[#04070D] text-white border-b border-white/10"
+      className="relative flex min-h-[calc(100svh-108px)] w-full flex-col justify-between overflow-hidden bg-[#04070D] text-white border-b border-white/10"
     >
       {/* Ambient #0175ED radial illumination */}
       <div
@@ -114,18 +121,21 @@ export default function HeroSection() {
       </div>
 
       {/* Main Dynamic Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-10 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 py-6 sm:px-6 sm:py-10 lg:px-8">
         {/* ============================================================
             SCENE 01: ORVIX [3D Sculpture] STUDIO
            ============================================================ */}
         {sceneIndex === 0 && (
-          <div className="flex w-full flex-col justify-between gap-10 lg:gap-16 animate-[fadeIn_0.45s_ease-out]">
-            <div className="relative flex flex-col items-center justify-center py-8 sm:py-14 lg:py-18">
+          <div className="flex w-full flex-col justify-between gap-6 sm:gap-10 lg:gap-16 animate-[fadeIn_0.45s_ease-out]">
+            <div className="relative flex flex-col items-center justify-center py-3 sm:py-14 lg:py-18">
               <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_minmax(260px,340px)_1fr]">
                 <h1 className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-white sm:text-6xl md:text-7xl lg:text-right lg:text-[5.25rem] leading-none">
-                  ORVIX
+                  <span aria-hidden="true">ORVIX</span>
+                  <span className="sr-only">
+                    Orvix Studio — Software House in Peshawar for Websites, Apps, AI &amp; Business Growth
+                  </span>
                 </h1>
-                <div className="h-44 sm:h-52 lg:h-56" aria-hidden="true" />
+                <div className="h-20 sm:h-52 lg:h-56" aria-hidden="true" />
                 <p
                   aria-hidden="true"
                   className="font-display text-center text-5xl font-bold uppercase tracking-[0.14em] text-[#0175ED] sm:text-6xl md:text-7xl lg:text-left lg:text-[5.25rem] leading-none"
@@ -133,9 +143,6 @@ export default function HeroSection() {
                   STUDIO
                 </p>
               </div>
-              <span className="sr-only">
-                Orvix Studio — Software House in Peshawar for Websites, Apps, AI &amp; Business Growth
-              </span>
             </div>
 
             {/* Bottom Flanking Intro & CTAs */}
@@ -157,7 +164,7 @@ export default function HeroSection() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <AnimatedButton
-                  href="#services"
+                  href={pages.services}
                   surface="dark"
                   variant="secondary"
                   size="md"
@@ -166,7 +173,7 @@ export default function HeroSection() {
                   Explore Services
                 </AnimatedButton>
                 <AnimatedButton
-                  href="/contact-us#project-inquiry"
+                  href={pages.inquiry}
                   surface="dark"
                   size="md"
                   uppercase
@@ -209,21 +216,42 @@ export default function HeroSection() {
 
             <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6 lg:grid-cols-4">
               {[
-                { icon: Code2, title: "Web Platforms", desc: "Fast, SEO-ready websites & portals" },
-                { icon: Layers, title: "ERP & CRM", desc: "Inventory, sales & operations systems" },
-                { icon: Smartphone, title: "Mobile Apps", desc: "Android & iOS customer experiences" },
-                { icon: Cpu, title: "AI & SEO", desc: "Automation & search growth engines" },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div
+                {
+                  icon: Code2,
+                  title: "Web Platforms",
+                  desc: "Fast, SEO-ready websites & portals",
+                  href: serviceHref(serviceAnchors.web),
+                },
+                {
+                  icon: Layers,
+                  title: "ERP & CRM",
+                  desc: "Inventory, sales & operations systems",
+                  href: serviceHref(serviceAnchors.erp),
+                },
+                {
+                  icon: Smartphone,
+                  title: "Mobile Apps",
+                  desc: "Android & iOS customer experiences",
+                  href: serviceHref(serviceAnchors.mobile),
+                },
+                {
+                  icon: Cpu,
+                  title: "AI & SEO",
+                  desc: "Automation & search growth engines",
+                  href: serviceHref(serviceAnchors.seo),
+                },
+              ].map(({ icon: Icon, title, desc, href }) => (
+                <Link
                   key={title}
-                  className="rounded-xl border border-white/10 bg-black/45 p-4 backdrop-blur-md"
+                  href={href}
+                  className="rounded-xl border border-white/10 bg-black/45 p-4 backdrop-blur-md transition hover:border-[#0175ED]/70"
                 >
                   <Icon className="h-4.5 w-4.5 text-[#0175ED]" aria-hidden="true" />
                   <p className="mt-2.5 text-xs font-bold uppercase tracking-wider text-white">
                     {title}
                   </p>
                   <p className="mt-1 text-xs text-slate-400">{desc}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -236,7 +264,10 @@ export default function HeroSection() {
           <div className="relative flex w-full flex-col items-center justify-center py-6 animate-[fadeIn_0.45s_ease-out]">
             <div className="grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[1fr_auto_1fr]">
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                <Link
+                  href={serviceHref(serviceAnchors.web)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     01 / Web &amp; Commerce
                   </p>
@@ -246,8 +277,11 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Responsive, conversion-focused web platforms with payment gateways and order tracking.
                   </p>
-                </div>
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                </Link>
+                <Link
+                  href={serviceHref(serviceAnchors.erp)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     02 / Business Systems
                   </p>
@@ -257,7 +291,7 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Tailored systems for reporting, inventory, HR, finance, and daily team workflows.
                   </p>
-                </div>
+                </Link>
               </div>
 
               <div className="px-4 py-6 text-center">
@@ -270,7 +304,7 @@ export default function HeroSection() {
                 </h2>
                 <div className="mt-5">
                   <AnimatedButton
-                    href="#services"
+                    href={pages.services}
                     surface="dark"
                     size="md"
                     uppercase
@@ -281,7 +315,10 @@ export default function HeroSection() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                <Link
+                  href={serviceHref(serviceAnchors.mobile)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     03 / Mobile Products
                   </p>
@@ -291,8 +328,11 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Intuitive mobile apps keeping your customers, teams, and services connected anywhere.
                   </p>
-                </div>
-                <div className="rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md">
+                </Link>
+                <Link
+                  href={serviceHref(serviceAnchors.ai)}
+                  className="block rounded-2xl border border-[#0175ED]/35 bg-[#0175ED]/8 p-5 backdrop-blur-md transition hover:border-[#0175ED]"
+                >
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0175ED]">
                     04 / Automation &amp; Growth
                   </p>
@@ -302,7 +342,7 @@ export default function HeroSection() {
                   <p className="mt-1.5 text-xs leading-5 text-slate-300">
                     Smart workflow automation paired with technical SEO, Google &amp; Meta ads, and branding.
                   </p>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -379,7 +419,7 @@ export default function HeroSection() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <AnimatedButton
-                  href="/contact-us#project-inquiry"
+                  href={pages.inquiry}
                   surface="dark"
                   size="lg"
                   uppercase

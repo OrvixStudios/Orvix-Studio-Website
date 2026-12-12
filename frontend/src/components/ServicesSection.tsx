@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { serviceAnchors } from "@/lib/siteLinks";
 import {
   ArrowDown,
   ArrowRight,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 
 interface ServiceItem {
+  id: string;
   number: string;
   title: string;
   tag: string;
@@ -26,6 +28,7 @@ interface ServiceItem {
 
 const services: ServiceItem[] = [
   {
+    id: serviceAnchors.web,
     number: "01",
     title: "Web Design & Development",
     tag: "Websites · Portals",
@@ -34,6 +37,7 @@ const services: ServiceItem[] = [
     icon: Code2,
   },
   {
+    id: serviceAnchors.software,
     number: "02",
     title: "Custom Software Development",
     tag: "Operations · APIs",
@@ -42,6 +46,7 @@ const services: ServiceItem[] = [
     icon: Database,
   },
   {
+    id: serviceAnchors.mobile,
     number: "03",
     title: "Mobile App Development",
     tag: "Android · iOS",
@@ -50,6 +55,7 @@ const services: ServiceItem[] = [
     icon: Smartphone,
   },
   {
+    id: serviceAnchors.erp,
     number: "04",
     title: "ERP, CRM & Business Management Systems",
     tag: "ERP · CRM · Finance",
@@ -58,6 +64,7 @@ const services: ServiceItem[] = [
     icon: Globe2,
   },
   {
+    id: serviceAnchors.ai,
     number: "05",
     title: "AI Apps & Automation",
     tag: "Workflows · AI",
@@ -66,6 +73,7 @@ const services: ServiceItem[] = [
     icon: Cpu,
   },
   {
+    id: serviceAnchors.ecommerce,
     number: "06",
     title: "E-Commerce Development",
     tag: "Stores · Payments",
@@ -74,6 +82,7 @@ const services: ServiceItem[] = [
     icon: ShoppingCart,
   },
   {
+    id: serviceAnchors.seo,
     number: "07",
     title: "SEO & Digital Marketing",
     tag: "Search · Paid Ads",
@@ -82,6 +91,7 @@ const services: ServiceItem[] = [
     icon: Search,
   },
   {
+    id: serviceAnchors.design,
     number: "08",
     title: "UI/UX & Graphic Design",
     tag: "Product UI · Brand",
@@ -217,7 +227,15 @@ export default function ServicesSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
+  const publishedProgressRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
+
+  const publishProgress = useCallback((progress: number, force = false) => {
+    if (force || Math.abs(progress - publishedProgressRef.current) >= 0.03) {
+      publishedProgressRef.current = progress;
+      setSmoothProgress(progress);
+    }
+  }, []);
 
   const computeScrollProgress = useCallback(() => {
     const el = sectionRef.current;
@@ -242,14 +260,14 @@ export default function ServicesSection() {
 
       if (Math.abs(diff) < 0.0005 || reducedMotion) {
         currentProgressRef.current = target;
-        setSmoothProgress(target);
+        publishProgress(target, true);
         rafIdRef.current = null;
         return;
       }
 
       const next = current + diff * 0.16;
       currentProgressRef.current = next;
-      setSmoothProgress(next);
+      publishProgress(next);
       rafIdRef.current = window.requestAnimationFrame(stepAnimation);
     };
 
@@ -259,7 +277,7 @@ export default function ServicesSection() {
 
       if (reducedMotion) {
         currentProgressRef.current = targetProgressRef.current;
-        setSmoothProgress(targetProgressRef.current);
+        publishProgress(targetProgressRef.current, true);
         return;
       }
 
@@ -280,7 +298,7 @@ export default function ServicesSection() {
         rafIdRef.current = null;
       }
     };
-  }, [computeScrollProgress]);
+  }, [computeScrollProgress, publishProgress]);
 
   const scrollToService = useCallback((index: number) => {
     const clampedIndex = clamp(index, 0, MAX_INDEX);
@@ -292,14 +310,32 @@ export default function ServicesSection() {
     if (scrollable <= 1 || MAX_INDEX === 0) {
       targetProgressRef.current = clampedIndex;
       currentProgressRef.current = clampedIndex;
-      setSmoothProgress(clampedIndex);
+      publishProgress(clampedIndex, true);
       return;
     }
 
     const sectionTop = window.scrollY + rect.top;
     const targetY = sectionTop + (clampedIndex / MAX_INDEX) * scrollable;
     window.scrollTo({ top: targetY, behavior: "smooth" });
-  }, []);
+  }, [publishProgress]);
+
+  useEffect(() => {
+    const focusServiceFromHash = () => {
+      const id = window.location.hash.replace("#", "");
+      const index = services.findIndex((service) => service.id === id);
+      if (index < 0) return;
+      setMobileSelectedIndex(index);
+      scrollToService(index);
+    };
+
+    focusServiceFromHash();
+    const timer = window.setTimeout(focusServiceFromHash, 120);
+    window.addEventListener("hashchange", focusServiceFromHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", focusServiceFromHash);
+    };
+  }, [scrollToService]);
 
   const clampedProgress = clamp(smoothProgress, 0, MAX_INDEX);
   const activeIndex = clamp(Math.round(clampedProgress), 0, MAX_INDEX);
@@ -320,8 +356,13 @@ export default function ServicesSection() {
       id="services"
       aria-label="Our Services"
       style={{ "--services-scroll-runway": SCROLL_RUNWAY_HEIGHT } as React.CSSProperties}
-      className="services-scroll-runway relative bg-(--surface-contrast) text-(--text-on-contrast) border-b border-white/10"
+      className="services-scroll-runway relative scroll-mt-24 bg-(--surface-contrast) text-(--text-on-contrast) border-b border-white/10"
     >
+      <div className="pointer-events-none absolute top-24 left-0">
+        {services.map((service) => (
+          <span id={service.id} key={service.id} className="block h-px w-px" />
+        ))}
+      </div>
       {/* Subtle Ambient #0175ED Radial Illumination */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import AnimatedButton from "@/components/AnimatedButton";
+import { pages } from "@/lib/siteLinks";
 
 const steps = [
   {
@@ -139,14 +141,20 @@ export default function ProcessSection() {
           </ol>
         </div>
 
-        <div className="mt-10 flex justify-center sm:mt-12">
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:mt-12 sm:flex-row">
           <AnimatedButton
-            href="/contact-us#project-inquiry"
+            href={pages.inquiry}
             surface="light"
             size="lg"
           >
             Start Your Project
           </AnimatedButton>
+          <Link
+            href={pages.faqs}
+            className="text-sm font-semibold text-(--brand-accent-text) underline decoration-[#0175ED]/35 underline-offset-[3px] transition-colors hover:text-[#0175ED] hover:decoration-[#0175ED]"
+          >
+            Read FAQs before you start
+          </Link>
         </div>
       </div>
     </section>

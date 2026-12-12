@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import AnimatedButton from "@/components/AnimatedButton";
+import { pages, serviceAnchors, serviceHref } from "@/lib/siteLinks";
 
 interface SubMenuItem {
   name: string;
@@ -22,51 +23,51 @@ const servicesTree: ServiceCategory[] = [
   {
     name: "SEO",
     subItems: [
-      { name: "Local SEO", href: "/services#seo-growth" },
-      { name: "International SEO", href: "/services#seo-growth" },
-      { name: "Technical SEO", href: "/services#seo-growth" },
-      { name: "On-Page & Off-Page SEO", href: "/services#seo-growth" },
+      { name: "Local SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "International SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "Technical SEO", href: serviceHref(serviceAnchors.seo) },
+      { name: "On-Page & Off-Page SEO", href: serviceHref(serviceAnchors.seo) },
     ],
   },
   {
     name: "Web Services",
     subItems: [
-      { name: "Website Development", href: "/services#web-platforms" },
-      { name: "E-Commerce Development", href: "/services#ecommerce" },
-      { name: "Custom Web Applications", href: "/services#web-platforms" },
+      { name: "Website Development", href: serviceHref(serviceAnchors.web) },
+      { name: "E-Commerce Development", href: serviceHref(serviceAnchors.ecommerce) },
+      { name: "Custom Web Applications", href: serviceHref(serviceAnchors.web) },
     ],
   },
   {
     name: "App Development",
     subItems: [
-      { name: "iOS App Development", href: "/services#mobile-apps" },
-      { name: "Android App Development", href: "/services#mobile-apps" },
-      { name: "Cross-Platform Apps", href: "/services#mobile-apps" },
+      { name: "iOS App Development", href: serviceHref(serviceAnchors.mobile) },
+      { name: "Android App Development", href: serviceHref(serviceAnchors.mobile) },
+      { name: "Cross-Platform Apps", href: serviceHref(serviceAnchors.mobile) },
     ],
   },
   {
     name: "Custom Software Development",
     subItems: [
-      { name: "Custom Software Development", href: "/services#business-automation" },
-      { name: "SaaS Platforms", href: "/services#erp-crm-platforms" },
-      { name: "Backend & Cloud Solutions", href: "/services#ai-workflows" },
+      { name: "Custom Software Development", href: serviceHref(serviceAnchors.software) },
+      { name: "SaaS Platforms", href: serviceHref(serviceAnchors.software) },
+      { name: "Backend & Cloud Solutions", href: serviceHref(serviceAnchors.software) },
     ],
   },
   {
     name: "Digital Marketing",
     subItems: [
-      { name: "Google Ads", href: "/services#seo-growth" },
-      { name: "Meta Ads (Facebook & Instagram)", href: "/services#seo-growth" },
-      { name: "Social Media Marketing", href: "/services#seo-growth" },
+      { name: "Google Ads", href: serviceHref(serviceAnchors.seo) },
+      { name: "Meta Ads (Facebook & Instagram)", href: serviceHref(serviceAnchors.seo) },
+      { name: "Social Media Marketing", href: serviceHref(serviceAnchors.seo) },
     ],
   },
   {
     name: "Content Writing",
-    href: "/services#seo-growth",
+    href: serviceHref(serviceAnchors.seo),
   },
   {
     name: "Video Editing",
-    href: "/services#uiux-branding",
+    href: serviceHref(serviceAnchors.design),
   },
 ];
 
@@ -112,23 +113,30 @@ export default function Header() {
           : "relative bg-linear-to-b from-[#040B18] to-[#04070D] py-2.5 sm:py-3 px-3 sm:px-6 lg:px-8"
       }`}
     >
-      <div className="glass-navbar max-w-7xl mx-auto rounded-full px-4 sm:px-6 py-2 sm:py-2.5 transition-all duration-300 ease-out">
-        <div className="flex items-center justify-between gap-4">
+      <div className="glass-navbar relative isolate mx-auto max-w-7xl rounded-full px-4 py-2 sm:px-6 sm:py-2.5 transition-all duration-300 ease-out">
+        <span className="navbar-orbit-track" aria-hidden="true">
+          <span className="navbar-orbit-accent" />
+          <span className="navbar-orbit-accent" />
+          <span className="navbar-orbit-accent" />
+        </span>
+        <div className="relative z-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 xl:gap-5">
             <Link
               href="/"
               onClick={() => setActiveTab("HOME")}
               className="flex items-center gap-2 group shrink-0"
             >
+              <span className="flex items-center">
               <Image
                 src="/images/logoo.png"
-                alt="Orvix Studio"
+                alt="Orvix Studio logo"
                 width={140}
                 height={38}
                 priority
                 className="h-7 sm:h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                 style={{ maxHeight: "34px", width: "auto" }}
               />
+              </span>
             </Link>
 
             <span className="hidden lg:block h-5 w-px bg-white/18" aria-hidden="true" />
@@ -206,7 +214,7 @@ export default function Header() {
                               </div>
                             ) : (
                               <Link
-                                href={cat.href || "/#services"}
+                                href={cat.href || pages.services}
                                 onClick={() => setServicesOpen(false)}
                                 className="block px-3.5 py-2 mx-1.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-colors"
                               >
@@ -300,7 +308,7 @@ export default function Header() {
             className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity"
           />
 
-          <div className="glass-navbar-popover lg:hidden fixed inset-x-3 sm:inset-x-6 top-20 sm:top-24 z-50 rounded-3xl p-4 sm:p-5 max-h-[80vh] overflow-y-auto">
+          <div className="glass-navbar-popover lg:hidden fixed inset-x-3 sm:inset-x-6 top-[6.5rem] sm:top-24 z-50 rounded-3xl p-4 sm:p-5 max-h-[calc(100vh-7.5rem)] overflow-y-auto">
             <div className="flex flex-col gap-1">
               <Link
                 href="/"
@@ -376,7 +384,7 @@ export default function Header() {
                           </div>
                         ) : (
                           <Link
-                            href={cat.href || "/#services"}
+                            href={cat.href || pages.services}
                             onClick={() => setMobileMenuOpen(false)}
                             className="block px-3 py-1.5 text-xs font-semibold text-slate-200 hover:text-white transition-colors"
                           >

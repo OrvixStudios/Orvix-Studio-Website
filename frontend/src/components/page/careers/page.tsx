@@ -20,6 +20,7 @@ import {
 } from "@/components/GlossyContactButton";
 import CareersApplicationForm from "@/components/page/careers/CareersApplicationForm";
 import CareersFAQ from "@/components/page/careers/CareersFAQ";
+import StepNumber from "@/components/StepNumber";
 
 const learnBullets = [
   "How a project moves from a client requirement to a finished result",
@@ -243,13 +244,13 @@ export default function CareersPage() {
       {/* =========================================================================
           CHOOSE YOUR PATH (INTERNSHIPS vs JOBS)
           ========================================================================= */}
-      <section className="border-b border-(--border-subtle) px-6 py-12 sm:px-8 sm:py-16 lg:px-10">
+      <section className="border-b border-slate-200 bg-white px-6 py-12 text-slate-900 sm:px-8 sm:py-16 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 text-center">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-accent-text)">
               Choose Your Path
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Two Ways to Join Orvix Studio
             </h2>
           </div>
@@ -305,7 +306,7 @@ export default function CareersPage() {
           ========================================================================= */}
       <section
         id="internships"
-        className="scroll-mt-24 px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
+        className="scroll-mt-24 bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
       >
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
@@ -313,11 +314,11 @@ export default function CareersPage() {
               <span className="h-px w-8 bg-[#0175ED]" />
               Internships for Students
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Start with Real Learning,{" "}
               <span className="text-[#3898FF]">Not Just Observation</span>
             </h2>
-            <p className="mt-4 text-sm leading-7 text-(--text-secondary) sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
               Our internship program is designed for students and fresh graduates who want a
               practical introduction to professional digital work. Interns learn by participating in
               guided tasks, reviewing real-world examples, receiving feedback, and building work
@@ -355,7 +356,7 @@ export default function CareersPage() {
             </div>
 
             <div className="space-y-3.5">
-              <h3 className="text-xl font-bold text-white">Internship Tracks</h3>
+              <h3 className="text-xl font-bold text-slate-900">Internship Tracks</h3>
               <div className="grid grid-cols-1 gap-3.5">
                 {internshipTracks.map(({ track, focus, icon: Icon }) => (
                   <div
@@ -514,7 +515,7 @@ export default function CareersPage() {
       {/* =========================================================================
           OUR HIRING PROCESS (4 STEPS) & LIFE AT ORVIX STUDIO
           ========================================================================= */}
-      <section className="px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+      <section className="bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <header className="mx-auto max-w-3xl text-center">
             <div className="mb-3 inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--brand-accent-text)">
@@ -522,7 +523,7 @@ export default function CareersPage() {
               Our Hiring Process
               <span className="h-px w-8 bg-[#0175ED]" />
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Clear Steps,{" "}
               <span className="text-[#3898FF]">Respectful Communication</span>
             </h2>
@@ -538,9 +539,7 @@ export default function CareersPage() {
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-1.5 bg-[#0175ED]/60 transition-colors group-hover:bg-[#0175ED]"
                 />
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0175ED]/15 font-mono text-lg font-bold text-[#3898FF]">
-                  {number}
-                </span>
+                <StepNumber number={number} className="mx-auto h-10 w-auto" />
                 <h3 className="mt-4 text-lg font-bold text-white">{title}</h3>
                 <p className="mt-2.5 flex-1 text-sm leading-6 text-(--text-secondary)">
                   {description}
@@ -556,10 +555,10 @@ export default function CareersPage() {
                 <HeartHandshake className="h-4 w-4 text-[#3898FF]" aria-hidden="true" />
                 Life at Orvix Studio
               </div>
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 A Practical Environment Where Questions Are Welcome
               </h2>
-              <p className="mt-4 text-sm leading-7 text-(--text-secondary) sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
                 We aim to create a working environment where questions are welcome, feedback is
                 useful, and people can take pride in improving their craft. The goal is not only to
                 complete tasks; it is to learn how to think through a problem, work responsibly, and
@@ -617,7 +616,7 @@ export default function CareersPage() {
           ========================================================================= */}
       <section
         id="career-application"
-        className="scroll-mt-24 border-t border-(--border-subtle) px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
+        className="scroll-mt-24 border-t border-slate-200 bg-white px-6 py-14 text-slate-900 sm:px-8 sm:py-16 lg:px-10 lg:py-20"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
           <div className="pt-1">
@@ -625,11 +624,11 @@ export default function CareersPage() {
               <span className="h-px w-8 bg-[#0175ED]" />
               Final CTA Section
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               Your Next Step Could{" "}
               <span className="text-[#3898FF]">Start Here</span>
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-7 text-(--text-secondary) sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-7 text-slate-700 sm:text-base">
               Choose the path that fits where you are today: apply to learn through our internship
               program or introduce yourself for future job opportunities.
             </p>
