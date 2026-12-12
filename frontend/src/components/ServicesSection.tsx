@@ -604,7 +604,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Selectable Service Index List */}
-        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="mt-4 hidden grid-cols-1 gap-2.5 sm:grid sm:grid-cols-2">
           {services.map((service, index) => {
             const isSelected = index === clamp(mobileSelectedIndex, 0, MAX_INDEX);
             const Icon = service.icon;
